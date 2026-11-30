@@ -180,12 +180,37 @@ function whereBox(team) {
     (others ? `<p class="tfoot otherclubs"><b>Other ${esc(lg)} clubs:</b> ${others}</p>` : '');
 }
 
+// Team page <title>: the next televised game, so the answer shows straight in Google.
+// "West Ham United on TV: Sheff Utd (A), Fri 4 Dec 20:00, Sky Sports"
+const TSHORT = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
+const chFamily = c => /^Sky Sports\+/.test(c) ? 'Sky Sports+' : /^Sky Sports/.test(c) ? 'Sky Sports' : /^TNT Sports/.test(c) ? 'TNT Sports'
+  : /Prime Video/.test(c) ? 'Prime Video' : /^BBC/.test(c) ? 'BBC' : /^ITV/.test(c) ? 'ITV' : /^STV/.test(c) ? 'STV'
+  : /^Premier Sports/.test(c) ? 'Premier Sports' : /^DAZN/.test(c) ? 'DAZN' : /^YouTube/.test(c) ? 'YouTube' : c;
+function teamTitle(team, next) {
+  // No "| Couch Kick-Off" on these: Google already shows the site name above every result, and the brand pushed the channel out of view
+  const generic = `${team} on TV: next match, channels and kick-off times`;
+  if (!next) return generic;
+  const home = next.h === team, opp = `${TSHORT(home ? next.a : next.h)} (${home ? 'H' : 'A'})`;
+  const day = new Date(next.d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const tv = next.ch.filter(c => c !== 'TV pick TBC' && c !== 'Not on UK TV'), conf = tv.filter(c => !next.exp.includes(c));
+  const fam = [...new Set((conf.length ? conf : tv).map(chFamily))][0];
+  const chan = fam ? `, ${fam}${conf.length ? '' : ' (expected)'}` : '';
+  const when = next.t === 'TBC' ? day : `${day} ${next.t}`;
+  // The team's full name stays first (what people search for); the opponent uses the short name.
+  // Keep it within about 76 characters (two lines in a phone search result); drop the time first if needed
+  // Written the way people say a fixture, home team first: "West Ham on TV: Sheff Utd v West Ham, Fri 4 Dec 20:00, Sky Sports"
+  // Lead with the short name people search for (West Ham, Man Utd), but the full name where the short one is an abbreviation
+  // (Nott'm Forest, Sheff Wed, Oxford Utd): "Nottingham Forest on TV: Hull v Nott'm Forest"
+  const sn = TSHORT(team), who = /'|^Sheff |(?<!^Man) Utd$/.test(sn) ? team : sn, fx = `${TSHORT(next.h)} v ${TSHORT(next.a)}`;
+  for (const w of [when, day]) { const t = `${who} on TV: ${fx}, ${w}${chan}`; if (t.length <= 76) return t; }
+  return `${who} on TV: ${fx}, ${day}`;
+}
 function page(team, slug) {
   const list = data.filter(m => (m.h === team || m.a === team) && m.d !== 'TBC' && m.d >= ukToday);
   const next = list.find(isTV);
   const opp = m => m.h === team ? `${m.a} (H)` : `${m.h} (A)`;
   const upd = UPDATED.last_ok ? new Date(UPDATED.last_ok + 'Z').toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
-  const title = `${team} on TV: next match, channels and kick-off times | Couch Kick-Off`;
+  const title = teamTitle(team, next);
   const desc = !list.length ? `When is ${team} on TV? UK TV channels and kick-off times for ${team}, checked daily.` : next ? `When is ${team} on TV? Next: ${opp(next)}, ${longDate(next.d)}${next.t === 'TBC' ? '' : ' ' + next.t} on ${chanText(next)}. Every upcoming ${team} game with UK channels, checked daily.`
     : `Every upcoming ${team} game with UK TV channels and kick-off times, checked daily.`;
   let months = '', cur = '';
