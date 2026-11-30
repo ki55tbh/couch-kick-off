@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="5f4621076af7">
+<meta name="ck-build" content="bc4aaceac7f6">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2654,10 +2654,13 @@ function shareTitle(){const and=l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l
 function shareText(list){const all=list.filter(m=>shareCh(m).length),MAX=15,url='https://couchkickoff.co.uk/football-on-tv-this-weekend/';
   // Too many to share? Keep the main competitions and favourites so every day is covered, and point to the rest
   let tv=all;if(all.length>MAX){const main=all.filter(m=>BIG.includes(m.c)||isFavComp(m.c)||isFavTeam(m.h)||isFavTeam(m.a));if(main.length)tv=main}
-  const out=[shareTitle()];let last='';
-  tv.slice(0,MAX).forEach(m=>{if(m.d!==last){out.push('',new Date(m.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}));last=m.d}
-    const ch=shareCh(m),conf=ch.filter(c=>!m.exp.includes(c));out.push(`${m.t} ${m.h} v ${m.a}: ${(conf.length?conf:ch).slice(0,2).join(', ')}${conf.length?'':' (expected)'}`)});
-  const left=all.length-Math.min(tv.length,MAX);out.push('',left>0?`+ ${left} more on TV at ${url}`:`All the details: ${url}`);return out.join('\n')}
+  // WhatsApp formatting: *bold*; emojis mark days, games, channels (🆓 when every listed channel is free)
+  const out=['📺 *'+shareTitle()+'*'];let last='';
+  tv.slice(0,MAX).forEach(m=>{if(m.d!==last){out.push('','📅 *'+new Date(m.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'})+'*');last=m.d}
+    const ch=shareCh(m),conf=ch.filter(c=>!m.exp.includes(c)),use=(conf.length?conf:ch).slice(0,2),fav=isFavTeam(m.h)||isFavTeam(m.a);
+    out.push(`⚽ ${m.t} *${m.h} v ${m.a}*${fav?' ⭐':''}`,`      ${use.every(c=>FREE.test(c))?'🆓':'📺'} ${use.join(', ')}${conf.length?'':' (expected)'}`)});
+  const left=all.length-Math.min(tv.length,MAX);out.push('');if(left>0)out.push(`➕ ${left} more ${left===1?'game':'games'} on TV`);
+  out.push('👉 '+url);return out.join('\n')}
 document.addEventListener('click',async e=>{if(!e.target.closest('#shareWk')||!shareList)return;const text=shareText(shareList);
   if(navigator.share){try{await navigator.share({text});return}catch(err){if(err&&err.name==='AbortError')return}}
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')});
