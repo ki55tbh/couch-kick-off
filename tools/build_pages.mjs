@@ -299,9 +299,9 @@ function shareBlock(list) {
   const btn = ` <button type="button" class="shl" id="shareWk"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3M7.2 11.2l5.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Share these games</button>`;
   const js = `<script>(function(){var G=${JSON.stringify(items).replace(/</g, '\\u003c')},U='${SITE}/${WEEKEND}/';
 function txt(){var n=Date.now(),all=G.filter(function(m){return !m.ko||m.ko+150*60000>n}),MAX=15,tv=all;if(all.length>MAX){var b=all.filter(function(m){return m.b});if(b.length)tv=b}
-var F=${FREE_RX},o=['\u{1F4FA} *Football on TV this weekend*'],last='';tv.slice(0,MAX).forEach(function(m){if(m.d!==last){o.push('','\u{1F4C5} *'+new Date(m.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'})+'*');last=m.d}
-var c=m.ch.filter(function(x){return m.x.indexOf(x)<0}),u=(c.length?c:m.ch).slice(0,2);o.push('\u26BD '+m.t+' *'+m.h+' v '+m.a+'*','      '+(u.every(function(x){return F.test(x)})?'\u{1F193}':'\u{1F4FA}')+' '+u.join(', ')+(c.length?'':' (expected)'))});
-var left=all.length-Math.min(tv.length,MAX);o.push('');if(left>0)o.push('\u2795 '+left+' more '+(left===1?'game':'games')+' on TV');o.push('\u{1F449} '+U);return o.join('\\n')}
+var F=${FREE_RX},o=['\\u{1F4FA} *Football on TV this weekend*'],last='';tv.slice(0,MAX).forEach(function(m){if(m.d!==last){o.push('','*'+new Date(m.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}).toUpperCase()+'*');last=m.d}else o.push('');
+var c=m.ch.filter(function(x){return m.x.indexOf(x)<0}),u=(c.length?c:m.ch).slice(0,2);o.push(m.t+'  *'+m.h+' v '+m.a+'*','_'+u.join(', ')+(c.length?'':' (expected)')+'_'+(u.every(function(x){return F.test(x)})?' \\u{1F193}':''))});
+var left=all.length-Math.min(tv.length,MAX);o.push('');if(left>0)o.push('+ '+left+' more '+(left===1?'game':'games')+' on TV');o.push(U);return o.join('\\n')}
 document.getElementById('shareWk').addEventListener('click',function(){var t=txt();if(navigator.share){navigator.share({text:t}).catch(function(e){if(!e||e.name!=='AbortError')window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')})})();</script>`;
   return { btn, js };
 }
