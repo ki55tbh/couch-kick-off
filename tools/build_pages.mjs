@@ -107,7 +107,7 @@ const SLUG_OF = Object.fromEntries(TEAMS);
 const style = cut('<style>', '</style>') + '</style>';
 const FREE = /BBC|ITV|STV|S4C|YouTube|England App|Channel 4|Channel 5/;
 const COMPS = ['Premier League', 'Champions League', 'Europa League', 'Conference League', 'Championship', 'League One', 'League Two',
-  'Scottish Premiership', 'Carabao Cup', 'LaLiga', 'Serie A', 'Bundesliga'];
+  'Scottish Premiership', 'FA Cup', 'Carabao Cup', 'LaLiga', 'Serie A', 'Bundesliga'];
 const compSlug = c => slugify(c) + '-on-tv';
 // Internal links: a team name links to its team page, a competition name to its competition page (when one exists)
 // Team colours, the same as the home page (KIT, kit, lum and teamColour taken from index.html)
