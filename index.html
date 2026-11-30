@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="0ad533832e32">
+<meta name="ck-build" content="bac19da0d623">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -125,6 +125,7 @@ input[type=text]:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(21,12
 .chips.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 .chip{flex:none;border:1px solid var(--line2);background:#fff;color:var(--muted);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.month .sharebtn{order:1;display:inline-flex;align-items:center;gap:5px;margin-left:2px;padding:6px 0 6px 4px;border:0;background:none;color:#15803d;font:700 13px/1 Inter,'Inter FbR','Inter FbA',sans-serif;letter-spacing:0;text-transform:none;cursor:pointer;white-space:nowrap}.month .sharebtn svg{width:14px;height:14px;fill:currentColor}.month .sharebtn:focus-visible{outline:2px solid #15803d;outline-offset:2px;border-radius:6px}
 /* Competitions / Channels while their panel is open: same green as the highlighted date (border stays 1px so nothing moves) */.chip[aria-expanded="true"]{background:#f4fbe9;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green),0 0 0 3px rgba(132,204,22,.25)}
 .chip.fav{color:var(--gold-d)}
 .chip.fav.on{background:var(--gold);border-color:var(--gold);color:#2a1f00}
@@ -2612,6 +2613,7 @@ function render(){
   const onChip=$('days').querySelector('.day-c.on'); if(onChip&&st.day){try{onChip.scrollIntoView({inline:'center',block:'nearest'})}catch(_){}} dayNav(); 
   const list=st.day==='weekend'?base.filter(m=>wk.includes(m.d)):st.day?base.filter(m=>m.d===st.day):base;
   const out=$('list');
+  shareList=st.day==='weekend'?list:null;
   if(!list.length){lazy.queue=[];lazy.built=0;lazy.key='';out.innerHTML=`<div class="empty">${st.grp===1?'No games for your favourites match those filters.':'No games match those filters.'}</div>`;return}
   const days={};list.forEach(m=>(days[m.d]=days[m.d]||[]).push(m));
   // Build-as-you-scroll: each day's HTML is only made when it is about to be needed, so phones don't build 1,000+ cards nobody can see yet
@@ -2630,9 +2632,23 @@ function render(){
   lazy.key=key;lazy.queue=queue;lazy.built=0;lazy.out=out;
   out.innerHTML='';
   lazy.add(Math.max(LAZY_FIRST,1),keep);
+  {const fm=out.querySelector('.month');if(fm&&shareList&&shareList.some(m=>shareCh(m).length))fm.insertAdjacentHTML('beforeend','<button type="button" class="sharebtn" id="shareWk"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3M7.2 11.2l5.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Share these games</button>')}
   lazy.check();
   spyLast=null;requestAnimationFrame(spyDay);
 }
+// "Share this weekend": the TV games in the weekend view (respecting filters) as plain text, via the phone's share sheet or WhatsApp
+let shareList=null;
+const shareCh=m=>m.ch.filter(c=>c!=='TV pick TBC'&&c!=='Not on UK TV');
+function shareText(list){const all=list.filter(m=>shareCh(m).length),MAX=15,url='https://couchkickoff.co.uk/football-on-tv-this-weekend/';
+  // Too many to share? Keep the main competitions and favourites so every day is covered, and point to the rest
+  let tv=all;if(all.length>MAX){const main=all.filter(m=>BIG.includes(m.c)||isFavComp(m.c)||isFavTeam(m.h)||isFavTeam(m.a));if(main.length)tv=main}
+  const out=[st.grp===1?'My teams on TV this weekend':'Football on TV this weekend'];let last='';
+  tv.slice(0,MAX).forEach(m=>{if(m.d!==last){out.push('',new Date(m.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}));last=m.d}
+    const ch=shareCh(m),conf=ch.filter(c=>!m.exp.includes(c));out.push(`${m.t} ${m.h} v ${m.a}: ${(conf.length?conf:ch).slice(0,2).join(', ')}${conf.length?'':' (expected)'}`)});
+  const left=all.length-Math.min(tv.length,MAX);out.push('',left>0?`+ ${left} more on TV at ${url}`:`All the details: ${url}`);return out.join('\n')}
+document.addEventListener('click',async e=>{if(!e.target.closest('#shareWk')||!shareList)return;const text=shareText(shareList);
+  if(navigator.share){try{await navigator.share({text});return}catch(err){if(err&&err.name==='AbortError')return}}
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')});
 let spyLast=null,spyRAF=0;
 function spyDay(){const strip=$('days');if(!strip)return;
   const clear=()=>{strip.querySelectorAll('.day-c.spy').forEach(b=>b.classList.remove('spy'));spyLast=null};
