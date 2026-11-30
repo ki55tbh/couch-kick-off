@@ -427,6 +427,19 @@ const codeOnly = mainHTML
 const fp = createHash('sha1').update(codeOnly).digest('hex').slice(0, 12);
 if (!/<meta name="ck-build" content="[^"]*">/.test(mainHTML)) throw new Error('ck-build meta missing from index.html');
 mainHTML = mainHTML.replace(/<meta name="ck-build" content="[^"]*">/, `<meta name="ck-build" content="${fp}">`);
+// Page not found: GitHub Pages serves /404.html for any missing address. Same look as the other pages, not in the sitemap, not indexed.
+{
+  let html = listPage({ slug: '404', crumb: 'Page not found', h1: 'Page not found', list: [], showComp: false,
+    title: 'Page not found | Couch Kick-Off', desc: 'This page could not be found on Couch Kick-Off.',
+    lead: "Sorry, that page doesn't exist. The link may be wrong, or the page may have moved." });
+  html = html.replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n')
+    .replace(/<meta property="og:url"[^>]*>\n/, '')
+    .replace(/<script type="application\/ld\+json">.*?<\/script>\n/, '')
+    .replace(/<small>Checked every morning\.[^<]*<\/small>/, '')
+    .replace(/<p class="empty">[^<]*<\/p>/, `<p class="empty">Looking for a team? Each club has its own page, for example <a class="tl" href="/liverpool/">/liverpool/</a> or <a class="tl" href="/celtic/">/celtic/</a>. Or pick a competition below.</p>`)
+    .replace(/<p class="tfoot">A solid badge.*?<\/p>\n/s, '');
+  out('404.html', html);
+}
 out('index.html', mainHTML);
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url>\n    <loc>${u}</loc>\n    <changefreq>daily</changefreq>\n  </url>`).join('\n')}\n</urlset>\n`);
 // ---- Team calendar feeds (/<team>/calendar.ics): every upcoming televised game, with a reminder 1 hour before.
