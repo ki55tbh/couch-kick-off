@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="bac19da0d623">
+<meta name="ck-build" content="3b26327975fc">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2639,10 +2639,18 @@ function render(){
 // "Share this weekend": the TV games in the weekend view (respecting filters) as plain text, via the phone's share sheet or WhatsApp
 let shareList=null;
 const shareCh=m=>m.ch.filter(c=>c!=='TV pick TBC'&&c!=='Not on UK TV');
+// The message's first line says what's being shared, from what's showing: a team, a competition, favourites, channels
+function shareTitle(){const and=l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]||'';
+  let who='Football';
+  if(st.q)who=st.q;else if(st.comp)who=CARD_COMP[st.comp]||st.comp;
+  else if(st.grp===1){const f=[...st.favs,...st.favComps.map(c=>CARD_COMP[c]||c)];who=f.length>3?and([...f.slice(0,2),`${f.length-2} more favourites`]):and(f)||'My favourites'}
+  else if(st.big)who='Main competitions';
+  const on=st.chs.length?and(st.chs):'TV';
+  return `${who} on ${on} this weekend`}
 function shareText(list){const all=list.filter(m=>shareCh(m).length),MAX=15,url='https://couchkickoff.co.uk/football-on-tv-this-weekend/';
   // Too many to share? Keep the main competitions and favourites so every day is covered, and point to the rest
   let tv=all;if(all.length>MAX){const main=all.filter(m=>BIG.includes(m.c)||isFavComp(m.c)||isFavTeam(m.h)||isFavTeam(m.a));if(main.length)tv=main}
-  const out=[st.grp===1?'My teams on TV this weekend':'Football on TV this weekend'];let last='';
+  const out=[shareTitle()];let last='';
   tv.slice(0,MAX).forEach(m=>{if(m.d!==last){out.push('',new Date(m.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}));last=m.d}
     const ch=shareCh(m),conf=ch.filter(c=>!m.exp.includes(c));out.push(`${m.t} ${m.h} v ${m.a}: ${(conf.length?conf:ch).slice(0,2).join(', ')}${conf.length?'':' (expected)'}`)});
   const left=all.length-Math.min(tv.length,MAX);out.push('',left>0?`+ ${left} more on TV at ${url}`:`All the details: ${url}`);return out.join('\n')}
