@@ -286,8 +286,8 @@ function card2(m, showComp) {
   const ko = m.t === 'TBC' ? '' : ` data-ko="${m.d}T${m.t}:00${ukOffset(m.d, m.t)}"`;
   return `<div class="m"${ko}><div class="ko">${m.t}${m.t === 'TBC' ? '' : '<small>UK</small>'}</div><div>
     <div class="teams">${teamLink(m.h)} <span class="vaw"><span class="v">v</span>${teamLink(m.a)}</span></div>
-    ${showComp ? `<div class="comp">${cardCompLink(m.c)}${isRound(m.n) ? ` · ${esc(m.n)}` : ''}</div>` : ''}<div class="ch">${badges(m)}</div>
-    ${m.n && !isRound(m.n) ? `<div class="note">${esc(m.n)}</div>` : (m.n && !showComp ? `<div class="note">${esc(m.n)}</div>` : '')}</div></div>`;
+    ${showComp ? `<div class="comp">${cardCompLink(m.c)}${isRound(m.n) ? ` · ${esc(m.n)}` : ''}</div>` : (isRound(m.n) ? `<div class="comp rnd">${esc(m.n)}</div>` : '')}<div class="ch">${badges(m)}</div>
+    ${m.n && !isRound(m.n) ? `<div class="note">${esc(m.n)}</div>` : ''}</div></div>`;
 }
 function listPage({ slug, title, h1, desc, lead, crumb, list, showComp }) {
   const upd = UPDATED.last_ok ? new Date(UPDATED.last_ok + 'Z').toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
