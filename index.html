@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="7afb7cf85761">
+<meta name="ck-build" content="5f4621076af7">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -168,7 +168,7 @@ a.bl{text-decoration:none;display:inline-flex}.ext{font-size:9px;margin-left:4px
 .stamp .infobtn svg{width:15px;height:15px;display:block;transform:translateY(-2px)}
 .updpanel{position:relative;max-width:520px;margin:8px auto 2px;padding:14px 16px;background:#fff;border:1px solid var(--line2);border-radius:14px;box-shadow:0 2px 10px rgba(14,26,19,.06);font-size:14px;line-height:1.4;color:var(--text);text-align:left}
 .updpanel .x{position:absolute;top:6px;right:6px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}.updpanel .x:hover{background:#f1f4f1;color:var(--text)}.updpanel .x svg{width:14px;height:14px}
-.updpanel h4{margin:0 40px 8px 0;font:700 15px/1.3 Outfit,'Outfit FbR','Outfit FbA',sans-serif}
+.updpanel h3{margin:0 40px 8px 0;font:700 15px/1.3 Outfit,'Outfit FbR','Outfit FbA',sans-serif}
 .updpanel .pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .updpanel .pills span{padding:3px 9px;border-radius:999px;background:#eef7e6;color:#166534;font-size:12.5px;font-weight:700;white-space:nowrap}
 .updpanel ul{margin:0;padding:0;list-style:none}
@@ -2362,6 +2362,10 @@ function compPanelHTML(all){const counts={};for(const m of data){if(isPast(m))co
 function toggleCompPanel(force){const p=$('compPanel'),open=force!==undefined?force:p.hidden;if(open)p.innerHTML=compPanelHTML(false);p.hidden=!open;$('compBtn').setAttribute('aria-expanded',String(open));$('compBtn').innerHTML=compBtnHTML(open)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-cpmore]'))$('compPanel').innerHTML=compPanelHTML(true)});
 document.addEventListener('click',e=>{if(e.target.closest('#compClose')){toggleCompPanel(false);$('compBtn').focus({preventScroll:true})}});
+// Escape closes the Competitions or Channels panel and puts focus back on its button
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const cp=$('compPanel'),hp=$('chPanel');
+  if(cp&&!cp.hidden){toggleCompPanel(false);$('compBtn').focus({preventScroll:true})}
+  else if(hp&&!hp.hidden){toggleChPanel(false);const b=$('chBtn');if(b)b.focus({preventScroll:true})}});
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;st.day=b.dataset.day;render();try{window.scrollTo({top:$('list').offsetTop-$('days').closest('.controls').offsetHeight-10,behavior:'smooth'})}catch(_){}});
 $('hidePast').checked=st.hidePast; $('hidePast').onchange=e=>{st.hidePast=e.target.checked;save();renderAll()};
 $('confOnly').checked=st.conf; $('confOnly').onchange=e=>{st.conf=e.target.checked;save();render()};
@@ -2685,14 +2689,14 @@ function updPanelHTML(c,all){const n=c.n,pl=(k,one,many)=>n[k]?`<span>${n[k]} ${
   const parts=[pl('added','game added','games added'),pl('confirmed','confirmed','confirmed'),pl('exact','exact channel','exact channels'),pl('channels','extra channel','extra channels'),pl('times','kick-off time','kick-off times'),pl('moved','game moved','games moved'),pl('notv','now off TV','now off TV')].filter(Boolean);
   const day=new Date(c.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
   const X='<button type="button" class="x" id="updClose" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>';
-  if(!parts.length)return X+`<h4>${day} update</h4><p style="margin:0;color:var(--muted)">No changes to the listings today. Every game was checked and is still correct.</p>`;
+  if(!parts.length)return X+`<h3>${day} update</h3><p style="margin:0;color:var(--muted)">No changes to the listings today. Every game was checked and is still correct.</p>`;
   const when=x=>x[2]&&x[2]!=='TBC'?new Date(x[2]+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+(x[3]&&x[3]!=='TBC'&&!/^(kick-off|moved)/.test(x[1])?', '+x[3]:'')+' · ':'';
   const row=x=>Array.isArray(x)?`<li><b>${esc(x[0])}</b><span>${esc(when(x))}${esc(x[1])}</span></li>`:`<li><span>${esc(x)}</span></li>`;
   // Soonest games first
   const L=c.l.slice().sort((a,b)=>Array.isArray(a)&&Array.isArray(b)?((a[2]||'')+(a[3]||'')).localeCompare((b[2]||'')+(b[3]||'')):0);
   const shown=all?L:L.slice(0,6),hidden=L.length-shown.length+(c.more||0);
   const btn=hidden>0?(all?'':`<button type="button" class="morebtn" id="updMore">+ ${hidden} more ${hidden===1?'change':'changes'}</button>`):(L.length>6?`<button type="button" class="morebtn" id="updLess">Show fewer</button>`:'');
-  return X+`<h4>${day} update</h4><div class="pills">${parts.join('')}</div><ul>${shown.map(row).join('')}</ul>${btn}${all&&c.more?`<p style="margin:6px 0 0;color:var(--muted);font-size:13px">and ${c.more} more</p>`:''}`}
+  return X+`<h3>${day} update</h3><div class="pills">${parts.join('')}</div><ul>${shown.map(row).join('')}</ul>${btn}${all&&c.more?`<p style="margin:6px 0 0;color:var(--muted);font-size:13px">and ${c.more} more</p>`:''}`}
 document.addEventListener('click',e=>{if(!e.target.closest('#updClose'))return;const p=$('updPanel'),b=$('updInfo');if(!p)return;
   const above=p.getBoundingClientRect().top<0;p.hidden=true;if(b){b.setAttribute('aria-expanded','false');b.focus({preventScroll:true})}
   if(above){const st=$('stamp');if(st)st.scrollIntoView({block:'center'})}});

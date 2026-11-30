@@ -165,7 +165,7 @@ a.bl{text-decoration:none;display:inline-flex}.ext{font-size:9px;margin-left:4px
 .stamp .infobtn svg{width:15px;height:15px;display:block;transform:translateY(-2px)}
 .updpanel{position:relative;max-width:520px;margin:8px auto 2px;padding:14px 16px;background:#fff;border:1px solid var(--line2);border-radius:14px;box-shadow:0 2px 10px rgba(14,26,19,.06);font-size:14px;line-height:1.4;color:var(--text);text-align:left}
 .updpanel .x{position:absolute;top:6px;right:6px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}.updpanel .x:hover{background:#f1f4f1;color:var(--text)}.updpanel .x svg{width:14px;height:14px}
-.updpanel h4{margin:0 40px 8px 0;font:700 15px/1.3 Outfit,'Outfit FbR','Outfit FbA',sans-serif}
+.updpanel h3{margin:0 40px 8px 0;font:700 15px/1.3 Outfit,'Outfit FbR','Outfit FbA',sans-serif}
 .updpanel .pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .updpanel .pills span{padding:3px 9px;border-radius:999px;background:#eef7e6;color:#166534;font-size:12.5px;font-weight:700;white-space:nowrap}
 .updpanel ul{margin:0;padding:0;list-style:none}
@@ -327,7 +327,7 @@ footer ul{margin:0;padding-left:18px}
 </style>
 </head>
 <body>
-<div class="tp">
+<main class="tp">
 <a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"></a>
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › Mansfield Town</nav>
 <h1 class="th1">Mansfield Town on TV</h1>
@@ -356,7 +356,7 @@ footer ul{margin:0;padding-left:18px}
 <a class="cta" href="/">See all football on UK TV today</a>
 <p class="tfoot"><b>More:</b> <a href="/football-on-tv-this-weekend/">This weekend</a> · <a href="/premier-league-on-tv/">Premier League</a> · <a href="/champions-league-on-tv/">Champions League</a> · <a href="/europa-league-on-tv/">Europa League</a> · <a href="/conference-league-on-tv/">Conference League</a> · <a href="/championship-on-tv/">Championship</a> · <a href="/league-one-on-tv/">League One</a> · <a href="/league-two-on-tv/">League Two</a> · <a href="/scottish-premiership-on-tv/">Scottish Premiership</a> · <a href="/fa-cup-on-tv/">FA Cup</a> · <a href="/carabao-cup-on-tv/">Carabao Cup</a> · <a href="/laliga-on-tv/">LaLiga</a> · <a href="/serie-a-on-tv/">Serie A</a> · <a href="/bundesliga-on-tv/">Bundesliga</a></p>
 <p class="tfoot">A solid badge means the broadcaster has confirmed the match. An outlined badge marked Expected means it holds the rights but hasn't confirmed this game yet. Saturday 3pm games generally aren't shown live in the UK, except on a few dates each season. Spotted a mistake? Email <a href="mailto:hello@couchkickoff.co.uk">hello@couchkickoff.co.uk</a>.<br><br>Couch Kick-Off is independent and not connected to Mansfield Town, any league or any broadcaster. <a href="/#about">About</a><br><br>© 2026 Couch Kick-Off. All rights reserved.</p>
-</div>
+</main>
 <script>(function(){var n=Date.now();document.querySelectorAll('.m[data-ko]').forEach(function(e){if(Date.parse(e.dataset.ko)+150*60000<n)e.remove()});document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()})})();</script>
 <script>(function(){var b=document.getElementById('calOpen'),m=document.getElementById('calMenu');if(!b)return;var u=navigator.userAgent,dev=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'apple':/Android/i.test(u)?'google':'';if(/Android/i.test(u)){b.parentNode.hidden=true;return}var sl=b.dataset.sl,t=b.dataset.t,web='webcal://couchkickoff.co.uk/'+sl+'/calendar.ics',L={apple:web,google:'https://calendar.google.com/calendar/render?cid='+encodeURIComponent(web),outlook:'https://outlook.live.com/calendar/0/addfromweb?url='+encodeURIComponent('https://couchkickoff.co.uk/'+sl+'/calendar.ics')+'&name='+encodeURIComponent(t+' on TV')};
 b.addEventListener('click',function(e){e.stopPropagation();if(dev==='apple'){location.href=L.apple;return}if(dev==='google'){window.open(L.google,'_blank','noopener');return}if(m.hidden){m.innerHTML='<a href="'+L.apple+'">Apple</a><a href="'+L.google+'" target="_blank" rel="noopener">Google</a><a href="'+L.outlook.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener">Outlook</a><small>Every TV game, with a reminder an hour before. Updates itself as new games are picked. In Google Calendar, turn on notifications for it to get reminders.</small>'}m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))});document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}})})();</script>

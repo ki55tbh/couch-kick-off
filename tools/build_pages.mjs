@@ -239,7 +239,7 @@ ${style}
 </style>
 </head>
 <body>
-<div class="tp">
+<main class="tp">
 <a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"></a>
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(team)}</nav>
 <h1 class="th1">${esc(team)} on TV</h1>
@@ -253,7 +253,7 @@ ${months}
 <a class="cta" href="/">See all football on UK TV today</a>
 ${navLinks()}
 <p class="tfoot">A solid badge means the broadcaster has confirmed the match. An outlined badge marked Expected means it holds the rights but hasn't confirmed this game yet. Saturday 3pm games generally aren't shown live in the UK, except on a few dates each season. Spotted a mistake? Email <a href="mailto:hello@couchkickoff.co.uk">hello@couchkickoff.co.uk</a>.<br><br>Couch Kick-Off is independent and not connected to ${esc(team)}, any league or any broadcaster. <a href="/#about">About</a><br><br>© 2026 Couch Kick-Off. All rights reserved.</p>
-</div>
+</main>
 <script>(function(){var n=Date.now();document.querySelectorAll('.m[data-ko]').forEach(function(e){if(Date.parse(e.dataset.ko)+150*60000<n)e.remove()});document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()})})();</script>
 <script>(function(){var b=document.getElementById('calOpen'),m=document.getElementById('calMenu');if(!b)return;var u=navigator.userAgent,dev=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'apple':/Android/i.test(u)?'google':'';if(/Android/i.test(u)){b.parentNode.hidden=true;return}var sl=b.dataset.sl,t=b.dataset.t,web='webcal://couchkickoff.co.uk/'+sl+'/calendar.ics',L={apple:web,google:'https://calendar.google.com/calendar/render?cid='+encodeURIComponent(web),outlook:'https://outlook.live.com/calendar/0/addfromweb?url='+encodeURIComponent('https://couchkickoff.co.uk/'+sl+'/calendar.ics')+'&name='+encodeURIComponent(t+' on TV')};
 b.addEventListener('click',function(e){e.stopPropagation();if(dev==='apple'){location.href=L.apple;return}if(dev==='google'){window.open(L.google,'_blank','noopener');return}if(m.hidden){m.innerHTML='<a href="'+L.apple+'">Apple</a><a href="'+L.google+'" target="_blank" rel="noopener">Google</a><a href="'+L.outlook.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener">Outlook</a><small>Every TV game, with a reminder an hour before. Updates itself as new games are picked. In Google Calendar, turn on notifications for it to get reminders.</small>'}m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))});document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}})})();</script>
@@ -289,7 +289,23 @@ function card2(m, showComp) {
     ${showComp ? `<div class="comp">${cardCompLink(m.c)}${isRound(m.n) ? ` · ${esc(m.n)}` : ''}</div>` : (isRound(m.n) ? `<div class="comp rnd">${esc(m.n)}</div>` : '')}<div class="ch">${badges(m)}</div>
     ${m.n && !isRound(m.n) ? `<div class="note">${esc(m.n)}</div>` : ''}</div></div>`;
 }
-function listPage({ slug, title, h1, desc, lead, crumb, list, showComp }) {
+// "Share these games" on the weekend page: the same plain-text message as the home page's weekend view
+const BIG = new Function(src.match(/const BIG = \[.*?\];/)[0] + ' return BIG;')();
+function shareBlock(list) {
+  const items = list.filter(m => m.ch.some(c => c !== 'TV pick TBC' && c !== 'Not on UK TV')).map(m => ({ d: m.d, t: m.t, h: m.h, a: m.a, b: BIG.includes(m.c) ? 1 : 0,
+    ch: m.ch.filter(c => c !== 'TV pick TBC' && c !== 'Not on UK TV'), x: m.exp.filter(c => m.ch.includes(c)), ko: m.t === 'TBC' ? 0 : Date.parse(`${m.d}T${m.t}:00${ukOffset(m.d, m.t)}`) }));
+  if (!items.length) return { btn: '', js: '' };
+  const btn = ` <button type="button" class="shl" id="shareWk"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3M7.2 11.2l5.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Share these games</button>`;
+  const js = `<script>(function(){var G=${JSON.stringify(items).replace(/</g, '\\u003c')},U='${SITE}/${WEEKEND}/';
+function txt(){var n=Date.now(),all=G.filter(function(m){return !m.ko||m.ko+150*60000>n}),MAX=15,tv=all;if(all.length>MAX){var b=all.filter(function(m){return m.b});if(b.length)tv=b}
+var o=['Football on TV this weekend'],last='';tv.slice(0,MAX).forEach(function(m){if(m.d!==last){o.push('',new Date(m.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}));last=m.d}
+var c=m.ch.filter(function(x){return m.x.indexOf(x)<0});o.push(m.t+' '+m.h+' v '+m.a+': '+(c.length?c:m.ch).slice(0,2).join(', ')+(c.length?'':' (expected)'))});
+var left=all.length-Math.min(tv.length,MAX);o.push('',left>0?'+ '+left+' more on TV at '+U:'All the details: '+U);return o.join('\\n')}
+document.getElementById('shareWk').addEventListener('click',function(){var t=txt();if(navigator.share){navigator.share({text:t}).catch(function(e){if(!e||e.name!=='AbortError')window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')})})();</script>`;
+  return { btn, js };
+}
+function listPage({ slug, title, h1, desc, lead, crumb, list, showComp, share }) {
+  const sh = share ? shareBlock(list) : { btn: '', js: '' };
   const upd = UPDATED.last_ok ? new Date(UPDATED.last_ok + 'Z').toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
   let days = '', cur = '';
   for (const m of list) {
@@ -335,20 +351,22 @@ ${style}
 .empty{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin:6px 0}
 .tfoot{margin:26px 2px 0;font-size:13.5px;color:var(--muted)}.tfoot a{color:var(--green);font-weight:700}
 .tl{color:inherit;text-decoration:underline;text-decoration-color:rgba(20,40,30,.22);text-decoration-thickness:1px;text-underline-offset:3px}.tl:hover,.tl:focus-visible{text-decoration-color:currentColor}
+.shl{float:right;display:inline-flex;align-items:center;gap:5px;margin-left:6px;font-size:13px!important;padding:0;border:0;background:none;color:var(--green);font:700 inherit;font-weight:700;cursor:pointer;vertical-align:baseline}.shl svg{width:13px;height:13px;fill:currentColor;transform:translateY(1px)}.shl:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
 .cta{display:block;text-align:center;background:var(--green);color:#fff!important;text-decoration:none;border-radius:12px;padding:12px;margin:20px 0 0;font-weight:700}
 </style>
 </head>
 <body>
-<div class="tp">
+<main class="tp">
 <a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"></a>
-<nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(crumb)}</nav>
+<nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(crumb)}${sh.btn}</nav>
 <h1 class="th1">${esc(h1)}</h1>
 <p class="lead">${lead}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
 ${days || '<p class="empty">No televised games are listed right now. Broadcasters announce their picks a few weeks ahead, so check back soon.</p>'}
 <a class="cta" href="/">See all football on UK TV today</a>
 ${navLinks()}
+${sh.js}
 <p class="tfoot">A solid badge means the broadcaster has confirmed the match. An outlined badge marked Expected means it holds the rights but hasn't confirmed this game yet. Spotted a mistake? Email <a href="mailto:hello@couchkickoff.co.uk">hello@couchkickoff.co.uk</a>.<br><br>Couch Kick-Off is independent and not connected to any league, club or broadcaster. <a href="/#about">About</a><br><br>© 2026 Couch Kick-Off. All rights reserved.</p>
-</div>
+</main>
 <script>(function(){var n=Date.now();document.querySelectorAll('.m[data-ko]').forEach(function(e){if(Date.parse(e.dataset.ko)+150*60000<n)e.remove()});document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()})})();</script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1c6cd6949d724fe697ffd4b014f24d91"}'></script>
@@ -377,7 +395,7 @@ for (const c of COMPS) {
   const dm = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', timeZone: 'UTC' });
   const range = fri.slice(0, 7) === sun.slice(0, 7) ? `${dm(fri)} to ${longDate(sun)}` : `${longDate(fri)} to ${longDate(sun)}`;
   const partial = wk.length < 3;
-  extraPages.push({ slug: WEEKEND, crumb: 'This weekend', h1: 'Football on TV this weekend', list, showComp: true,
+  extraPages.push({ slug: WEEKEND, crumb: 'This weekend', h1: 'Football on TV this weekend', list, showComp: true, share: true,
     title: 'Football on TV this weekend: every UK channel and kick-off time | Couch Kick-Off',
     desc: `Every football match on UK TV this weekend (${range}): Premier League, EFL, Scottish, European and more, with channels and kick-off times. Checked daily.`,
     lead: partial ? `Every televised game still to come this weekend (${esc(range)}), with the UK channel and kick-off time. ${list.length} ${list.length === 1 ? 'game' : 'games'} on TV.`
