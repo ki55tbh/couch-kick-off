@@ -293,7 +293,9 @@ function card2(m, showComp) {
 const BIG = new Function(src.match(/const BIG = \[.*?\];/)[0] + ' return BIG;')();
 function shareBlock(list) {
   const FREE_RX = new Function(src.match(/const FREE = \/.*?\/;/)[0] + ' return FREE;')();
-  const items = list.filter(m => m.ch.some(c => c !== 'TV pick TBC' && c !== 'Not on UK TV')).map(m => ({ d: m.d, t: m.t, h: m.h, a: m.a, b: BIG.includes(m.c) ? 1 : 0,
+  // Short team names, as on the cards (Newcastle, Man City, Nott'm Forest), so each game fits on one line
+  const SHORT = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
+  const items = list.filter(m => m.ch.some(c => c !== 'TV pick TBC' && c !== 'Not on UK TV')).map(m => ({ d: m.d, t: m.t, h: SHORT(m.h), a: SHORT(m.a), b: BIG.includes(m.c) ? 1 : 0,
     ch: m.ch.filter(c => c !== 'TV pick TBC' && c !== 'Not on UK TV'), x: m.exp.filter(c => m.ch.includes(c)), ko: m.t === 'TBC' ? 0 : Date.parse(`${m.d}T${m.t}:00${ukOffset(m.d, m.t)}`) }));
   if (!items.length) return { btn: '', js: '' };
   const btn = ` <button type="button" class="shl" id="shareWk"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3M7.2 11.2l5.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Share these games</button>`;
