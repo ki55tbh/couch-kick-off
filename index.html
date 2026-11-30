@@ -444,10 +444,10 @@ const CARD_COMP = {'Champions League':'UEFA Champions League','Europa League':'U
 const PRIME_NOTE = "Prime Video shows one Tuesday game a week; its UK pick isn't confirmed";
 // date time | home | away | comp | channels | note
 // Updated by the scheduled task on every run. status: 'ok' or 'failed'.
-const UPDATED = {last_ok:'2026-11-30T09:44', last_attempt:'2026-11-30T09:44', status:'ok', summary:'6 new televised fixtures expected (2 Jan EFL picks on Sky Sports+ and rearranged Rotherham v Crawley on 2 Feb), 2 exact channels (Kairat v Craiova TNT Sports 2, Premier Sports Cup final Premier Sports 1), 2 date changes (Colchester v Fleetwood to Sun 20 Dec 1pm, Walsall v Barnet rearranged to 2 Feb); today to Wednesday unchanged', changes:{"d":"2026-11-30","n":{"added":6,"confirmed":0,"exact":2,"channels":1,"times":0,"moved":2,"notv":0},"l":[["Cambridge United v Mansfield Town","added, on Sky Sports+ and NOW","2027-01-02","15:00"],["Plymouth Argyle v Luton Town","added, on Sky Sports+ and NOW","2027-01-02","15:00"],["Kairat Almaty v Universitatea Craiova","now also on TNT Sports 2","2026-12-10","15:30"],["Hibernian v Rangers","exact channel: Premier Sports 1","2026-12-13","15:00"],["Colchester United v Fleetwood Town","moved to Sun 20 Dec 13:00","2026-12-20","13:00"],["Walsall v Barnet","moved to Tue 2 Feb 19:45","2027-02-02","19:45"],["Stockport County v Burton Albion","added, on Sky Sports+ and NOW","2027-01-02","15:00"],["Gillingham v Exeter City","added, on Sky Sports+ and NOW","2027-01-02","15:00"],["Northampton Town v Bristol Rovers","added, on Sky Sports+ and NOW","2027-01-02","15:00"],["Rotherham United v Crawley Town","added, on Sky Sports+ and NOW","2027-02-02","19:45"],["Walsall v Barnet","exact channel: Sky Sports+","2027-02-02","19:45"]],"more":0}};
+const UPDATED = {last_ok:'2026-11-30T09:44', last_attempt:'2026-11-30T09:44', status:'ok', summary:'6 new televised fixtures expected (2 Jan EFL picks on Sky Sports+ and rearranged Rotherham v Crawley on 2 Feb), 2 exact channels (Kairat v Craiova TNT Sports 2, Premier Sports Cup final Premier Sports 1), 2 date changes (Colchester v Fleetwood to Sun 20 Dec 1pm, Walsall v Barnet rearranged to 2 Feb); today to Wednesday unchanged. Weekly audit: 6 corrections (Leyton Orient v Peterborough kick-off now 7pm; Sky channels for Coventry v Ipswich, Spurs v Fulham, Forest v Brighton, Spurs v Arsenal and Burnley v Preston), 0 missing games, 0 Expected games confirmed', changes:{"d":"2026-11-30","n":{"added":6,"confirmed":0,"exact":2,"channels":1,"times":0,"moved":2,"notv":0},"l":[["Cambridge United v Mansfield Town","added, on Sky Sports+ and NOW","2027-01-02","15:00"],["Plymouth Argyle v Luton Town","added, on Sky Sports+ and NOW","2027-01-02","15:00"],["Kairat Almaty v Universitatea Craiova","now also on TNT Sports 2","2026-12-10","15:30"],["Hibernian v Rangers","exact channel: Premier Sports 1","2026-12-13","15:00"],["Colchester United v Fleetwood Town","moved to Sun 20 Dec 13:00","2026-12-20","13:00"],["Walsall v Barnet","moved to Tue 2 Feb 19:45","2027-02-02","19:45"],["Stockport County v Burton Albion","added, on Sky Sports+ and NOW","2027-01-02","15:00"],["Gillingham v Exeter City","added, on Sky Sports+ and NOW","2027-01-02","15:00"],["Northampton Town v Bristol Rovers","added, on Sky Sports+ and NOW","2027-01-02","15:00"],["Rotherham United v Crawley Town","added, on Sky Sports+ and NOW","2027-02-02","19:45"],["Walsall v Barnet","exact channel: Sky Sports+","2027-02-02","19:45"]],"more":0}};
 // Weekly accuracy audit history, written by the Monday audit task (not shown on the page). Newest last.
 // Each entry: {week:'YYYY-MM-DD', checked:N, correct:N, incorrect:N, unverified:N, fixed:N}
-const AUDITS = [{week:'2026-11-16', checked:81, correct:46, incorrect:2, unverified:33, missing:0, fixed:2, expected:0, promoted:0, bcast_confirmed:36}, {week:'2026-11-23', method:2, f_checked:120, f_correct:120, f_incorrect:0, f_unverified:0, b_checked:120, b_correct:79, b_partial:13, b_incorrect:0, b_unverified:28, missing:20, completeness:'partial', fixed:0, expected:0, promoted:0, ppv_exceptions:3, listed:112, note:'Revised 23 Nov after review of the original report (ChatGPT recheck, confirmed by Gareth): 13 of the 41 unverified broadcasts were PARTIAL (7 Sky Sports Ultra HDR not confirmed, 6 additional TNT Sports channels or Ultimate not confirmed), 28 UNVERIFIED. 16 Conference League games streamed only on HBO Max were missing and added (BLANKET basis: hbomax.com/gb/en/sports/football). Completeness before fixes 112/132 (84.8%), 132/132 after all 20 additions; still PARTIAL because some broadcaster schedules could not be checked'}];
+const AUDITS = [{week:'2026-11-16', checked:81, correct:46, incorrect:2, unverified:33, missing:0, fixed:2, expected:0, promoted:0, bcast_confirmed:36}, {week:'2026-11-23', method:2, f_checked:120, f_correct:120, f_incorrect:0, f_unverified:0, b_checked:120, b_correct:79, b_partial:13, b_incorrect:0, b_unverified:28, missing:20, completeness:'partial', fixed:0, expected:0, promoted:0, ppv_exceptions:3, listed:112, note:'Revised 23 Nov after review of the original report (ChatGPT recheck, confirmed by Gareth): 13 of the 41 unverified broadcasts were PARTIAL (7 Sky Sports Ultra HDR not confirmed, 6 additional TNT Sports channels or Ultimate not confirmed), 28 UNVERIFIED. 16 Conference League games streamed only on HBO Max were missing and added (BLANKET basis: hbomax.com/gb/en/sports/football). Completeness before fixes 112/132 (84.8%), 132/132 after all 20 additions; still PARTIAL because some broadcaster schedules could not be checked'}, {week:'2026-11-30', method:2, f_checked:92, f_correct:90, f_incorrect:1, f_unverified:1, b_checked:92, b_correct:48, b_partial:6, b_incorrect:5, b_unverified:33, b_blanket:11, missing:0, completeness:'partial', fixed:6, expected:3, promoted:0, ppv_exceptions:2}];
 const RAW = `
 2026-11-14 10:15|Japan|Brazil|International Friendly|NOTV|No UK broadcaster has been announced. Played at the National Stadium, Singapore
 2026-11-14 21:30|Haiti|USA|CONCACAF Nations League|YouTube (CONCACAF)|Free to watch on CONCACAF's YouTube channel
@@ -1491,7 +1491,7 @@ const RAW = `
 2026-11-29 14:05|Fulham|Bournemouth|PL|Sky Sports+,NOW
 2026-11-29 14:05|Sunderland|Tottenham Hotspur|PL|Sky Sports Main Event,Sky Sports Ultra HDR,NOW
 2026-11-29 16:30|Arsenal|Manchester City|PL|Sky Sports Main Event,Sky Sports Premier League,Sky Sports Ultra HDR,NOW
-2026-12-01 20:00|Coventry City|Ipswich Town|PL|Sky Sports Main Event,Sky Sports Premier League,Sky Sports Ultra HDR,NOW
+2026-12-01 20:00|Coventry City|Ipswich Town|PL|Sky Sports Main Event,Sky Sports Football,Sky Sports Ultra HDR,NOW
 2026-12-02 19:30|Chelsea|Crystal Palace|PL|Sky Sports Cricket,NOW
 2026-12-02 19:30|Hull City|Nottingham Forest|PL|Sky Sports NFL,NOW
 2026-12-02 19:30|Liverpool|Sunderland|PL|Sky Sports Main Event,Sky Sports Ultra HDR,NOW
@@ -1501,19 +1501,19 @@ const RAW = `
 2026-12-02 20:15|Aston Villa|Everton|PL|Sky Sports F1,Sky Sports Ultra HDR,NOW
 2026-12-02 20:15|Brentford|Arsenal|PL|Sky Sports Football,Sky Sports Ultra HDR,NOW
 2026-12-02 20:15|Newcastle United|Manchester United|PL|Sky Sports Premier League,Sky Sports Ultra HDR,NOW
-2026-12-03 20:00|Tottenham Hotspur|Fulham|PL|Sky Sports Main Event,Sky Sports Premier League,Sky Sports Ultra HDR,NOW
+2026-12-03 20:00|Tottenham Hotspur|Fulham|PL|Sky Sports Main Event,Sky Sports Football,Sky Sports Ultra HDR,NOW
 2026-12-04 20:00|Sheffield United|West Ham United|CH|Sky Sports Main Event,Sky Sports Football,Sky Sports Ultra HDR,NOW
 2026-12-05 12:30|Chelsea|Liverpool|PL|TNT Sports 1,TNT Sports Ultimate,HBO Max
 2026-12-05 12:30|Bolton Wanderers|Blackburn Rovers|CH|Sky Sports Main Event,Sky Sports Football,Sky Sports Ultra HDR,NOW
 2026-12-05 12:30|Middlesbrough|Derby County|CH|Sky Sports+,NOW
 2026-12-05 12:30|Watford|Millwall|CH|Sky Sports+,NOW
-2026-12-05 17:30|Nottingham Forest|Brighton|PL|Sky Sports Main Event,Sky Sports Premier League,Sky Sports Ultra HDR,NOW
+2026-12-05 17:30|Nottingham Forest|Brighton|PL|Sky Sports Main Event,Sky Sports Football,Sky Sports Ultra HDR,NOW
 2026-12-05 17:30|St Mirren|Hearts|SPL|Premier Sports 1
 2026-12-05 20:00|Brentford|Manchester City|PL|Sky Sports Main Event,Sky Sports Premier League,Sky Sports Ultra HDR,NOW
-2026-12-06 12:00|Burnley|Preston North End|CH|Sky Sports Main Event,Sky Sports Football,Sky Sports Ultra HDR,NOW
+2026-12-06 12:00|Burnley|Preston North End|CH|Sky Sports Football,Sky Sports Ultra HDR,NOW
 2026-12-06 14:00|Everton|Fulham|PL|Sky Sports Premier League,NOW
 2026-12-06 14:00|Newcastle United|Sunderland|PL|Sky Sports Main Event,Sky Sports Ultra HDR,NOW
-2026-12-06 16:30|Tottenham Hotspur|Arsenal|PL|Sky Sports Main Event,Sky Sports Premier League,Sky Sports Ultra HDR,NOW
+2026-12-06 16:30|Tottenham Hotspur|Arsenal|PL|Sky Sports Main Event,Sky Sports Football,Sky Sports Ultra HDR,NOW
 2026-12-07 20:00|Hibernian|Rangers|SPL|Sky Sports Main Event,Sky Sports Football,Sky Sports Ultra HDR,NOW
 2026-12-08 17:45|Viking|Feyenoord|UCL|T
 2026-12-08 17:45|Villarreal|Sabah|UCL|T
@@ -2092,7 +2092,7 @@ const RAW = `
 2026-12-01 19:45|Burton Albion|Wigan Athletic|L1|Sky Sports+,NOW
 2026-12-01 19:45|Cambridge United|Leicester City|L1|Sky Sports+,NOW
 2026-12-01 19:45|Huddersfield Town|Stevenage|L1|Sky Sports+,NOW
-2026-12-01 19:45|Leyton Orient|Peterborough United|L1|Sky Sports+,NOW
+2026-12-01 19:00|Leyton Orient|Peterborough United|L1|Sky Sports+,NOW
 2026-12-01 19:45|Mansfield Town|Stockport County|L1|Sky Sports+,NOW
 2026-12-01 19:45|Notts County|AFC Wimbledon|L1|Sky Sports+,NOW
 2026-12-01 19:45|Oxford United|Sheffield Wednesday|L1|Sky Sports+,NOW

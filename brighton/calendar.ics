@@ -32,10 +32,9 @@ DTSTAMP:20261130T094400Z
 DTSTART:20261205T173000Z
 DTEND:20261205T193000Z
 SUMMARY:Nottingham Forest v Brighton · Sky Sports Main Event
-LOCATION:Sky Sports Main Event\, Sky Sports Premier League\, Sky Sports Ult
- ra HDR
-DESCRIPTION:Premier League\nOn TV: Sky Sports Main Event\, Sky Sports Premi
- er League\, Sky Sports Ultra HDR\nhttps://couchkickoff.co.uk/brighton/
+LOCATION:Sky Sports Main Event\, Sky Sports Football\, Sky Sports Ultra HDR
+DESCRIPTION:Premier League\nOn TV: Sky Sports Main Event\, Sky Sports Footb
+ all\, Sky Sports Ultra HDR\nhttps://couchkickoff.co.uk/brighton/
 URL:https://couchkickoff.co.uk/brighton/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

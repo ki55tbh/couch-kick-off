@@ -14,15 +14,15 @@ UID:burnley-preston-north-end-championship@couchkickoff.co.uk
 DTSTAMP:20261130T094400Z
 DTSTART:20261206T120000Z
 DTEND:20261206T140000Z
-SUMMARY:Burnley v Preston North End · Sky Sports Main Event
-LOCATION:Sky Sports Main Event\, Sky Sports Football\, Sky Sports Ultra HDR
-DESCRIPTION:EFL Championship\nOn TV: Sky Sports Main Event\, Sky Sports Foo
- tball\, Sky Sports Ultra HDR\nhttps://couchkickoff.co.uk/burnley/
+SUMMARY:Burnley v Preston North End · Sky Sports Football
+LOCATION:Sky Sports Football\, Sky Sports Ultra HDR
+DESCRIPTION:EFL Championship\nOn TV: Sky Sports Football\, Sky Sports Ultra
+  HDR\nhttps://couchkickoff.co.uk/burnley/
 URL:https://couchkickoff.co.uk/burnley/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Burnley v Preston North End on Sky Sports Main Event in 1 hour
+DESCRIPTION:Burnley v Preston North End on Sky Sports Football in 1 hour
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
