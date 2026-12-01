@@ -113,8 +113,11 @@ const compSlug = c => slugify(c) + '-on-tv';
 // Team colours, the same as the home page (KIT, kit, lum and teamColour taken from index.html)
 const { teamColour: tColour, lum: tLum } = new Function(cut('const KIT=', 'const SHORTN') + '; return {teamColour, lum};')();
 const tStyle = t => { const c = tColour(t); return c && tLum(c) < .9 ? ` style="color:${c}"` : ''; };
-const teamLink = t => SLUG_OF[t] ? `<a class="tl" href="/${SLUG_OF[t]}/"${tStyle(t)}>${esc(t)}</a>` : `<span${tStyle(t)}>${esc(t)}</span>`;
-const teamPlain = t => `<span${tStyle(t)}>${esc(t)}</span>`;
+// Short names on cards (Tottenham, West Ham, Man Utd), as on the home page, so fixtures stay on one line; full name kept as a hover title
+const TSHORT = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
+const tName = t => TSHORT(t) === t ? esc(t) : `<span title="${esc(t)}">${esc(TSHORT(t))}</span>`;
+const teamLink = t => SLUG_OF[t] ? `<a class="tl" href="/${SLUG_OF[t]}/"${tStyle(t)}>${tName(t)}</a>` : `<span${tStyle(t)}>${tName(t)}</span>`;
+const teamPlain = t => `<span${tStyle(t)}>${tName(t)}</span>`;
 const compLink = c => COMPS.includes(c) ? `<a class="tl" href="/${compSlug(c)}/">${esc(c)}</a>` : esc(c);
 // Fuller names on fixture cards only (same list as CARD_COMP in index.html)
 const CARD_COMP = {'Champions League':'UEFA Champions League','Europa League':'UEFA Europa League','Conference League':'UEFA Conference League','Championship':'EFL Championship','League One':'EFL League One','League Two':'EFL League Two'};
@@ -144,13 +147,21 @@ const badges = m => m.ch.map(c => (c === 'Not on UK TV' || c === 'TV pick TBC') 
 const isTV = m => !m.ch.includes('Not on UK TV') && !m.ch.includes('TV pick TBC');
 const chanText = (m, all) => { const c = m.ch.filter(x => x !== 'NOW' && x !== 'HBO Max'); const l = c.length ? c : m.ch; return all ? l.join(', ') : l[0]; };
 
+// Ground for a fixture, same rule as the home page (venueOf in index.html): special venue if listed, else the home club's ground.
+const GROUNDS_ = (() => { const m = src.match(/const GROUNDS=(\{.*?\});/); return m ? JSON.parse(m[1]) : {}; })();
+const INTL_ = (() => { const m = src.match(/const INTL=(\[.*?\]);/); return m ? JSON.parse(m[1].replace(/'/g, '"')) : []; })();
+const venueOf = m => VENUES[`${m.d}|${m.h}|${m.a}`] || (m.a && !INTL_.includes(m.c) && !/Friendly|U21|Women|WSL|\(W\)/.test(m.c) && GROUNDS_[m.h]) || '';
+
+const PIN = '<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const venueLine = m => venueOf(m) ? `<div class="venue">${PIN}${esc(venueOf(m))}</div>` : '';
+
 function card(m, team) {
   const notv = m.ch.includes('Not on UK TV'), pending = m.ch.includes('TV pick TBC');
   const opp = m.h === team ? m.a : m.h, ha = m.h === team ? 'H' : 'A';
   const ko = m.t === 'TBC' ? '' : ` data-ko="${m.d}T${m.t}:00${ukOffset(m.d, m.t)}"`;
   return `<div class="m${pending ? ' tbcm' : ''}${notv ? ' notvm' : ''}"${ko}><div class="ko"><span class="dt">${m.d === 'TBC' ? 'TBC' : longDate(m.d).replace(/^(\S+) /, '<span>$1</span> ')}</span>${m.t}${m.t === 'TBC' ? '' : '<small>UK</small>'}</div><div>
-    <div class="teams">${m.h === team ? teamPlain(m.h) : teamLink(m.h)} <span class="vaw"><span class="v">v</span>${m.a === team ? teamPlain(m.a) : teamLink(m.a)}</span></div>
-    <div class="comp">${cardCompLink(m.c)}${isRound(m.n) ? ` · ${esc(m.n)}` : ''} · ${VENUES[`${m.d}|${m.h}|${m.a}`] ? esc(VENUES[`${m.d}|${m.h}|${m.a}`]) : (ha === 'H' ? 'Home' : 'Away')}${notv ? `<span class="notvtag"> · ${m.c === 'Premier League' ? '3pm, not on UK TV' : 'Not on UK TV'}</span>` : ''}</div>${notv ? '' : `<div class="ch">${badges(m)}</div>`}
+    <div class="teams">${m.h === team ? teamPlain(m.h) : teamLink(m.h)} <span class="vaw"><span class="v">v</span>${m.a === team ? teamPlain(m.a) : teamLink(m.a)}</span></div>${venueLine(m)}
+    <div class="comp">${cardCompLink(m.c)}${isRound(m.n) ? ` · ${esc(m.n)}` : ''}${notv ? `<span class="notvtag"> · ${m.c === 'Premier League' ? '3pm, not on UK TV' : 'Not on UK TV'}</span>` : ''}</div>${notv ? '' : `<div class="ch">${badges(m)}</div>`}
     ${m.n && !notv && !isRound(m.n) ? `<div class="note">${esc(m.n)}</div>` : ''}</div></div>`;
 }
 
@@ -182,7 +193,6 @@ function whereBox(team) {
 
 // Team page <title>: the next televised game, so the answer shows straight in Google.
 // "West Ham United on TV: Sheff Utd (A), Fri 4 Dec 20:00, Sky Sports"
-const TSHORT = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
 const chFamily = c => /^Sky Sports\+/.test(c) ? 'Sky Sports+' : /^Sky Sports/.test(c) ? 'Sky Sports' : /^TNT Sports/.test(c) ? 'TNT Sports'
   : /Prime Video/.test(c) ? 'Prime Video' : /^BBC/.test(c) ? 'BBC' : /^ITV/.test(c) ? 'ITV' : /^STV/.test(c) ? 'STV'
   : /^Premier Sports/.test(c) ? 'Premier Sports' : /^DAZN/.test(c) ? 'DAZN' : /^YouTube/.test(c) ? 'YouTube' : c;
@@ -267,7 +277,7 @@ ${style}
 <main class="tp">
 <a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"></a>
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(team)}</nav>
-<h1 class="th1">${esc(team)} on TV</h1>
+<h1 class="th1"><span${tStyle(team)}>${esc(team)}</span> on TV</h1>
 <p class="lead">${LEAGUE_OF[team] === 'Premier League'
   ? `Every upcoming ${esc(team)} match, with the UK TV channel and kick-off time. ${tvCount} of the ${list.length} games listed are already confirmed or expected on TV.`
   : list.length ? `Upcoming ${esc(team)} matches confirmed or expected on UK TV, with channels and kick-off times. More games are added as broadcasters announce their picks.`
@@ -310,8 +320,8 @@ const HORIZON = addDays(ukToday, 56);
 function card2(m, showComp) {
   const ko = m.t === 'TBC' ? '' : ` data-ko="${m.d}T${m.t}:00${ukOffset(m.d, m.t)}"`;
   return `<div class="m"${ko}><div class="ko">${m.t}${m.t === 'TBC' ? '' : '<small>UK</small>'}</div><div>
-    <div class="teams">${teamLink(m.h)} <span class="vaw"><span class="v">v</span>${teamLink(m.a)}</span></div>
-    ${showComp ? `<div class="comp">${cardCompLink(m.c)}${isRound(m.n) ? ` · ${esc(m.n)}` : ''}</div>` : (isRound(m.n) ? `<div class="comp rnd">${esc(m.n)}</div>` : '')}<div class="ch">${badges(m)}</div>
+    <div class="teams">${teamLink(m.h)} <span class="vaw"><span class="v">v</span>${teamLink(m.a)}</span></div>${venueLine(m)}
+    <div class="comp">${showComp ? cardCompLink(m.c) : esc(CARD_COMP[m.c] || m.c)}${isRound(m.n) ? ` · ${esc(m.n)}` : ''}</div><div class="ch">${badges(m)}</div>
     ${m.n && !isRound(m.n) ? `<div class="note">${esc(m.n)}</div>` : ''}</div></div>`;
 }
 // "Share these games" on the weekend page: the same plain-text message as the home page's weekend view
