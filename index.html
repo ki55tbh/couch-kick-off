@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="3d84124db132">
+<meta name="ck-build" content="176ac305bf5a">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -279,7 +279,7 @@ main>.month:first-child{margin-top:10px}
 @media(prefers-reduced-motion:reduce){.livetag i{animation:none}}
 .m.tbcm{background:#fcfdfb}
 .b.exp{border-style:dashed}
-.exptag{font-size:10px;font-weight:800;color:var(--muted);background:#fff;border:1px dashed #a9b8ae;border-radius:7px;padding:3px 7px;align-self:center;letter-spacing:.06em;text-transform:uppercase}
+.exptag{font-size:10px;font-weight:800;color:var(--muted);background:#fff;border:1px dashed #a9b8ae;border-radius:7px;padding:3px 7px;align-self:center;letter-spacing:.06em;text-transform:uppercase}.exptag{font-family:inherit;cursor:pointer;line-height:normal}.exptag::after{content:"?";display:inline-block;margin-left:4px;width:12px;height:12px;line-height:12px;border-radius:50%;background:#e4ebe6;color:var(--muted);font-size:9px;text-align:center;letter-spacing:0}.expnote{font-size:12.5px;color:var(--muted);background:#f6f8f6;border:1px dashed #a9b8ae;border-radius:8px;padding:6px 9px;margin-top:7px;line-height:1.4}
 .freetag{font-size:10px;font-weight:800;color:var(--green);background:var(--lime-soft);border:1px solid #c9eea3;border-radius:7px;padding:3px 7px;align-self:center;letter-spacing:.06em}
 .note{font-size:12px;color:var(--warn);margin-top:7px;font-weight:500}
 .empty{color:var(--muted);text-align:center;padding:48px 0;font-weight:500}
@@ -2469,6 +2469,8 @@ document.addEventListener('click',e=>{const x=e.target.closest('[data-cv]');if(x
 document.addEventListener('keydown',e=>{const x=e.target.closest&&e.target.closest('[data-cv]');if(x&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openComp(x.dataset.cv)}});
 $('teamPill').addEventListener('click',e=>{if(e.target.closest('[data-fav]')){toggleFav(st.q);return}if(e.target.closest('[data-close]'))closeView()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(b)openTeam(b.dataset.all)});
+// Tap "Expected" for a one-line explanation under the channels (hover titles don't show on phones)
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.exptag');if(!t)return;var ch=t.closest('.ch');if(!ch)return;var n=ch.nextElementSibling;if(n&&n.classList.contains('expnote')){n.remove();t.setAttribute('aria-expanded','false');return}ch.insertAdjacentHTML('afterend','<div class="expnote" role="note">The broadcaster has the rights to this competition but hasn\'t confirmed this game yet. The badge turns solid once it\'s confirmed.</div>');t.setAttribute('aria-expanded','true')});
 
 // ---------- Render ----------
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2537,7 +2539,7 @@ function repLink(m){const who=m.a?`${m.h} v ${m.a}`:m.h;const chans=m.ch.map(c=>
   return `<a class="rep" href="mailto:${REPORT_TO}?subject=${encodeURIComponent('Couch Kick-Off: mistake in '+who)}&body=${encodeURIComponent(body)}" title="Report a mistake in this listing">Report</a>`}
 function card(m,showDate){
   const swrap=t=>esc(t).replace(/^(Sky )?Sports (?=\S)/,'$1<span class="sw">Sports </span>');
-  const badges=m.ch.map(c=>(c==='Not on UK TV'||c==='TV pick TBC')?`<span class="b ${c==='Not on UK TV'?'notv':'tbc'}">${esc(c)}</span>`:(/^Sky (Sports|Mix)/.test(c)?bWrap(c,`<span class="b skyb"><span class="s1">${esc(c.split(' ')[0])}</span><span class="s2">${swrap(c.split(' ').slice(1).join(' '))}${ext(c)}</span></span>`):(m.exp.includes(c)?bWrap(c,`<span class="b exp" style="${expStyle(c)}" title="${esc(c)} holds the rights but hasn't confirmed this match yet">${swrap(c)}${ext(c)}</span>`)+(c===m.ch.filter(x=>m.exp.includes(x)).pop()?`<span class="exptag">Expected</span>`:''):bWrap(c,`<span class="b" style="${brandStyle(c)}">${swrap(c)}${ext(c)}</span>`)))).join('')+(m.ch.some(c=>FREE.test(c))?'<span class="freetag">FREE</span>':'');
+  const badges=m.ch.map(c=>(c==='Not on UK TV'||c==='TV pick TBC')?`<span class="b ${c==='Not on UK TV'?'notv':'tbc'}">${esc(c)}</span>`:(/^Sky (Sports|Mix)/.test(c)?bWrap(c,`<span class="b skyb"><span class="s1">${esc(c.split(' ')[0])}</span><span class="s2">${swrap(c.split(' ').slice(1).join(' '))}${ext(c)}</span></span>`):(m.exp.includes(c)?bWrap(c,`<span class="b exp" style="${expStyle(c)}" title="${esc(c)} holds the rights but hasn't confirmed this match yet">${swrap(c)}${ext(c)}</span>`)+(c===m.ch.filter(x=>m.exp.includes(x)).pop()?`<button type="button" class="exptag" aria-expanded="false" title="What does Expected mean?">Expected</button>`:''):bWrap(c,`<span class="b" style="${brandStyle(c)}">${swrap(c)}${ext(c)}</span>`)))).join('')+(m.ch.some(c=>FREE.test(c))?'<span class="freetag">FREE</span>':'');
   const pending=m.ch.includes('TV pick TBC'); const notv=m.ch.includes('Not on UK TV');
   const live=isLive(m)&&!notv&&!pending;
   return `<div class="m${isFav(m)?' fav':isFavComp(m.c)?' favc':''}${m.past?' past':''}${pending?' tbcm':''}${notv?' notvm':''}${live?' onair':''}">${live?`<span class="tagrow"><span class="livetag"><i></i>On now</span>${!showDate&&isFav(m)?'<span class="favtag"><i class="sv" aria-hidden="true"></i> FAVOURITE</span>':''}</span>`:''}<div class="ko">${showDate?`<span class="dt">${m.d==='TBC'?'TBC':shortDate(m.d).replace(/^(\S+) /,'<span>$1</span> ')}</span>`:''}${m.t}${m.t==='TBC'?'':'<small>UK</small>'}</div><div>

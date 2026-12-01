@@ -142,7 +142,7 @@ function ukOffset(d, t) { // "+00:00" or "+01:00" for a UK local date/time
 const swrap = t => esc(t).replace(/^(Sky )?Sports (?=\S)/, '$1<span class="sw">Sports </span>');
 const badges = m => m.ch.map(c => (c === 'Not on UK TV' || c === 'TV pick TBC') ? `<span class="b ${c === 'Not on UK TV' ? 'notv' : 'tbc'}">${esc(c)}</span>` :
   (/^Sky (Sports|Mix)/.test(c) ? bWrap(c, `<span class="b skyb"><span class="s1">${esc(c.split(' ')[0])}</span><span class="s2">${swrap(c.split(' ').slice(1).join(' '))}${ext(c)}</span></span>`) :
-  (m.exp.includes(c) ? bWrap(c, `<span class="b exp" style="${expStyle(c)}" title="${esc(c)} holds the rights but hasn't confirmed this match yet">${swrap(c)}${ext(c)}</span>`) + '<span class="exptag">Expected</span>' :
+  (m.exp.includes(c) ? bWrap(c, `<span class="b exp" style="${expStyle(c)}" title="${esc(c)} holds the rights but hasn't confirmed this match yet">${swrap(c)}${ext(c)}</span>`) + '<button type="button" class="exptag" aria-expanded="false" title="What does Expected mean?">Expected</button>' :
   bWrap(c, `<span class="b" style="${brandStyle(c)}">${swrap(c)}${ext(c)}</span>`)))).join('') + (m.ch.some(c => FREE.test(c)) ? '<span class="freetag">FREE</span>' : '');
 const isTV = m => !m.ch.includes('Not on UK TV') && !m.ch.includes('TV pick TBC');
 const chanText = (m, all) => { const c = m.ch.filter(x => x !== 'NOW' && x !== 'HBO Max'); const l = c.length ? c : m.ch; return all ? l.join(', ') : l[0]; };
@@ -295,6 +295,7 @@ b.addEventListener('click',function(e){e.stopPropagation();if(dev==='apple'){loc
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1c6cd6949d724fe697ffd4b014f24d91"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<script>document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.exptag');if(!t)return;var ch=t.closest('.ch');if(!ch)return;var n=ch.nextElementSibling;if(n&&n.classList.contains('expnote')){n.remove();t.setAttribute('aria-expanded','false');return}ch.insertAdjacentHTML('afterend','<div class="expnote" role="note">The broadcaster has the rights to this competition but hasn\\'t confirmed this game yet. The badge turns solid once it\\'s confirmed.</div>');t.setAttribute('aria-expanded','true')});</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 </body>
 </html>
@@ -409,6 +410,7 @@ ${sh.js}
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1c6cd6949d724fe697ffd4b014f24d91"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<script>document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.exptag');if(!t)return;var ch=t.closest('.ch');if(!ch)return;var n=ch.nextElementSibling;if(n&&n.classList.contains('expnote')){n.remove();t.setAttribute('aria-expanded','false');return}ch.insertAdjacentHTML('afterend','<div class="expnote" role="note">The broadcaster has the rights to this competition but hasn\\'t confirmed this game yet. The badge turns solid once it\\'s confirmed.</div>');t.setAttribute('aria-expanded','true')});</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 </body>
 </html>

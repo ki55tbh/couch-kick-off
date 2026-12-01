@@ -276,7 +276,7 @@ main>.month:first-child{margin-top:10px}
 @media(prefers-reduced-motion:reduce){.livetag i{animation:none}}
 .m.tbcm{background:#fcfdfb}
 .b.exp{border-style:dashed}
-.exptag{font-size:10px;font-weight:800;color:var(--muted);background:#fff;border:1px dashed #a9b8ae;border-radius:7px;padding:3px 7px;align-self:center;letter-spacing:.06em;text-transform:uppercase}
+.exptag{font-size:10px;font-weight:800;color:var(--muted);background:#fff;border:1px dashed #a9b8ae;border-radius:7px;padding:3px 7px;align-self:center;letter-spacing:.06em;text-transform:uppercase}.exptag{font-family:inherit;cursor:pointer;line-height:normal}.exptag::after{content:"?";display:inline-block;margin-left:4px;width:12px;height:12px;line-height:12px;border-radius:50%;background:#e4ebe6;color:var(--muted);font-size:9px;text-align:center;letter-spacing:0}.expnote{font-size:12.5px;color:var(--muted);background:#f6f8f6;border:1px dashed #a9b8ae;border-radius:8px;padding:6px 9px;margin-top:7px;line-height:1.4}
 .freetag{font-size:10px;font-weight:800;color:var(--green);background:var(--lime-soft);border:1px solid #c9eea3;border-radius:7px;padding:3px 7px;align-self:center;letter-spacing:.06em}
 .note{font-size:12px;color:var(--warn);margin-top:7px;font-weight:500}
 .empty{color:var(--muted);text-align:center;padding:48px 0;font-weight:500}
@@ -381,6 +381,7 @@ b.addEventListener('click',function(e){e.stopPropagation();if(dev==='apple'){loc
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1c6cd6949d724fe697ffd4b014f24d91"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<script>document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.exptag');if(!t)return;var ch=t.closest('.ch');if(!ch)return;var n=ch.nextElementSibling;if(n&&n.classList.contains('expnote')){n.remove();t.setAttribute('aria-expanded','false');return}ch.insertAdjacentHTML('afterend','<div class="expnote" role="note">The broadcaster has the rights to this competition but hasn\'t confirmed this game yet. The badge turns solid once it\'s confirmed.</div>');t.setAttribute('aria-expanded','true')});</script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>
 </body>
 </html>
