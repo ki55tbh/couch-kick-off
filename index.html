@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="4415fea3d38d">
+<meta name="ck-build" content="b690500f8c58">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -261,7 +261,7 @@ main>.month:first-child{margin-top:10px}
 .cshort{display:none}.chips.short .cfull{display:none}.chips.short .cshort{display:inline}
 .chips .chip{transition:background-color .15s,border-color .15s,color .15s}.chips.tight .chip{padding-left:6px;padding-right:6px}.chips.tight .chip[data-g="0"]{padding-left:10px;padding-right:10px}
 /* Phones: draw the arrow as a shape so it is the same size on every phone (font arrows vary a lot) */.chevs{display:none}@media not all and (hover:hover) and (pointer:fine){.chev{display:none}.chevs{display:inline-block;width:8px;height:6px;vertical-align:1px}}
-#compPanel{position:relative;margin:-3px 0 2px;padding:10px 12px;border:1px solid var(--line2);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+#compPanel{position:relative;margin:-3px 0 2px;padding:10px 12px;border:1px solid var(--line2);border-radius:14px;background:#fff;box-shadow:var(--shadow)}.myteams.await{box-shadow:0 0 0 2px var(--green),var(--shadow);transition:box-shadow .2s}
 #compPanel .cph{font:800 13px Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--ink,#0f172a);margin:0 36px 8px 0}
 #compPanel .x{position:absolute;top:2px;right:2px;width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}#compPanel .x:hover{background:#f1f4f1;color:var(--text)}#compPanel .x svg{width:14px;height:14px}
 #compPanel .cpl{display:flex;flex-wrap:wrap;gap:6px}
@@ -2356,7 +2356,7 @@ $('days').addEventListener('scroll',dayNav,{passive:true});window.addEventListen
 $('dPrev').onclick=()=>$('days').scrollBy({left:-$('days').clientWidth*0.8,behavior:'smooth'});$('dNext').onclick=()=>$('days').scrollBy({left:$('days').clientWidth*0.8,behavior:'smooth'});
 function chipFade(){chips.classList.toggle('more',chips.scrollLeft+chips.clientWidth<chips.scrollWidth-4)}
 chips.addEventListener('scroll',chipFade,{passive:true});window.addEventListener('resize',chipFade);
-GROUPS.forEach((g,i)=>{const b=document.createElement('button');b.className='chip'+(i===1?' fav':'')+(i>1?' chch':'');b.dataset.g=i;if(i===1)b.innerHTML='<i class="sv" aria-hidden="true"></i> <span class="lbl-dt">My favourites</span><span class="lbl-ph">Favourites</span>';else b.textContent=g[0];b.onclick=()=>{if(i>1){st.grp=0;st.chs=[g[0]]}else{st.grp=i;st.chs=[]}save();render()};chips.appendChild(b);
+GROUPS.forEach((g,i)=>{const b=document.createElement('button');b.className='chip'+(i===1?' fav':'')+(i>1?' chch':'');b.dataset.g=i;if(i===1)b.innerHTML='<i class="sv" aria-hidden="true"></i> <span class="lbl-dt">My favourites</span><span class="lbl-ph">Favourites</span>';else b.textContent=g[0];b.onclick=()=>{if(i===1&&!hasFavs()){favPrompt();return}if(i>1){st.grp=0;st.chs=[g[0]]}else{st.grp=i;st.chs=[]}save();render()};chips.appendChild(b);
   if(i===1){const c=document.createElement('button');c.className='chip compbtn';c.id='compBtn';c.type='button';c.setAttribute('aria-expanded','false');c.innerHTML=compBtnHTML(false);c.onclick=()=>{toggleChPanel(false);toggleCompPanel()};chips.appendChild(c);
     const h=document.createElement('button');h.className='chip chbtn';h.id='chBtn';h.type='button';h.setAttribute('aria-expanded','false');h.setAttribute('aria-controls','chPanel');h.onclick=()=>{toggleCompPanel(false);toggleChPanel()};chips.appendChild(h)}});
 // Channels dropdown (touch screens): tick any number of services; none ticked = no channel filter
@@ -2390,7 +2390,10 @@ $('hidePast').checked=st.hidePast; $('hidePast').onchange=e=>{st.hidePast=e.targ
 $('confOnly').checked=st.conf; $('confOnly').onchange=e=>{st.conf=e.target.checked;save();render()};
 $('bigOnly').checked=st.big; $('bigOnly').onchange=e=>{st.big=e.target.checked;save();render()};
 function closeAdd(){$('addBox').hidden=true;$('sugg').hidden=true;$('addInput').value='';$('mtHint').hidden=true;try{$('addInput').blur()}catch(_){}}
-$('addToggle').onclick=()=>{const b=$('addBox');b.hidden=!b.hidden;if(!b.hidden)$('addInput').focus();else closeAdd();renderTeams()};
+$('addToggle').onclick=()=>{const b=$('addBox');b.hidden=!b.hidden;if(!b.hidden)$('addInput').focus();else{closeAdd();document.querySelector('.myteams').classList.remove('await')}renderTeams()};
+// Favourites tapped with none saved: go to the favourites box, open the team search and outline the box in green until a pick is made
+function favPrompt(){const box=document.querySelector('.myteams');box.classList.add('await');try{box.scrollIntoView({behavior:'smooth',block:'start'})}catch(_){}
+  if($('addBox').hidden)$('addToggle').click();setTimeout(()=>{try{$('addInput').focus({preventScroll:true})}catch(_){}},450)}
 function addFromInput(){
   const v=$('addInput').value.trim(); if(!v)return;
   suggest(); const first=document.querySelector('#sugg [data-pick]');
@@ -2610,7 +2613,7 @@ addEventListener('scroll',()=>{if(lazy.built<lazy.queue.length)requestAnimationF
 addEventListener('resize',()=>lazy.check(),{passive:true});
 function render(){
   {const L=document.querySelector('.layout');if(L)L.classList.toggle('solo',!(st.favs.length||st.favComps.length));}
-  if(st.grp===1&&!hasFavs())st.grp=0;
+  if(st.grp===1&&!hasFavs())st.grp=0;if(hasFavs())document.querySelector('.myteams').classList.remove('await');
   const pill=$('teamPill'); pill.hidden=!st.q&&!st.comp; if(!st.q&&st.comp){{const k=COMPCOL[st.comp];pill.style.setProperty('--c',k?inkOf(k):'#0f172a');pill.style.setProperty('--cb',k||'#0f172a')}const n=data.filter(m=>m.c===st.comp&&!isPast(m)).length;pill.innerHTML=`<span class="tpt"><span class="tpn"><b>${esc(st.comp)}</b> <span class="tpc">(${n})</span></span></span><button data-close aria-label="Close and go back">✕ Close</button>`;} if(st.q) {const tc=teamColour(st.q)||'#0f172a',tk=lum(tc)<.9?tc:'#0f172a';pill.style.setProperty('--c',inkOf(tk));pill.style.setProperty('--cb',tk);const n=data.filter(m=>(m.h===st.q||m.a===st.q)&&!isPast(m)).length,fv=isFavTeam(st.q);
     const tp=[...document.querySelectorAll('.teamlinks a')].find(a=>a.textContent===st.q);
     pill.innerHTML=`<span class="tpt">Showing all ${tp?`<a class="tpl" href="${tp.getAttribute('href')}" title="Open the ${esc(st.q)} page"><b>${esc(short(st.q))}</b></a>`:`<b>${esc(short(st.q))}</b>`} games <span class="tpc">(${n})</span></span><span class="tpa"><button data-fav class="tpf${fv?' on':''}" aria-pressed="${fv}"><i class="sv" aria-hidden="true"></i>${fv?'Favourite':'Add to favourites'}</button><button data-close aria-label="Close and go back">✕ Close</button></span>`;}
