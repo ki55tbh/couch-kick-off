@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="bf8f2db1b748">
+<meta name="ck-build" content="a6edf3005ced">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2591,8 +2591,10 @@ function renderPinned(){
     next.forEach(m=>{if(!rows.includes(m))rows.push(m)});
   });
   rows.sort((x,y)=>order(x).localeCompare(order(y)));
+  // Several teams: just the next 5 across all of them (the full list of their games is right below)
+  const multi=st.favs.length>1;if(multi)rows.splice(5);
   $('pinned').hidden=false;{const cb=$('calOpen');if(cb){const any=st.favs.some(t=>teamSlug(t))&&!/Android/i.test(navigator.userAgent);cb.hidden=!any;if(!any)$('calMenu').hidden=true;else if(!$('calMenu').hidden)$('calMenu').innerHTML=calMenuHTML()}}
-  $('pinnedTitle').textContent = st.favs.length===1 ? `Next 3 ${short(st.favs[0])} games on TV` : 'Next 3 on TV for each of your teams';
+  $('pinnedTitle').textContent = !multi ? `Next 3 ${short(st.favs[0])} games on TV` : `Next ${rows.length>1?rows.length+' ':''}on TV for your teams`;
   const btnsIn=st.favs.map(t=>{const n=data.filter(m=>(m.h===t||m.a===t)&&!isPast(m)).length;if(!n)return '';const c0=teamColour(t),tc=c0&&1.05/(lum(c0)+.05)>=4.5?c0:'#111',fill=` style="background:#fff;border:2px solid ${tc};color:${tc};padding-top:4px;padding-bottom:4px"`;return `<button class="btn gold" data-all="${esc(t)}"${fill}>All ${esc(short(t))} games (${n}) →</button>`}).join(''),btns=btnsIn?'<div class="seeall">'+btnsIn+'</div>':'';
   $('pinnedList').innerHTML = (rows.length? rows.map(m=>card(m,true)).join('') : '<div class="hint">No upcoming games listed for your teams yet.</div>') + btns;
 }
@@ -2653,7 +2655,7 @@ function render(){
   const list=st.day==='weekend'?base.filter(m=>wk.includes(m.d)):st.day?base.filter(m=>m.d===st.day):base;
   const out=$('list');
   shareList=st.day==='weekend'?list:null;
-  if(!list.length){lazy.queue=[];lazy.built=0;lazy.key='';out.innerHTML=`<div class="empty">${st.grp===1?'No games for your favourites match those filters.':'No games match those filters.'}</div>`;return}
+  if(!list.length){lazy.queue=[];lazy.built=0;lazy.key='';const other=st.chs.length||st.day||st.big||st.conf||st.comp||st.q||st.when!=='all';out.innerHTML=st.grp===1&&!other?`<div class="empty">No upcoming games listed for your favourites yet.<br><button type="button" class="btn small" id="showAllG" style="margin-top:12px">Show all games</button></div>`:`<div class="empty">${st.grp===1?'No games for your favourites match those filters.':'No games match those filters.'}</div>`;{const b=$('showAllG');if(b)b.onclick=()=>{st.grp=0;render()}}return}
   const days={};list.forEach(m=>(days[m.d]=days[m.d]||[]).push(m));
   // Build-as-you-scroll: each day's HTML is only made when it is about to be needed, so phones don't build 1,000+ cards nobody can see yet
   let lastMonth='';
