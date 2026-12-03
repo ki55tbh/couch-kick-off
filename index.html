@@ -366,19 +366,12 @@ footer ul{margin:0;padding-left:18px}
 <footer>
   <!-- TODAYTV -->
   <h3 id="today">On UK TV today</h3>
-  <p>Wednesday, 2 December 2026. 11 televised matches, kick-off times UK time:</p>
+  <p>Thursday, 3 December 2026. 4 televised matches, kick-off times UK time:</p>
   <ul class="todaylist">
-    <li><b>18:00</b> Real Sociedad v Real Madrid (LaLiga): Premier Sports 2</li>
-    <li><b>19:30</b> Chelsea v Crystal Palace (Premier League): Sky Sports Cricket</li>
-    <li><b>19:30</b> Hull City v Nottingham Forest (Premier League): Sky Sports NFL</li>
-    <li><b>19:30</b> Liverpool v Sunderland (Premier League): Sky Sports Main Event, Sky Sports Ultra HDR</li>
-    <li><b>19:30</b> Manchester City v Leeds United (Premier League): Sky Sports+</li>
-    <li><b>19:45</b> Dundee v Celtic (Scottish Premiership): Premier Sports 1</li>
-    <li><b>20:15</b> Bournemouth v Brighton (Premier League): Sky Sports Tennis</li>
-    <li><b>20:15</b> Aston Villa v Everton (Premier League): Sky Sports F1, Sky Sports Ultra HDR</li>
-    <li><b>20:15</b> Brentford v Arsenal (Premier League): Sky Sports Football, Sky Sports Ultra HDR</li>
-    <li><b>20:15</b> Newcastle United v Manchester United (Premier League): Sky Sports Premier League, Sky Sports Ultra HDR</li>
-    <li><b>20:30</b> Barcelona v Atlético Madrid (LaLiga): Premier Sports 2</li>
+    <li><b>00:00</b> New England Revolution v Philadelphia Union (MLS Cup Playoffs): Apple TV</li>
+    <li><b>01:30</b> St. Louis City v LAFC (MLS Cup Playoffs): Apple TV</li>
+    <li><b>03:00</b> San Jose Earthquakes v Houston Dynamo (MLS Cup Playoffs): Apple TV</li>
+    <li><b>20:00</b> Tottenham Hotspur v Fulham (Premier League): Sky Sports Main Event, Sky Sports Premier League, Sky Sports Ultra HDR</li>
   </ul>
   <!-- /TODAYTV -->
   <!-- TEAMPAGES -->
@@ -460,7 +453,7 @@ const CARD_COMP = {'Champions League':'UEFA Champions League','Europa League':'U
 const PRIME_NOTE = "Prime Video shows one Tuesday game a week; its UK pick isn't confirmed";
 // date time | home | away | comp | channels | note
 // Updated by the scheduled task on every run. status: 'ok' or 'failed'.
-const UPDATED = {last_ok:'2026-12-02T09:43', last_attempt:'2026-12-02T09:43', status:'ok', summary:'4 new televised fixtures (MLS Cup Playoffs conference semi-finals on Apple TV), 2 exact channels added (Real Sociedad v Torreense on TNT Sports 8, Gladbach v Frankfurt on Sky Sports Football), 1 channel change (Spurs v Fulham on Sky Sports Premier League, as Sky Sports lists it), 1 kick-off time moved (St. Louis City v LAFC), 0 games moved to Not on UK TV', changes:{"d":"2026-12-02","n":{"added":4,"confirmed":0,"exact":3,"channels":0,"times":0,"moved":1,"notv":0},"l":[["New England Revolution or Philadelphia Union v Columbus Crew","added, on Apple TV","2026-12-06","00:30"],["Charlotte FC v FC Cincinnati","added, on Apple TV","2026-12-06","17:00"],["Tottenham Hotspur v Fulham","exact channel: Sky Sports Premier League","2026-12-03","20:00"],["Real Sociedad v Torreense","exact channel: TNT Sports 8","2026-12-10","20:00"],["St. Louis City v LAFC","moved to Thu 3 Dec 01:30","2026-12-03","01:30"],["FC Dallas v St. Louis City or LAFC","added, on Apple TV","2026-12-06","20:30"],["Vancouver Whitecaps v San Jose Earthquakes or Houston Dynamo","added, on Apple TV","2026-12-06","23:30"],["Borussia Mönchengladbach v Eintracht Frankfurt","exact channel: Sky Sports Football","2026-12-12","17:30"]],"more":0}};
+const UPDATED = {last_ok:'2026-12-03T09:44', last_attempt:'2026-12-03T09:44', status:'ok', summary:'0 new televised fixtures, 3 exact channels added (Sky\'s 13 Dec Premier League 2pm games: Arsenal v Bournemouth, Brighton v Everton, Sunderland v Forest), 0 channel changes, 0 kick-off times moved, 0 games moved to Not on UK TV; MLS conference semi-final line-ups confirmed (New England v Columbus, Dallas v St. Louis City, Vancouver v San Jose)', changes:{"d":"2026-12-03","n":{"added":3,"confirmed":0,"exact":3,"channels":0,"times":0,"moved":0,"notv":0},"l":[["New England Revolution v Columbus Crew","added, on Apple TV","2026-12-06","00:30"],["FC Dallas v St. Louis City","added, on Apple TV","2026-12-06","20:30"],["Arsenal v Bournemouth","exact channel: Sky Sports Main Event and Sky Sports Ultra HDR","2026-12-13","14:00"],["Brighton v Everton","exact channel: Sky Sports Premier League","2026-12-13","14:00"],["Vancouver Whitecaps v San Jose Earthquakes","added, on Apple TV","2026-12-06","23:30"],["Sunderland v Nottingham Forest","exact channel: Sky Sports+","2026-12-13","14:00"]],"more":0}};
 // Weekly accuracy audit history, written by the Monday audit task (not shown on the page). Newest last.
 // Each entry: {week:'YYYY-MM-DD', checked:N, correct:N, incorrect:N, unverified:N, fixed:N}
 const AUDITS = [{week:'2026-11-16', checked:81, correct:46, incorrect:2, unverified:33, missing:0, fixed:2, expected:0, promoted:0, bcast_confirmed:36}, {week:'2026-11-23', method:2, f_checked:120, f_correct:120, f_incorrect:0, f_unverified:0, b_checked:120, b_correct:79, b_partial:13, b_incorrect:0, b_unverified:28, missing:20, completeness:'partial', fixed:0, expected:0, promoted:0, ppv_exceptions:3, listed:112, note:'Revised 23 Nov after review of the original report (ChatGPT recheck, confirmed by Gareth): 13 of the 41 unverified broadcasts were PARTIAL (7 Sky Sports Ultra HDR not confirmed, 6 additional TNT Sports channels or Ultimate not confirmed), 28 UNVERIFIED. 16 Conference League games streamed only on HBO Max were missing and added (BLANKET basis: hbomax.com/gb/en/sports/football). Completeness before fixes 112/132 (84.8%), 132/132 after all 20 additions; still PARTIAL because some broadcaster schedules could not be checked'}, {week:'2026-11-30', method:2, f_checked:92, f_correct:90, f_incorrect:1, f_unverified:1, b_checked:92, b_correct:48, b_partial:6, b_incorrect:5, b_unverified:33, b_blanket:11, missing:0, completeness:'partial', fixed:6, expected:3, promoted:0, ppv_exceptions:2}];
@@ -493,10 +486,10 @@ const RAW = `
 2026-12-03 00:00|New England Revolution|Philadelphia Union|MLS Cup Playoffs|Apple TV
 2026-12-03 01:30|St. Louis City|LAFC|MLS Cup Playoffs|Apple TV
 2026-12-03 03:00|San Jose Earthquakes|Houston Dynamo|MLS Cup Playoffs|Apple TV
-2026-12-06 00:30|New England Revolution or Philadelphia Union|Columbus Crew|MLS Cup Playoffs|Apple TV|Eastern Conference semi-final. Home team decided by Wednesday's Round One Game 3
+2026-12-06 00:30|New England Revolution|Columbus Crew|MLS Cup Playoffs|Apple TV
 2026-12-06 17:00|Charlotte FC|FC Cincinnati|MLS Cup Playoffs|Apple TV
-2026-12-06 20:30|FC Dallas|St. Louis City or LAFC|MLS Cup Playoffs|Apple TV|Western Conference semi-final. Opponent decided by Wednesday's Round One Game 3
-2026-12-06 23:30|Vancouver Whitecaps|San Jose Earthquakes or Houston Dynamo|MLS Cup Playoffs|Apple TV|Western Conference semi-final. Opponent decided by Wednesday's Round One Game 3
+2026-12-06 20:30|FC Dallas|St. Louis City|MLS Cup Playoffs|Apple TV
+2026-12-06 23:30|Vancouver Whitecaps|San Jose Earthquakes|MLS Cup Playoffs|Apple TV
 2026-11-17 10:00|Singapore|Brazil|International Friendly|NOTV|No UK broadcaster has been announced
 2026-11-17 23:00|Argentina|Costa Rica|International Friendly|NOTV|In Córdoba. No UK broadcaster has been announced
 2026-11-29 17:30|Celta Vigo|Villarreal|LL|Premier Sports 1
@@ -1587,9 +1580,9 @@ const RAW = `
 2026-12-12 12:45|Chelsea (W)|London City Lionesses (W)|WSL|BBC One,BBC iPlayer
 2026-12-12 17:30|Manchester City|Chelsea|PL|Sky Sports Main Event,Sky Sports Premier League,Sky Sports Ultra HDR,NOW
 2026-12-13 15:00|Hibernian|Rangers|Premier Sports Cup|Premier Sports 1|Final
-2026-12-13 14:00|Arsenal|Bournemouth|PL|S
-2026-12-13 14:00|Brighton|Everton|PL|S
-2026-12-13 14:00|Sunderland|Nottingham Forest|PL|S
+2026-12-13 14:00|Arsenal|Bournemouth|PL|Sky Sports Main Event,Sky Sports Ultra HDR,NOW
+2026-12-13 14:00|Brighton|Everton|PL|Sky Sports Premier League,NOW
+2026-12-13 14:00|Sunderland|Nottingham Forest|PL|Sky Sports+,NOW
 2026-12-13 16:30|Coventry City|Aston Villa|PL|Sky Sports Main Event,Sky Sports Premier League,Sky Sports Ultra HDR,NOW
 2026-12-13 19:00|Crystal Palace|Manchester United|PL|TNT Sports 1,TNT Sports Ultimate,HBO Max
 2026-12-14 20:00|Hull City|Tottenham Hotspur|PL|Sky Sports Main Event,Sky Sports Premier League,Sky Sports Ultra HDR,NOW
