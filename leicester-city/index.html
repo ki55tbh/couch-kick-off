@@ -310,6 +310,33 @@ footer ul{margin:0;padding-left:18px}
 #teamPill{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;background:#fff;border:2px solid var(--cb,var(--c));border-left-width:6px;border-radius:14px;padding:9px 9px 9px 14px;color:var(--ink,#0f172a);font-size:16px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.06)}
 #teamPill .tpt b{color:var(--c);font-weight:800}#teamPill.tv{flex-wrap:wrap;row-gap:8px}#teamPill .tpa{flex-basis:100%;display:flex;gap:8px;align-items:center}#teamPill .tpa [data-close]{margin-left:auto}@media(max-width:380px){#teamPill.tv{padding-left:10px}#teamPill .tpa{gap:5px}#teamPill .tpa button,#teamPill .tpa .tpf{padding:6px 9px;font-size:12.5px}}#teamPill .tpa{flex-wrap:wrap}#teamPill .tpa .tpf{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--cb);padding:6px 12px;font-size:13px;display:inline-flex;gap:5px;align-items:center}#teamPill .tpa .tpf .sv{color:#c9ced6}#teamPill .tpa .tpf.on .sv{color:var(--gold)}#teamPill .tpl{color:var(--c);text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1.5px;text-underline-offset:3px}#teamPill .tpn{white-space:nowrap}#teamPill .tpc{color:var(--muted);font-weight:600;font-size:14px}
 #teamPill button{flex:none;background:var(--c);color:#fff;border:0;border-radius:999px;padding:8px 14px;font:700 13.5px Inter,'Inter FbR','Inter FbA',sans-serif;cursor:pointer;width:auto;height:auto;opacity:1}
+
+/* Favourites redesign: one-row summary, team-colour edges, tinted date panel */
+.mt-sum .mt-tag{position:static;transform:none;flex:none}
+.myteams.collapsed .mt-sum,.mt-sum{padding-top:0}
+.mt-sum-l{flex:1;min-width:0}
+#pinnedList .m{grid-template-columns:64px 1fr;padding:0 12px 0 0;overflow:hidden}
+#pinnedList .m.fav{border:2px solid #f2c94c;background:linear-gradient(90deg,#fff1c7,#fffcf3 55%);box-shadow:0 3px 14px rgba(242,179,0,.18)}
+#pinnedList .m.fav::before{left:0;top:0;bottom:0;width:4px;border-radius:0;background:var(--gold);z-index:1}
+#pinnedList .m>div:last-child{padding:12px 0}
+#pinnedList .ko{background:#fbe8bd;border-right:1px solid #f1d898;padding:12px 4px 12px 12px;text-align:left;display:flex;flex-direction:column;justify-content:flex-start}
+#pinnedList .ko .dt{color:#1f2937;font-family:Inter,'Inter FbR','Inter FbA',sans-serif;font-size:13.5px;font-weight:500;line-height:1.35;letter-spacing:0;padding-bottom:8px;margin:0 6px 8px 0;border-bottom:1px solid #eadfcd}
+#pinnedList .ko .dt span{display:block;text-transform:none;letter-spacing:0;color:inherit;font-size:inherit}
+#pinnedList .ko small{font-size:11px;letter-spacing:.02em;margin-top:2px}
+.myteams:has(#mtSum:not([hidden])){padding:6px 8px 6px 10px}
+.mt-sum .btn.small{padding:4px 12px;line-height:1.3}
+#pinnedList .teams{font-size:16px}
+#pinnedList .venue,#pinnedList .comp{font-size:12.5px;margin-top:3px}
+#pinnedList .ch{margin-top:9px}
+#pinnedList .m>div:last-child{min-width:0}
+#pinnedList .m>div:last-child{padding:12px 0}
+#pinnedList .ko{font-size:17px}
+#pinnedList .ko .dt{font-size:12.5px;font-weight:800;white-space:nowrap}
+#pinnedList .ko .dt span{color:var(--gold-d);font-weight:800}
+.pinned-box{padding:12px 10px}
+.pinned-box h2{font-size:18px;margin:2px 4px 10px}
+#pinnedList .m{gap:11px}
+#pinnedList .tm.on{text-decoration:none}
 </style>
 <style>
 .tp{max-width:720px;margin:0 auto;padding:0 14px 40px}
