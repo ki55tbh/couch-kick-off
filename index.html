@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="5de7e3388fce">
+<meta name="ck-build" content="0110f5ac1f09">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2365,7 +2365,7 @@ function save(){try{localStorage.setItem('fotv2',JSON.stringify({favs:st.favs,fa
 load();
 st.favs=st.favs.filter(t=>ALLTEAMS.includes(t));
 const POPULAR=['Premier League','Champions League','FA Cup','Carabao Cup','Europa League','Conference League','Championship','UEFA Nations League','Euro 2028 Qualifiers','Scottish Premiership','LaLiga','Serie A','Bundesliga','League One','League Two','EFL Trophy','National League','International Friendly','U21 Friendly','Scottish Championship','Scottish League One','NIFL Premiership','LaLiga2','Serie C','Brasileirão'];
-const INTL=['UEFA Nations League','Euro 2028 Qualifiers','International Friendly','U21 Friendly','U21 Euro Qualifiers','World Cup','Euro 2028','World Cup Qualifiers'];
+const INTL=['UEFA Nations League','CONCACAF Nations League','Euro 2028 Qualifiers','International Friendly','U21 Friendly','U21 Euro Qualifiers','World Cup','Euro 2028','World Cup Qualifiers'];
 const rank=c=>{const i=POPULAR.indexOf(c);return i<0?999:i};
 const ALLCOMPS=[...new Set(data.map(m=>m.c))].sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b));
 st.favComps=st.favComps.filter(c=>ALLCOMPS.includes(c));
