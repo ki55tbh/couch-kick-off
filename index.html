@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="8212d25db4d1">
+<meta name="ck-build" content="a1da40e76210">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -344,6 +344,13 @@ footer ul{margin:0;padding-left:18px}
 .ft.col,#mcList .ft.col{background:color-mix(in srgb,var(--c) 9%,#fff)}
 #clearTeams,#clearComps{background:none;border-color:transparent;box-shadow:none;color:#5f6b63;font-weight:600;padding-inline:6px}
 #clearTeams.armed,#clearComps.armed{background:#fee2e2;border-color:#f87171;color:#991b1b;padding-inline:11px}
+/* Bolder favourites editor: solid colour pills like the channel badges, chunkier headings */
+#mtList .ft.col,#mcList .ft.col{background:var(--f,var(--c));border-color:var(--f,var(--c));color:#fff;font-weight:800;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#mtList .ft.col button,#mcList .ft.col button{color:#fff;opacity:.85}
+.mt-head h2{font-size:17px;font-weight:800;letter-spacing:-.01em}
+/* Open favourites editor dressed like the Next 3 box */
+.myteams:not(.collapsed){background:linear-gradient(180deg,#fffaf0,#fff 60%);border-color:#f1e2b0}
+.myteams:not(.collapsed):not(.await){box-shadow:0 2px 4px rgba(120,90,10,.06),0 8px 22px rgba(160,120,0,.12)}
 </style>
 </head>
 <body>
@@ -2574,7 +2581,7 @@ const inkOf=h=>{let r=parseInt(h.substr(1,2),16),g=parseInt(h.substr(3,2),16),b=
 const compTxt=c=>{const k=COMPCOL[c];return k&&1.05/(lum(k)+.05)>=4.5?k:''};
 function renderComps(){
   $('mcList').innerHTML = st.favComps.length
-    ? [...st.favComps].sort((a,b)=>rank(a)-rank(b)).map(c=>{const k=COMPCOL[c];return `<span class="ft${k?' col':''}"${k?` style="--c:${k}"`:''}><span class="st"><i class="sv" aria-hidden="true"></i></span> ${esc(c)}<button data-rmc="${esc(c)}" aria-label="Remove ${esc(c)}">×</button></span>`}).join('')
+    ? [...st.favComps].sort((a,b)=>rank(a)-rank(b)).map(c=>{const k=COMPCOL[c];return `<span class="ft${k?' col':''}"${k?` style="--c:${k};--f:${inkOf(k)}"`:''}><span class="st"><i class="sv" aria-hidden="true"></i></span> ${esc(c)}<button data-rmc="${esc(c)}" aria-label="Remove ${esc(c)}">×</button></span>`}).join('')
     : '';
   $('clearComps').hidden=!st.favComps.length;
   if(!$('compPick').hidden){const cq=cnorm(($('compInput').value||'').trim());const lbl=c=>CARD_COMP[c]||c;const left=ALLCOMPS.filter(c=>!isFavComp(c)&&(compMatch(c,cq)||compMatch(lbl(c),cq))).sort((a,b)=>lbl(a).localeCompare(lbl(b),'en-GB')); const btn=c=>`<button data-c="${esc(c)}"${COMPCOL[c]?` style="color:${COMPCOL[c]};border-color:color-mix(in srgb,${COMPCOL[c]} 35%,#fff)"`:''}>${esc(lbl(c))}</button>`; const club=left.filter(c=>!INTL.includes(c)), intl=left.filter(c=>INTL.includes(c)); $('compPick').innerHTML=left.length?(club.length?`<div class="cpg">Club</div>${club.map(btn).join('')}`:'')+(intl.length?`<div class="cpg">International</div>${intl.map(btn).join('')}`:''):(cq?'<span class="hint" style="margin:0">No competitions match that.</span>':'<span class="hint" style="margin:0">You\'ve starred every competition.</span>');}
@@ -2594,7 +2601,7 @@ function renderTeams(){
   $('addToggle').textContent=$('addBox').hidden?(st.favs.length?'+ Add':'+ Add team'):'Close';
   $('clearTeams').hidden=!st.favs.length;
   $('mtList').innerHTML = st.favs.length
-    ? st.favs.map(t=>{const c=teamColour(t);return `<span class="ft${c?' col':''}"${c?` style="--c:${c}"`:''}><span class="st"><i class="sv" aria-hidden="true"></i></span> ${esc(short(t))}<button data-rm="${esc(t)}" aria-label="Remove ${esc(t)}">×</button></span>`}).join('')
+    ? st.favs.map(t=>{const c=teamColour(t);return `<span class="ft${c?' col':''}"${c?` style="--c:${c};--f:${inkOf(c)}"`:''}><span class="st"><i class="sv" aria-hidden="true"></i></span> ${esc(short(t))}<button data-rm="${esc(t)}" aria-label="Remove ${esc(t)}">×</button></span>`}).join('')
     : '';
   renderSum();
 }
