@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="da257108ae1a">
+<meta name="ck-build" content="8212d25db4d1">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -340,6 +340,10 @@ footer ul{margin:0;padding-left:18px}
 .pinned-box h2{font-size:18px;margin:2px 4px 10px}
 #pinnedList .m{gap:11px}
 #pinnedList .tm.on{text-decoration:none}
+/* Favourites editor: tinted pills, quieter Clear */
+.ft.col,#mcList .ft.col{background:color-mix(in srgb,var(--c) 9%,#fff)}
+#clearTeams,#clearComps{background:none;border-color:transparent;box-shadow:none;color:#5f6b63;font-weight:600;padding-inline:6px}
+#clearTeams.armed,#clearComps.armed{background:#fee2e2;border-color:#f87171;color:#991b1b;padding-inline:11px}
 </style>
 </head>
 <body>
@@ -2458,7 +2462,7 @@ function compMatch(c,q){if(!q)return true;const n=cnorm(c);if(n.includes(q))retu
 $('compInput').addEventListener('input',renderComps);
 $('compInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const f=$('compPick').querySelector('[data-c]');if(f)f.click()}});
 function twoTap(btn,fn){ if(btn.classList.contains('armed')){fn();btn.classList.remove('armed');btn.textContent='Clear';return}
-  btn.classList.add('armed');btn.textContent='Tap again to clear';setTimeout(()=>{btn.classList.remove('armed');btn.textContent='Clear'},3000); }
+  btn.classList.add('armed');btn.textContent='Clear all?';setTimeout(()=>{btn.classList.remove('armed');btn.textContent='Clear'},3000); }
 $('clearTeams').onclick=e=>twoTap(e.currentTarget,()=>{st.favs=[];save();renderAll()});
 $('clearComps').onclick=e=>twoTap(e.currentTarget,()=>{st.favComps=[];save();renderAll()});
 function resetFilters(){
