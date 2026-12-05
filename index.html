@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="365bded8ed7b">
+<meta name="ck-build" content="2a250db5e04e">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -351,6 +351,10 @@ footer ul{margin:0;padding-left:18px}
 .mt-tag .sv{vertical-align:-.07em}
 /* Favourites box: left edge in your team colour(s) */
 .myteams.collapsed::after{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:5px;border-radius:var(--r) 0 0 var(--r);background:var(--edge,transparent)}
+/* Favourite cards: left edge in your team colour */
+.m.fav[style*="--tc"],#pinnedList .m.fav[style*="--tc"]{border-left-color:var(--tc)}
+.m.fav::before{background:var(--tc,var(--gold))}
+#pinnedList .m.fav::before{background:var(--tc,var(--gold))}
 </style>
 </head>
 <body>
@@ -2578,7 +2582,8 @@ function card(m,showDate){
   const badges=m.ch.map(c=>(c==='Not on UK TV'||c==='TV pick TBC')?`<span class="b ${c==='Not on UK TV'?'notv':'tbc'}">${esc(c)}</span>`:(/^Sky (Sports|Mix)/.test(c)?bWrap(c,`<span class="b skyb"><span class="s1">${esc(c.split(' ')[0])}</span><span class="s2">${swrap(c.split(' ').slice(1).join(' '))}${ext(c)}</span></span>`):(m.exp.includes(c)?bWrap(c,`<span class="b exp" style="${expStyle(c)}" title="${esc(c)} holds the rights but hasn't confirmed this match yet">${swrap(c)}${ext(c)}</span>`)+(c===m.ch.filter(x=>m.exp.includes(x)).pop()?`<button type="button" class="exptag" aria-expanded="false" title="What does Expected mean?">Expected</button>`:''):bWrap(c,`<span class="b" style="${brandStyle(c)}">${swrap(c)}${ext(c)}</span>`)))).join('')+(m.ch.some(c=>FREE.test(c))?'<span class="freetag">FREE</span>':'');
   const pending=m.ch.includes('TV pick TBC'); const notv=m.ch.includes('Not on UK TV');
   const live=isLive(m)&&!notv&&!pending;
-  return `<div class="m${isFav(m)?' fav':isFavComp(m.c)?' favc':''}${m.past?' past':''}${pending?' tbcm':''}${notv?' notvm':''}${live?' onair':''}">${live?`<span class="tagrow"><span class="livetag"><i></i>On now</span>${!showDate&&isFav(m)?'<span class="favtag"><i class="sv" aria-hidden="true"></i> Favourite</span>':''}</span>`:''}<div class="ko">${showDate?`<span class="dt">${m.d==='TBC'?'TBC':shortDate(m.d).replace(/^(\S+) /,'<span>$1</span> ')}</span>`:''}${m.t}${m.t==='TBC'?'':'<small>UK</small>'}</div><div>
+  const tcol=isFav(m)?teamColour(isFavTeam(m.h)?m.h:m.a):null;
+  return `<div${tcol?` style="--tc:${tcol}"`:''} class="m${isFav(m)?' fav':isFavComp(m.c)?' favc':''}${m.past?' past':''}${pending?' tbcm':''}${notv?' notvm':''}${live?' onair':''}">${live?`<span class="tagrow"><span class="livetag"><i></i>On now</span>${!showDate&&isFav(m)?'<span class="favtag"><i class="sv" aria-hidden="true"></i> Favourite</span>':''}</span>`:''}<div class="ko">${showDate?`<span class="dt">${m.d==='TBC'?'TBC':shortDate(m.d).replace(/^(\S+) /,'<span>$1</span> ')}</span>`:''}${m.t}${m.t==='TBC'?'':'<small>UK</small>'}</div><div>
     <div class="teams">${m.a?`${teamHTML(m.h)} <span class="vaw"><span class="v">v</span>${teamHTML(m.a)}</span>`:`<span class="ev">${esc(m.h)}</span>`}</div>
     ${venueOf(m)?`<div class="venue"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${esc(venueOf(m))}</div>`:''}<div class="comp"><span class="cp${isFavComp(m.c)?' on':''}"${isFavComp(m.c)&&compTxt(m.c)?` style="--c:${compTxt(m.c)}"`:''} data-cv="${esc(m.c)}" role="button" tabindex="0" title="Show all ${esc(m.c)} games">${esc(CARD_COMP[m.c]||m.c)}</span>${isRound(m.n)?`<span class="rnd"> · ${esc(m.n)}</span>`:''}${notv?`<span class="notvtag"> · ${m.c==='Premier League'?'3pm, not on UK TV':'Not on UK TV'}</span>`:''}${!showDate&&isFav(m)&&!live?'<span class="favtag"><i class="sv" aria-hidden="true"></i> Favourite</span>':''}${notv&&!showDate?repLink(m):''}</div>${notv?(showDate?`<div class="ch">${repLink(m)}</div>`:''):`<div class="ch">${badges}${repLink(m)}</div>`}
     ${m.n&&!notv&&!isRound(m.n)?`<div class="note">${esc(m.n)}</div>`:''}</div></div>`;

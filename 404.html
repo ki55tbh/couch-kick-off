@@ -346,6 +346,10 @@ footer ul{margin:0;padding-left:18px}
 .mt-tag .sv{vertical-align:-.07em}
 /* Favourites box: left edge in your team colour(s) */
 .myteams.collapsed::after{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:5px;border-radius:var(--r) 0 0 var(--r);background:var(--edge,transparent)}
+/* Favourite cards: left edge in your team colour */
+.m.fav[style*="--tc"],#pinnedList .m.fav[style*="--tc"]{border-left-color:var(--tc)}
+.m.fav::before{background:var(--tc,var(--gold))}
+#pinnedList .m.fav::before{background:var(--tc,var(--gold))}
 </style>
 <style>
 .tp{max-width:720px;margin:0 auto;padding:0 14px 40px}
