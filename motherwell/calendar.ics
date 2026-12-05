@@ -11,18 +11,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:motherwell-celtic-scottish-premiership@couchkickoff.co.uk
-DTSTAMP:20261204T094300Z
+DTSTAMP:20261205T094800Z
 DTSTART:20270203T200000Z
 DTEND:20270203T220000Z
-SUMMARY:Motherwell v Celtic · Sky Sports (expected)
-LOCATION:Sky Sports (expected)
-DESCRIPTION:Scottish Premiership\nOn TV: Sky Sports (expected)\nhttps://cou
- chkickoff.co.uk/motherwell/
+SUMMARY:Motherwell v Celtic · Sky Sports
+LOCATION:Sky Sports
+DESCRIPTION:Scottish Premiership\nOn TV: Sky Sports\nhttps://couchkickoff.c
+ o.uk/motherwell/
 URL:https://couchkickoff.co.uk/motherwell/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Motherwell v Celtic on Sky Sports (expected) in 1 hour
+DESCRIPTION:Motherwell v Celtic on Sky Sports in 1 hour
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT

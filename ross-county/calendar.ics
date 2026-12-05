@@ -11,18 +11,18 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:cove-rangers-ross-county-scottish-league-one@couchkickoff.co.uk
-DTSTAMP:20261204T094300Z
+DTSTAMP:20261205T094800Z
 DTSTART:20270130T173000Z
 DTEND:20270130T193000Z
-SUMMARY:Cove Rangers v Ross County · BBC Alba (expected)
-LOCATION:BBC Alba (expected)\, BBC iPlayer (expected)
-DESCRIPTION:Scottish League One\nOn TV: BBC Alba (expected)\, BBC iPlayer (
- expected)\nhttps://couchkickoff.co.uk/ross-county/
+SUMMARY:Cove Rangers v Ross County · BBC Alba
+LOCATION:BBC Alba\, BBC iPlayer (expected)
+DESCRIPTION:Scottish League One\nOn TV: BBC Alba\, BBC iPlayer (expected)\n
+ https://couchkickoff.co.uk/ross-county/
 URL:https://couchkickoff.co.uk/ross-county/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Cove Rangers v Ross County on BBC Alba (expected) in 1 hour
+DESCRIPTION:Cove Rangers v Ross County on BBC Alba in 1 hour
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
