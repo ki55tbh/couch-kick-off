@@ -344,6 +344,8 @@ footer ul{margin:0;padding-left:18px}
 /* Gold pills as one family: same brown, weight and case */
 .favtag{font:700 11.5px/1 Inter,'Inter FbR','Inter FbA',sans-serif;letter-spacing:normal;color:#2a1f00;padding:4px 9px}
 .mt-tag .sv{vertical-align:-.07em}
+/* Favourites box: left edge in your team colour(s) */
+.myteams.collapsed::after{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:5px;border-radius:var(--r) 0 0 var(--r);background:var(--edge,transparent)}
 </style>
 <style>
 .tp{max-width:720px;margin:0 auto;padding:0 14px 40px}

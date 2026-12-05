@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="94fcce213b47">
+<meta name="ck-build" content="365bded8ed7b">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -349,6 +349,8 @@ footer ul{margin:0;padding-left:18px}
 /* Gold pills as one family: same brown, weight and case */
 .favtag{font:700 11.5px/1 Inter,'Inter FbR','Inter FbA',sans-serif;letter-spacing:normal;color:#2a1f00;padding:4px 9px}
 .mt-tag .sv{vertical-align:-.07em}
+/* Favourites box: left edge in your team colour(s) */
+.myteams.collapsed::after{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:5px;border-radius:var(--r) 0 0 var(--r);background:var(--edge,transparent)}
 </style>
 </head>
 <body>
@@ -2605,6 +2607,7 @@ document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList
 let mtOpen=false;
 function renderSum(){const has=st.favs.length+st.favComps.length>0, collapsed=has&&!mtOpen;
   document.querySelector('.myteams').classList.toggle('collapsed',collapsed);$('mtSum').hidden=!collapsed;$('mtDoneRow').hidden=!has;
+  {const cs=st.favs.map(teamColour).filter(Boolean),mt=document.querySelector('.myteams');if(mt){if(cs.length){const n=cs.length;mt.style.setProperty('--edge',n===1?cs[0]:`linear-gradient(180deg,${cs.map((c,i)=>`${c} ${i*100/n}% ${(i+1)*100/n}%`).join(',')})`)}else mt.style.removeProperty('--edge')}}
   $('mtSumText').innerHTML=[...st.favs.map(t=>{const c=teamColour(t);return `<span${c?` style="color:${c}"`:''}>${esc(short(t))}</span>`}),...[...st.favComps].sort((a,b)=>rank(a)-rank(b)).map(c=>{const k=compTxt(c);return `<span class="sc scv" data-cv="${esc(c)}"${k?` style="color:${k}"`:''} role="button" tabindex="0" title="Show all ${esc(c)} games">${esc(c)}</span>`})].join(' <span class="sc">·</span> ')}
   requestAnimationFrame(sumFade);
 document.addEventListener('click',e=>{if(e.target.closest('#mtEdit')){mtOpen=true;renderSum()}else if(e.target.closest('#mtDone')){mtOpen=false;$('addBox').hidden=true;$('compPick').hidden=true;$('compSearch').hidden=true;renderTeams();renderComps();renderSum();document.querySelector('.myteams').scrollIntoView({block:'nearest'})}});
