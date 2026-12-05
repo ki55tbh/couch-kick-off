@@ -342,8 +342,8 @@ footer ul{margin:0;padding-left:18px}
 #clearTeams,#clearComps{background:none;border-color:transparent;box-shadow:none;color:#5f6b63;font-weight:600;padding-inline:6px}
 #clearTeams.armed,#clearComps.armed{background:#fee2e2;border-color:#f87171;color:#991b1b;padding-inline:11px}
 /* Bolder favourites editor: solid colour pills like the channel badges, chunkier headings */
-#mtList .ft.col,#mcList .ft.col{background:var(--f,var(--c));border-color:var(--f,var(--c));color:#fff;font-weight:800;box-shadow:0 1px 2px rgba(0,0,0,.12)}
-#mtList .ft.col button,#mcList .ft.col button{color:#fff;opacity:.85}
+#mtList .ft.col,#mcList .ft.col{background:var(--f,var(--c));border-color:var(--f,var(--c));color:var(--t,#fff);font-weight:800;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#mtList .ft.col button,#mcList .ft.col button{color:var(--t,#fff);opacity:.85}
 /* Gold pills as one family: same brown, weight and case */
 .favtag{font:700 11.5px/1 Inter,'Inter FbR','Inter FbA',sans-serif;letter-spacing:normal;color:#2a1f00;padding:4px 9px}
 .mt-tag .sv{vertical-align:-.07em}
@@ -358,6 +358,7 @@ footer ul{margin:0;padding-left:18px}
 .stamp .ok::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:okpulse 2.4s ease-out infinite}
 @keyframes okpulse{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.8);opacity:0}}
 @media (prefers-reduced-motion:reduce){.stamp .ok::after{animation:none;display:none}}
+#mtList .ft.col[style*="--t:#111"] .st{color:#111}
 </style>
 <style>
 .tp{max-width:720px;margin:0 auto;padding:0 14px 40px}
@@ -419,7 +420,7 @@ footer ul{margin:0;padding-left:18px}
     <div class="teams"><a class="tl" href="/newcastle-united/" style="color:#241f20"><span title="Newcastle United">Newcastle</span></a> <span class="vaw"><span class="v">v</span><span style="color:#0057b8">Brighton</span></span></div><div class="venue"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>St James' Park, Newcastle</div>
     <div class="comp"><a class="tl" href="/premier-league-on-tv/" style="color:#3d195b;font-weight:700">Premier League</a><span class="notvtag"> · 3pm, not on UK TV</span></div>
     </div></div></section><section class="day"><div class="dayhead"><h2>February 2027</h2></div><div class="m tbcm"><div class="ko"><span class="dt"><span>Sat</span> 6 Feb</span>TBC</div><div>
-    <div class="teams"><span style="color:#0057b8">Brighton</span> <span class="vaw"><span class="v">v</span><a class="tl" href="/hull-city/" style="color:#f5a12d"><span title="Hull City">Hull</span></a></span></div><div class="venue"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>American Express Stadium, Brighton</div>
+    <div class="teams"><span style="color:#0057b8">Brighton</span> <span class="vaw"><span class="v">v</span><a class="tl" href="/hull-city/" style="color:#ed8b00"><span title="Hull City">Hull</span></a></span></div><div class="venue"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>American Express Stadium, Brighton</div>
     <div class="comp"><a class="tl" href="/premier-league-on-tv/" style="color:#3d195b;font-weight:700">Premier League</a></div><div class="ch"><span class="b tbc">TV pick TBC</span></div>
     <div class="note">Provisionally Sat 3pm. TV picks for this weekend not announced yet</div></div></div><div class="m"><div class="ko"><span class="dt"><span>Wed</span> 10 Feb</span>TBC</div><div>
     <div class="teams"><a class="tl" href="/manchester-united/" style="color:#da291c"><span title="Manchester United">Man Utd</span></a> <span class="vaw"><span class="v">v</span><span style="color:#0057b8">Brighton</span></span></div><div class="venue"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Old Trafford, Manchester</div>
