@@ -118,10 +118,14 @@ const TSHORT = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf(
 const tName = t => TSHORT(t) === t ? esc(t) : `<span title="${esc(t)}">${esc(TSHORT(t))}</span>`;
 const teamLink = t => SLUG_OF[t] ? `<a class="tl" href="/${SLUG_OF[t]}/"${tStyle(t)}>${tName(t)}</a>` : `<span${tStyle(t)}>${tName(t)}</span>`;
 const teamPlain = t => `<span${tStyle(t)}>${tName(t)}</span>`;
+// Competition colours, the same as the home page (COMPCOL in index.html), original colours like the team names
+const COMPCOL = new Function(cut('const COMPCOL=', '\n') + '; return COMPCOL;')();
+const cStyle = c => COMPCOL[c] ? ` style="color:${COMPCOL[c]}"` : '';
+const cBold = c => COMPCOL[c] ? ` style="color:${COMPCOL[c]};font-weight:700"` : '';
 const compLink = c => COMPS.includes(c) ? `<a class="tl" href="/${compSlug(c)}/">${esc(c)}</a>` : esc(c);
 // Fuller names on fixture cards only (same list as CARD_COMP in index.html)
 const CARD_COMP = {'Champions League':'UEFA Champions League','Europa League':'UEFA Europa League','Conference League':'UEFA Conference League','Championship':'EFL Championship','League One':'EFL League One','League Two':'EFL League Two'};
-const cardCompLink = c => COMPS.includes(c) ? `<a class="tl" href="/${compSlug(c)}/">${esc(CARD_COMP[c] || c)}</a>` : esc(CARD_COMP[c] || c);
+const cardCompLink = c => COMPS.includes(c) ? `<a class="tl" href="/${compSlug(c)}/"${cBold(c)}>${esc(CARD_COMP[c] || c)}</a>` : `<span${cBold(c)}>${esc(CARD_COMP[c] || c)}</span>`;
 const WEEKEND = 'football-on-tv-this-weekend';
 const navLinks = () => `<p class="tfoot"><b>More:</b> <a href="/${WEEKEND}/">This weekend</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)}</a>`).join(' · ') + '</p>';
 
@@ -328,7 +332,7 @@ function card2(m, showComp) {
   const ko = m.t === 'TBC' ? '' : ` data-ko="${m.d}T${m.t}:00${ukOffset(m.d, m.t)}"`;
   return `<div class="m"${ko}><div class="ko">${m.t}${m.t === 'TBC' ? '' : '<small>UK</small>'}</div><div>
     <div class="teams">${teamLink(m.h)} <span class="vaw"><span class="v">v</span>${teamLink(m.a)}</span></div>${venueLine(m)}
-    <div class="comp">${showComp ? cardCompLink(m.c) : esc(CARD_COMP[m.c] || m.c)}${isRound(m.n) ? ` · ${esc(m.n)}` : ''}</div><div class="ch">${badges(m)}</div>
+    <div class="comp">${showComp ? cardCompLink(m.c) : `<span${cBold(m.c)}>${esc(CARD_COMP[m.c] || m.c)}</span>`}${isRound(m.n) ? ` · ${esc(m.n)}` : ''}</div><div class="ch">${badges(m)}</div>
     ${m.n && !isRound(m.n) ? `<div class="note">${esc(m.n)}</div>` : ''}</div></div>`;
 }
 // "Share these games" on the weekend page: the same plain-text message as the home page's weekend view
@@ -349,7 +353,7 @@ var left=all.length-Math.min(tv.length,MAX);o.push('');if(left>0)o.push('+ '+lef
 document.getElementById('shareWk').addEventListener('click',function(){var t=txt();if(navigator.share){navigator.share({text:t}).catch(function(e){if(!e||e.name!=='AbortError')window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')})})();</script>`;
   return { btn, js };
 }
-function listPage({ slug, title, h1, desc, lead, crumb, list, showComp, share }) {
+function listPage({ slug, title, h1, h1c, desc, lead, crumb, list, showComp, share }) {
   const sh = share ? shareBlock(list) : { btn: '', js: '' };
   const upd = UPDATED.last_ok ? new Date(UPDATED.last_ok + 'Z').toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
   let days = '', cur = '';
@@ -404,7 +408,7 @@ ${style}
 <main class="tp">
 <a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"></a>
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(crumb)}${sh.btn}</nav>
-<h1 class="th1">${esc(h1)}</h1>
+<h1 class="th1">${h1c ? `<span${cStyle(h1c)}>${esc(h1c)}</span>${esc(h1.slice(h1c.length))}` : esc(h1)}</h1>
 <p class="lead">${lead}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
 ${days || '<p class="empty">No televised games are listed right now. Broadcasters announce their picks a few weeks ahead, so check back soon.</p>'}
 <a class="cta" href="/">See all football on UK TV today</a>
@@ -432,7 +436,7 @@ const extraPages = [];
 for (const c of COMPS) {
   const list = data.filter(m => m.c === c && m.a && m.d !== 'TBC' && m.d >= ukToday && m.d <= HORIZON && isTV(m) && !isWomen(m)).sort(byTime);
   const nx = list[0];
-  extraPages.push({ slug: compSlug(c), crumb: `${c} on TV`, h1: `${c} on TV`, list, showComp: false,
+  extraPages.push({ slug: compSlug(c), crumb: `${c} on TV`, h1: `${c} on TV`, h1c: c, list, showComp: false,
     title: `${c} on TV: fixtures, UK channels and kick-off times | Couch Kick-Off`,
     desc: nx ? `Which ${c} games are on TV? Next: ${nx.h} v ${nx.a}, ${longDate(nx.d)}${nx.t === 'TBC' ? '' : ' ' + nx.t} on ${chanText(nx)}. Every televised ${c} game with UK channels, checked daily.`
       : `Which ${c} games are on UK TV? Channels and kick-off times, checked daily.`,

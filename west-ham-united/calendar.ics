@@ -10,24 +10,6 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:sheffield-united-west-ham-united-championship@couchkickoff.co.uk
-DTSTAMP:20261204T094300Z
-DTSTART:20261204T200000Z
-DTEND:20261204T220000Z
-SUMMARY:Sheffield United v West Ham United · Sky Sports Main Event
-LOCATION:Sky Sports Main Event\, Sky Sports Football\, Sky Sports Ultra HDR
-DESCRIPTION:EFL Championship\nOn TV: Sky Sports Main Event\, Sky Sports Foo
- tball\, Sky Sports Ultra HDR\nhttps://couchkickoff.co.uk/west-ham-united/
-URL:https://couchkickoff.co.uk/west-ham-united/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Sheffield United v West Ham United on Sky Sports Main Event in 
- 1 hour
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:west-ham-united-middlesbrough-championship@couchkickoff.co.uk
 DTSTAMP:20261204T094300Z
 DTSTART:20261208T200000Z
