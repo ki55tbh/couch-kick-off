@@ -219,6 +219,25 @@ function teamTitle(team, next) {
   for (const w of [when, day]) { const t = `${who} on TV: ${fx}, ${w}${chan}`; if (t.length <= 76) return t; }
   return `${who} on TV: ${fx}, ${day}`;
 }
+// The first line of a team page answers the search ("West Ham on TV", "what channel is Rangers on") in words.
+// Only confirmed broadcasters count: expected (amber) and TV pick TBC games never appear here as confirmed.
+const shortDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+const confChans = m => m.ch.filter(c => c !== 'TV pick TBC' && c !== 'Not on UK TV' && !m.exp.includes(c));
+function leadText(team, list) {
+  const T = esc(team);
+  if (!list.length) return `No ${T} games are listed for UK TV right now. We add televised games as soon as they're announced.`;
+  const m = list.find(x => confChans(x).length);
+  const when = g => g.t === 'TBC' ? `${shortDay(g.d)} (kick-off time to be confirmed)` : `${shortDay(g.d)} at ${g.t}`;
+  const vs = g => { const opp = esc(g.h === team ? g.a : g.h); return VENUES[`${g.d}|${g.h}|${g.a}`] ? `against ${opp}` : g.h === team ? `at home to ${opp}` : `away to ${opp}`; };
+  const main = l => (l.filter(x => x !== 'NOW' && x !== 'HBO Max').length ? l.filter(x => x !== 'NOW' && x !== 'HBO Max') : l)[0];
+  if (!m) {
+    const e = list.find(x => x.ch.some(c => x.exp.includes(c)));
+    if (e) return `No ${T} games are confirmed for UK TV yet. The next one expected is ${vs(e)} on ${when(e)}, likely on ${esc(main(e.ch.filter(c => e.exp.includes(c))))}.`;
+    return `No ${T} games are confirmed for UK TV yet. Their upcoming fixtures are below, and we add each TV pick as soon as the broadcaster announces it.`;
+  }
+  const poss = /s$/.test(team) ? `${T}'` : `${T}'s`;
+  return `${poss} next confirmed TV game is ${vs(m)} on ${when(m)}, live on ${esc(main(confChans(m)))}.`;
+}
 function page(team, slug) {
   const list = data.filter(m => (m.h === team || m.a === team) && m.d !== 'TBC' && m.d >= ukToday);
   const next = list.find(isTV);
@@ -282,10 +301,7 @@ ${style}
 <a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"></a>
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(team)}</nav>
 <h1 class="th1"><span${tStyle(team)}>${esc(team)}</span> on TV</h1>
-<p class="lead">${LEAGUE_OF[team] === 'Premier League'
-  ? `Every upcoming ${esc(team)} match, with the UK TV channel and kick-off time. ${tvCount} of the ${list.length} games listed are already confirmed or expected on TV.`
-  : list.length ? `Upcoming ${esc(team)} matches confirmed or expected on UK TV, with channels and kick-off times. More games are added as broadcasters announce their picks.`
-  : `No ${esc(team)} games are listed for UK TV right now. We add televised games as soon as they're announced.`}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
+<p class="lead">${leadText(team, list)}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
 ${next ? '' : whereBox(team)}
 <div class="calwrap"><button type="button" class="calbtn-h" id="calOpen" aria-expanded="false" data-sl="${slug}" data-t="${esc(team)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Add ${esc(team)} games to your calendar</button><div class="calmenu" id="calMenu" hidden></div></div>
 ${months}

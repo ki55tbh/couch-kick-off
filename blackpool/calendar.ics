@@ -10,23 +10,6 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:salisbury-blackpool-fa-cup@couchkickoff.co.uk
-DTSTAMP:20261206T094200Z
-DTSTART:20261206T121500Z
-DTEND:20261206T141500Z
-SUMMARY:Salisbury v Blackpool · BBC Two
-LOCATION:BBC Two\, BBC iPlayer\, TNT Sports 2
-DESCRIPTION:FA Cup · Second round\nOn TV: BBC Two\, BBC iPlayer\, TNT Spor
- ts 2\nhttps://couchkickoff.co.uk/blackpool/
-URL:https://couchkickoff.co.uk/blackpool/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Salisbury v Blackpool on BBC Two in 1 hour
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:huddersfield-town-blackpool-league-one@couchkickoff.co.uk
 DTSTAMP:20261206T094200Z
 DTSTART:20261226T150000Z

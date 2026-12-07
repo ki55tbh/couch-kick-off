@@ -10,23 +10,6 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:everton-fulham-premier-league@couchkickoff.co.uk
-DTSTAMP:20261206T094200Z
-DTSTART:20261206T140000Z
-DTEND:20261206T160000Z
-SUMMARY:Everton v Fulham · Sky Sports Premier League
-LOCATION:Sky Sports Premier League
-DESCRIPTION:Premier League\nOn TV: Sky Sports Premier League\nhttps://couch
- kickoff.co.uk/fulham/
-URL:https://couchkickoff.co.uk/fulham/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Everton v Fulham on Sky Sports Premier League in 1 hour
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:fulham-arsenal-premier-league@couchkickoff.co.uk
 DTSTAMP:20261206T094200Z
 DTSTART:20261230T193000Z

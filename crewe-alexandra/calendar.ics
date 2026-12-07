@@ -10,23 +10,6 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:crewe-alexandra-plymouth-argyle-fa-cup@couchkickoff.co.uk
-DTSTAMP:20261206T094200Z
-DTSTART:20261206T151500Z
-DTEND:20261206T171500Z
-SUMMARY:Crewe Alexandra v Plymouth Argyle · TNT Sports 2
-LOCATION:TNT Sports 2
-DESCRIPTION:FA Cup · Second round\nOn TV: TNT Sports 2\nhttps://couchkicko
- ff.co.uk/crewe-alexandra/
-URL:https://couchkickoff.co.uk/crewe-alexandra/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Crewe Alexandra v Plymouth Argyle on TNT Sports 2 in 1 hour
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:crewe-alexandra-salford-city-league-two@couchkickoff.co.uk
 DTSTAMP:20261206T094200Z
 DTSTART:20261217T200000Z

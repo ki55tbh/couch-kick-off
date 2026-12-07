@@ -10,23 +10,6 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:afc-fylde-luton-town-fa-cup@couchkickoff.co.uk
-DTSTAMP:20261206T094200Z
-DTSTART:20261206T143000Z
-DTEND:20261206T163000Z
-SUMMARY:AFC Fylde v Luton Town · TNT Sports 1
-LOCATION:TNT Sports 1\, TNT Sports Ultimate
-DESCRIPTION:FA Cup · Second round\nOn TV: TNT Sports 1\, TNT Sports Ultima
- te\nhttps://couchkickoff.co.uk/luton-town/
-URL:https://couchkickoff.co.uk/luton-town/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:AFC Fylde v Luton Town on TNT Sports 1 in 1 hour
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:sheffield-wednesday-luton-town-league-one@couchkickoff.co.uk
 DTSTAMP:20261206T094200Z
 DTSTART:20261219T123000Z
