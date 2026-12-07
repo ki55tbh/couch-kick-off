@@ -30,17 +30,22 @@ def path_to_url(path):
     m = re.fullmatch(r'([a-z0-9-]+)/index\.html', path)
     return f'{SITE}/{m.group(1)}/' if m else None
 
-def content(sha, path):
+def normalise(html):
     """What a page actually says: its title, description, visible text and the fixture data.
-    Styling, page code, icons and the build stamp are ignored, so design-only changes don't count."""
-    try: html = subprocess.run(['git', '-C', ROOT, 'show', f'{sha}:{path}'], capture_output=True, text=True, check=True).stdout
-    except subprocess.CalledProcessError: return None
+    Styling, page code, icons and the build stamp are ignored, so design-only changes don't count.
+    Also used by tools/lastmod.py, so sitemap dates and IndexNow agree on what counts as a change."""
     keep = re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>|const RAW = `.*?`;|const UPDATED = .*?;\n', html, flags=re.S)
     body = html.split('<body', 1)[-1]
     body = re.sub(r'<(style|script)\b.*?</\1>', '', body, flags=re.S)
     body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
+    body = re.sub(r'<p class="(?:tfoot|teamlinks)">.*?</p>', '', body, flags=re.S)  # site-wide navigation link lists aren't page content
     body = re.sub(r'Last updated \d{1,2} \w{3} \d{4}', '', body)  # the daily "checked" stamp alone isn't new content
     return re.sub(r'\s+', ' ', '\n'.join(keep) + body).strip()
+
+def content(sha, path):
+    try: html = subprocess.run(['git', '-C', ROOT, 'show', f'{sha}:{path}'], capture_output=True, text=True, check=True).stdout
+    except subprocess.CalledProcessError: return None
+    return normalise(html)
 
 def changed(before, after):
     if not before or set(before) == {'0'}:  # first push of a branch: nothing to compare with

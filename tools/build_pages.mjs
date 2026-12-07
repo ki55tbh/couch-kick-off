@@ -4,6 +4,7 @@
 // The pages are plain HTML so search engines can read them. Never edit them by hand.
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 
 // Team pages are made for every club in these leagues (taken from the fixture data, so promotions are automatic)
 const LEAGUES = ['Premier League', 'Championship', 'League One', 'League Two', 'Scottish Premiership', 'Scottish Championship', 'Scottish League One', 'Scottish League Two'];
@@ -127,7 +128,8 @@ const compLink = c => COMPS.includes(c) ? `<a class="tl" href="/${compSlug(c)}/"
 const CARD_COMP = {'Champions League':'UEFA Champions League','Europa League':'UEFA Europa League','Conference League':'UEFA Conference League','Championship':'EFL Championship','League One':'EFL League One','League Two':'EFL League Two'};
 const cardCompLink = c => COMPS.includes(c) ? `<a class="tl" href="/${compSlug(c)}/"${cBold(c)}>${esc(CARD_COMP[c] || c)}</a>` : `<span${cBold(c)}>${esc(CARD_COMP[c] || c)}</span>`;
 const WEEKEND = 'football-on-tv-this-weekend';
-const navLinks = () => `<p class="tfoot"><b>More:</b> <a href="/${WEEKEND}/">This weekend</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)}</a>`).join(' · ') + '</p>';
+const FREEPG = 'free-football-on-tv';
+const navLinks = () => `<p class="tfoot"><b>More:</b> <a href="/${WEEKEND}/">This weekend</a> · <a href="/${FREEPG}/">Free football</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)}</a>`).join(' · ') + '</p>';
 
 // Logo as a shared file rather than base64 in every page
 const logoB64 = /<img class="logo" src="data:image\/webp;base64,([^"]+)"/.exec(src)[1];
@@ -369,13 +371,13 @@ var left=all.length-Math.min(tv.length,MAX);o.push('');if(left>0)o.push('+ '+lef
 document.getElementById('shareWk').addEventListener('click',function(){var t=txt();if(navigator.share){navigator.share({text:t}).catch(function(e){if(!e||e.name!=='AbortError')window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')})})();</script>`;
   return { btn, js };
 }
-function listPage({ slug, title, h1, h1c, desc, lead, crumb, list, showComp, share }) {
+function listPage({ slug, title, h1, h1c, desc, lead, crumb, list, showComp, share, extra = '', cardFn = null, empty = '' }) {
   const sh = share ? shareBlock(list) : { btn: '', js: '' };
   const upd = UPDATED.last_ok ? new Date(UPDATED.last_ok + 'Z').toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
   let days = '', cur = '';
   for (const m of list) {
     if (m.d !== cur) { if (cur) days += '</section>'; days += `<section class="day"><div class="dayhead"><h2>${esc(dayName(m.d))}</h2></div>`; cur = m.d; }
-    days += card2(m, showComp);
+    days += cardFn ? cardFn(m) : card2(m, showComp);
   }
   if (cur) days += '</section>';
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -417,6 +419,8 @@ ${style}
 .tfoot{margin:26px 2px 0;font-size:13.5px;color:var(--muted)}.tfoot a{color:var(--green);font-weight:700}
 .tl{color:inherit;text-decoration:underline;text-decoration-color:rgba(20,40,30,.22);text-decoration-thickness:1px;text-underline-offset:3px}.tl:hover,.tl:focus-visible{text-decoration-color:currentColor}
 .shl{float:right;display:inline-flex;align-items:center;gap:5px;margin-left:6px;font-size:13px!important;padding:0;border:0;background:none;color:var(--green);font:700 inherit;font-weight:700;cursor:pointer;vertical-align:baseline}.shl svg{width:13px;height:13px;fill:currentColor;transform:translateY(1px)}.shl:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+.fw{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.45}
+.fx{font-size:14.5px}.fx h2{font-family:Outfit,'Outfit FbR','Outfit FbA',Inter,'Inter FbR','Inter FbA',sans-serif;font-size:19px;font-weight:800;margin:24px 2px 6px}.fx ul{margin:0 0 0 2px;padding-left:18px}.fx li{margin:5px 0}
 .cta{display:block;text-align:center;background:var(--green);color:#fff!important;text-decoration:none;border-radius:12px;padding:12px;margin:20px 0 0;font-weight:700}
 </style>
 </head>
@@ -426,8 +430,8 @@ ${style}
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(crumb)}${sh.btn}</nav>
 <h1 class="th1">${h1c ? `<span${cStyle(h1c)}>${esc(h1c)}</span>${esc(h1.slice(h1c.length))}` : esc(h1)}</h1>
 <p class="lead">${lead}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
-${days || '<p class="empty">No televised games are listed right now. Broadcasters announce their picks a few weeks ahead, so check back soon.</p>'}
-<a class="cta" href="/">See all football on UK TV today</a>
+${days || (empty || '<p class="empty">No televised games are listed right now. Broadcasters announce their picks a few weeks ahead, so check back soon.</p>')}
+${extra}<a class="cta" href="/">See all football on UK TV today</a>
 ${navLinks()}
 ${sh.js}
 <p class="tfoot">A solid badge means the broadcaster has confirmed the match. An outlined badge marked Expected means it holds the rights but hasn't confirmed this game yet. Spotted a mistake? Email <a href="mailto:hello@couchkickoff.co.uk">hello@couchkickoff.co.uk</a>.<br><br>Couch Kick-Off is independent and not connected to any league, club or broadcaster. <a href="/#about">About</a><br><br>© 2026 Couch Kick-Off. All rights reserved.</p>
@@ -473,6 +477,37 @@ for (const c of COMPS) {
     lead: partial ? `Every televised game still to come this weekend (${esc(range)}), with the UK channel and kick-off time. ${list.length} ${list.length === 1 ? 'game' : 'games'} on TV.`
       : `Every televised game from ${esc(range)}, with the UK channel and kick-off time. ${list.length} ${list.length === 1 ? 'game' : 'games'} on TV.` });
 }
+// ---- Free football page (/free-football-on-tv/): confirmed free-to-watch games only, from the same data and FREE rule as the badges ----
+{
+  const FREE_RX = new Function(src.match(/const FREE = \/.*?\/;/)[0] + ' return FREE;')();
+  const freeConf = m => m.ch.filter(c => FREE_RX.test(c) && !m.exp.includes(c));
+  // One short note per card, only where a channel name alone could mislead (regional channels). Nothing that repeats the badges.
+  const NOTE = { 'STV': 'STV is the ITV channel in Scotland.', 'BBC Scotland': 'BBC Scotland is a Scottish channel.',
+    'BBC ALBA': 'BBC ALBA is a Scottish channel.', 'BBC Alba': 'BBC ALBA is a Scottish channel.', 'S4C': 'S4C is a Welsh channel.' };
+  const list = data.filter(m => m.a && m.d !== 'TBC' && m.d >= ukToday && m.d <= HORIZON && !isWomen(m) && freeConf(m).length).sort(byTime);
+  const cardFn = m => {
+    const f = freeConf(m), notes = [...new Set(f.map(c => NOTE[c]).filter(Boolean))];
+    const html = card2({ ...m, ch: f, exp: [], n: isRound(m.n) ? m.n : '' }, true);
+    return notes.length ? html.replace(/<\/div><\/div>$/, `<div class="fw">${notes.join(' ')}</div></div></div>`) : html;
+  };
+  const nx = list[0], base = 'Live football you can watch in the UK without a subscription, on TV or free streaming.';
+  extraPages.push({ slug: FREEPG, crumb: 'Free football on TV', h1: 'Free football on TV', list, showComp: true, cardFn,
+    title: 'Free football on TV & online: BBC, ITV and STV | Couch Kick-Off',
+    desc: nx ? `${base} Next: ${nx.h} v ${nx.a}, ${longDate(nx.d)}${nx.t === 'TBC' ? '' : ' ' + nx.t} on ${freeConf(nx)[0]}. Confirmed games only, checked daily.` : `${base} Confirmed games only, checked daily.`,
+    lead: list.length ? `Live games you can watch without a subscription over the next eight weeks, on TV or free streaming. ${list.length} confirmed ${list.length === 1 ? 'game' : 'games'}.`
+      : 'Live games you can watch without a subscription, on TV or free streaming.',
+    empty: '<p class="empty">No free live games are confirmed for the next eight weeks yet. Free channels often announce their picks only a week or two ahead, so check back soon.</p>',
+    extra: `<section class="fx"><h2>What counts as free</h2><ul>
+<li><b>No subscription:</b> BBC, ITV, STV, S4C, Channel 4 and Channel 5, plus their free apps (BBC iPlayer, ITVX, STV Player) and official YouTube streams.</li>
+<li><b>TV Licence:</b> in the UK you need one to watch any live TV, including live streams on any app or website, and to use BBC iPlayer.</li>
+<li><b>Confirmed only:</b> games a free channel is expected to show, but hasn't confirmed, appear on the main list and team pages with an Expected tag.</li></ul>
+<h2>Where free football usually turns up</h2><ul>
+<li>Friday night Bundesliga on BBC iPlayer.</li>
+<li>Scottish league games on BBC Scotland and BBC ALBA.</li>
+<li>Selected Carabao Cup, FA Cup and EFL games on ITV and the BBC.</li>
+<li>England on ITV, Wales on BBC and S4C, in qualifiers and the Nations League.</li></ul></section>
+` });
+}
 for (const pg of extraPages) {
   const html = listPage(pg);
   if (!html.includes('1c6cd6949d724fe697ffd4b014f24d91')) problems.push(`${pg.slug}/index.html is missing its analytics snippet`);
@@ -501,7 +536,7 @@ const links = LEAGUES.map(lg => `<p class="teamlinks"><b>${lg}:</b> ` + TEAMS.fi
 const A = '<!-- TEAMPAGES -->', B = '<!-- /TEAMPAGES -->';
 const i = src.indexOf(A), j = src.indexOf(B);
 if (i < 0 || j < 0) throw new Error('TEAMPAGES markers missing from index.html');
-const compLinks = `<p class="teamlinks"><a href="/${WEEKEND}/">Football on TV this weekend</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)} on TV</a>`).join(' · ') + '</p>';
+const compLinks = `<p class="teamlinks"><a href="/${WEEKEND}/">Football on TV this weekend</a> · <a href="/${FREEPG}/">Free football on TV</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)} on TV</a>`).join(' · ') + '</p>';
 let mainHTML = src.slice(0, i + A.length) + '\n  <h3>This weekend and competitions</h3>\n  ' + compLinks + '\n  <h3>Team pages</h3>\n  ' + links + '\n  ' + src.slice(j);
 // Build fingerprint: a hash of the page with the daily data stripped out. The page's swipe refresh compares it:
 // same fingerprint = only the TV data changed, so it updates in place; different = the design or code changed, so it reloads.
@@ -531,7 +566,19 @@ mainHTML = mainHTML.replace(/<meta name="ck-build" content="[^"]*">/, `<meta nam
   out('404.html', html);
 }
 out('index.html', mainHTML);
-out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url>\n    <loc>${u}</loc>\n    <changefreq>daily</changefreq>\n  </url>`).join('\n')}\n</urlset>\n`);
+// <lastmod>: the day each page's content last really changed (tools/lastmod.py, which uses the same change test as IndexNow).
+// If that step fails, the build carries on with the dates already in lastmod.json, so the daily update never stops over it.
+const pageFile = u => u === `${SITE}/` ? 'index.html' : u.slice(SITE.length + 1) + 'index.html';
+let LASTMOD = {}, lmOK = true;
+try {
+  LASTMOD = JSON.parse(execFileSync('python3', ['tools/lastmod.py', CHECK ? 'check' : 'write', ukToday], { input: JSON.stringify(urls.map(pageFile)), encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }));
+} catch (e) {
+  lmOK = false; console.log('Note: sitemap dates not refreshed (' + String(e.message || e).split('\n')[0] + '); keeping the saved ones');
+  try { LASTMOD = JSON.parse(fs.readFileSync('lastmod.json', 'utf8')); } catch { }
+}
+const sitemapXML = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url>\n    <loc>${u}</loc>${LASTMOD[pageFile(u)] ? `\n    <lastmod>${LASTMOD[pageFile(u)]}</lastmod>` : ''}\n    <changefreq>daily</changefreq>\n  </url>`).join('\n')}\n</urlset>\n`;
+if (CHECK && !lmOK) { /* can't recompute the dates here: don't fail the daily update's validation over them */ }
+else out('sitemap.xml', sitemapXML);
 // ---- Team calendar feeds (/<team>/calendar.ics): every upcoming televised game, with a reminder 1 hour before.
 // Calendar apps re-download the file every few hours, so new picks and time changes reach subscribers on their own.
 const icsEsc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
