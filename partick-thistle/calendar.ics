@@ -14,15 +14,15 @@ UID:arbroath-partick-thistle-scottish-championship@couchkickoff.co.uk
 DTSTAMP:20261207T094400Z
 DTSTART:20261211T193000Z
 DTEND:20261211T213000Z
-SUMMARY:Arbroath v Partick Thistle · BBC Scotland (expected)
-LOCATION:BBC Scotland (expected)\, BBC iPlayer (expected)
-DESCRIPTION:Scottish Championship\nOn TV: BBC Scotland (expected)\, BBC iPl
- ayer (expected)\nhttps://couchkickoff.co.uk/partick-thistle/
+SUMMARY:Arbroath v Partick Thistle · BBC Scotland
+LOCATION:BBC Scotland\, BBC iPlayer
+DESCRIPTION:Scottish Championship\nOn TV: BBC Scotland\, BBC iPlayer\nhttps
+ ://couchkickoff.co.uk/partick-thistle/
 URL:https://couchkickoff.co.uk/partick-thistle/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Arbroath v Partick Thistle on BBC Scotland (expected) in 1 hour
+DESCRIPTION:Arbroath v Partick Thistle on BBC Scotland in 1 hour
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT

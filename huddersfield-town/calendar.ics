@@ -10,6 +10,24 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:huddersfield-town-newcastle-united-u21-efl-trophy@couchkickoff.co.uk
+DTSTAMP:20261207T094400Z
+DTSTART:20261208T190000Z
+DTEND:20261208T210000Z
+SUMMARY:Huddersfield Town v Newcastle United U21 · Sky Sports+
+LOCATION:Sky Sports+
+DESCRIPTION:EFL Trophy · Second round\nOn TV: Sky Sports+\nhttps://couchki
+ ckoff.co.uk/huddersfield-town/
+URL:https://couchkickoff.co.uk/huddersfield-town/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Huddersfield Town v Newcastle United U21 on Sky Sports+ in 1 ho
+ ur
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:barnsley-huddersfield-town-league-one@couchkickoff.co.uk
 DTSTAMP:20261207T094400Z
 DTSTART:20261219T123000Z

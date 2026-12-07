@@ -10,6 +10,23 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:chesterfield-oldham-athletic-efl-trophy@couchkickoff.co.uk
+DTSTAMP:20261207T094400Z
+DTSTART:20261208T190000Z
+DTEND:20261208T210000Z
+SUMMARY:Chesterfield v Oldham Athletic · Sky Sports+
+LOCATION:Sky Sports+
+DESCRIPTION:EFL Trophy · Second round\nOn TV: Sky Sports+\nhttps://couchki
+ ckoff.co.uk/chesterfield/
+URL:https://couchkickoff.co.uk/chesterfield/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Chesterfield v Oldham Athletic on Sky Sports+ in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:chesterfield-grimsby-town-league-two@couchkickoff.co.uk
 DTSTAMP:20261207T094400Z
 DTSTART:20261212T123000Z

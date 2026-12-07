@@ -14,15 +14,15 @@ UID:east-kilbride-east-fife-scottish-league-one@couchkickoff.co.uk
 DTSTAMP:20261207T094400Z
 DTSTART:20261212T173000Z
 DTEND:20261212T193000Z
-SUMMARY:East Kilbride v East Fife · BBC Alba (expected)
-LOCATION:BBC Alba (expected)\, BBC iPlayer (expected)
-DESCRIPTION:Scottish League One\nOn TV: BBC Alba (expected)\, BBC iPlayer (
- expected)\nhttps://couchkickoff.co.uk/east-fife/
+SUMMARY:East Kilbride v East Fife · BBC ALBA
+LOCATION:BBC ALBA\, BBC iPlayer
+DESCRIPTION:Scottish League One\nOn TV: BBC ALBA\, BBC iPlayer\nhttps://cou
+ chkickoff.co.uk/east-fife/
 URL:https://couchkickoff.co.uk/east-fife/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:East Kilbride v East Fife on BBC Alba (expected) in 1 hour
+DESCRIPTION:East Kilbride v East Fife on BBC ALBA in 1 hour
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT

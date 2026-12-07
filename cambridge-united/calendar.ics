@@ -10,6 +10,23 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:cambridge-united-exeter-city-efl-trophy@couchkickoff.co.uk
+DTSTAMP:20261207T094400Z
+DTSTART:20261208T190000Z
+DTEND:20261208T210000Z
+SUMMARY:Cambridge United v Exeter City · Sky Sports+
+LOCATION:Sky Sports+
+DESCRIPTION:EFL Trophy · Second round\nOn TV: Sky Sports+\nhttps://couchki
+ ckoff.co.uk/cambridge-united/
+URL:https://couchkickoff.co.uk/cambridge-united/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Cambridge United v Exeter City on Sky Sports+ in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:notts-county-cambridge-united-league-one@couchkickoff.co.uk
 DTSTAMP:20261207T094400Z
 DTSTART:20261226T150000Z
