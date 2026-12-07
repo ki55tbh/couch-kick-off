@@ -241,6 +241,7 @@ function leadText(team, list) {
   return `${poss} next confirmed TV game is ${vs(m)} on ${when(m)}, live on ${esc(main(confChans(m)))}.`;
 }
 function page(team, slug) {
+  const SHORTT = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
   const list = data.filter(m => (m.h === team || m.a === team) && m.d !== 'TBC' && m.d >= ukToday);
   const next = list.find(isTV);
   const opp = m => m.h === team ? `${m.a} (H)` : `${m.h} (A)`;
@@ -248,6 +249,8 @@ function page(team, slug) {
   const title = teamTitle(team, next);
   const desc = !list.length ? `When is ${team} on TV? UK TV channels and kick-off times for ${team}, checked daily.` : next ? `When is ${team} on TV? Next: ${opp(next)}, ${longDate(next.d)}${next.t === 'TBC' ? '' : ' ' + next.t} on ${chanText(next)}. Every upcoming ${team} game with UK channels, checked daily.`
     : `Every upcoming ${team} game with UK TV channels and kick-off times, checked daily.`;
+  // Share this club's next TV games (same message format as the weekend page), next to the calendar link
+  const tsh = shareBlock(list, { id: 'shareTeam', head: `${SHORTT(team)} on TV`, url: `${SITE}/${slug}/`, max: 5 });
   let months = '', cur = '';
   for (const m of list) {
     const mn = monthName(m.d);
@@ -294,18 +297,22 @@ ${style}
 .wherebox{border-left-color:var(--line);font-weight:400}.wherebox b{color:var(--muted)}.otherclubs{margin-top:14px}
 .tfoot{margin:26px 2px 0;font-size:13.5px;color:var(--muted)}.tfoot a{color:var(--green);font-weight:700}
 .tl{color:inherit;text-decoration:underline;text-decoration-color:rgba(20,40,30,.22);text-decoration-thickness:1px;text-underline-offset:3px}.tl:hover,.tl:focus-visible{text-decoration-color:currentColor}
-.calwrap{position:relative;margin:-4px 2px 16px}.calbtn-h{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:2px 0;font:700 14px/1.2 Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--green-d,#15803d);cursor:pointer;text-align:left}.calbtn-h svg{display:block;flex:none;transform:translateY(-1.5px)}.calbtn-h:hover{text-decoration:underline;text-underline-offset:3px}.calmenu{position:absolute;left:0;top:100%;margin-top:6px;z-index:5;width:min(300px,100%);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:10px 12px}.calmenu a{display:inline-block;margin:0 6px 6px 0;font:700 12.5px Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px}.calmenu small{display:block;margin-top:4px;color:var(--muted);font-size:11.5px;line-height:1.4}
+.calwrap{position:relative;margin:-4px 2px 16px}
+.shl{float:right;display:inline-flex;align-items:baseline;gap:5px;margin-left:6px;font-size:inherit!important;line-height:inherit;padding:0;border:0;background:none;color:var(--green);font:700 inherit;font-weight:700;cursor:pointer;vertical-align:baseline}
+.shl svg{width:12px;height:12px;fill:currentColor;align-self:center}
+.shl:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+.calbtn-h{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:2px 0;font:700 14px/1.2 Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--green-d,#15803d);cursor:pointer;text-align:left}.calbtn-h svg{display:block;flex:none;transform:translateY(-1.5px)}.calbtn-h:hover{text-decoration:underline;text-underline-offset:3px}.calmenu{position:absolute;left:0;top:100%;margin-top:6px;z-index:5;width:min(300px,100%);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:10px 12px}.calmenu a{display:inline-block;margin:0 6px 6px 0;font:700 12.5px Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px}.calmenu small{display:block;margin-top:4px;color:var(--muted);font-size:11.5px;line-height:1.4}
 .cta{display:block;text-align:center;background:var(--green);color:#fff!important;text-decoration:none;border-radius:12px;padding:12px;margin:20px 0 0;font-weight:700}
 </style>
 </head>
 <body>
 <main class="tp">
 <a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"></a>
-<nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(team)}</nav>
+<nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(team)}${tsh.btn}</nav>
 <h1 class="th1"><span${tStyle(team)}>${esc(team)}</span> on TV</h1>
 <p class="lead">${leadText(team, list)}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
 ${next ? '' : whereBox(team)}
-<div class="calwrap"><button type="button" class="calbtn-h" id="calOpen" aria-expanded="false" data-sl="${slug}" data-t="${esc(team)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Add ${esc(team)} games to your calendar</button><div class="calmenu" id="calMenu" hidden></div></div>
+<div class="calwrap"><button type="button" class="calbtn-h" id="calOpen" aria-expanded="false" data-sl="${slug}" data-t="${esc(team)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Add ${esc(team)} games to your calendar</button><div class="calmenu" id="calMenu" hidden></div></div>${tsh.js}
 ${months}
 <a class="cta" href="/">See all football on UK TV today</a>
 ${navLinks()}
@@ -318,7 +325,7 @@ b.addEventListener('click',function(e){e.stopPropagation();if(dev==='apple'){loc
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1c6cd6949d724fe697ffd4b014f24d91"}'></script>
 <!-- GoatCounter: privacy-friendly counts of page views and taps on a few features (no cookies, no personal data) -->
 <script data-goatcounter="https://couchkickoff.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>(function(){var T=[['#updInfo','update-panel'],['#shareWk,.sharebtn','share'],['.tm','team-name'],['[data-cv]','competition-name'],['#teamPill [data-fav]','banner-favourite'],['#chips [data-g="1"]','favourites-filter'],['#addToggle,#compToggle','add-favourite'],['.exptag','expected-info'],['.instlnk','install-app'],['.aboutlnk','about'],['#calOpen,.calrow a,.calwrap a','calendar'],['.bl','channel-link'],['.rep','report-mistake']];
+<script>(function(){var T=[['#updInfo','update-panel'],['#shareWk,.sharebtn','share'],['#shareTeam','share-team'],['.tm','team-name'],['[data-cv]','competition-name'],['#teamPill [data-fav]','banner-favourite'],['#chips [data-g="1"]','favourites-filter'],['#addToggle,#compToggle','add-favourite'],['.exptag','expected-info'],['.instlnk','install-app'],['.aboutlnk','about'],['#calOpen,.calrow a,.calwrap a','calendar'],['.bl','channel-link'],['.rep','report-mistake']];
 function c(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'tap-'+n,title:n,event:true})}catch(_){}}
 document.addEventListener('click',function(e){if(!e.isTrusted)return;for(var i=0;i<T.length;i++){if(e.target.closest&&e.target.closest(T[i][0])){c(T[i][1]);return}}},true);
 try{if((matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!sessionStorage.getItem('gcApp')){sessionStorage.setItem('gcApp','1');addEventListener('load',function(){setTimeout(function(){try{window.goatcounter.count({path:'opened-in-app',title:'opened in app',event:true})}catch(_){}},1500)})}}catch(_){}})()</script>
@@ -354,21 +361,22 @@ function card2(m, showComp) {
     ${m.n && !isRound(m.n) ? `<div class="note">${esc(m.n)}</div>` : ''}</div></div>`;
 }
 // "Share these games" on the weekend page: the same plain-text message as the home page's weekend view
-const BIG = new Function(src.match(/const BIG = \[.*?\];/)[0] + ' return BIG;')();
-function shareBlock(list) {
+function shareBlock(list, o = {}) {
+  const BIG = new Function(src.match(/const BIG = \[.*?\];/)[0] + ' return BIG;')();
+  const id = o.id || 'shareWk', HEAD = o.head || 'Football on TV this weekend', URL = o.url || `${SITE}/${WEEKEND}/`, MAXN = o.max || 15;
   const FREE_RX = new Function(src.match(/const FREE = \/.*?\/;/)[0] + ' return FREE;')();
   // Short team names, as on the cards (Newcastle, Man City, Nott'm Forest), so each game fits on one line
   const SHORT = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
   const items = list.filter(m => m.ch.some(c => c !== 'TV pick TBC' && c !== 'Not on UK TV')).map(m => ({ d: m.d, t: m.t, h: SHORT(m.h), a: SHORT(m.a), b: BIG.includes(m.c) ? 1 : 0,
     ch: m.ch.filter(c => c !== 'TV pick TBC' && c !== 'Not on UK TV'), x: m.exp.filter(c => m.ch.includes(c)), ko: m.t === 'TBC' ? 0 : Date.parse(`${m.d}T${m.t}:00${ukOffset(m.d, m.t)}`) }));
   if (!items.length) return { btn: '', js: '' };
-  const btn = ` <button type="button" class="shl" id="shareWk"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3M7.2 11.2l5.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Share these games</button>`;
-  const js = `<script>(function(){var G=${JSON.stringify(items).replace(/</g, '\\u003c')},U='${SITE}/${WEEKEND}/';
-function txt(){var n=Date.now(),all=G.filter(function(m){return !m.ko||m.ko+150*60000>n}),MAX=15,tv=all;if(all.length>MAX){var b=all.filter(function(m){return m.b});if(b.length)tv=b}
-var F=${FREE_RX},o=['\\u{1F4FA} *Football on TV this weekend*'],last='';tv.slice(0,MAX).forEach(function(m){if(m.d!==last){o.push('','*'+new Date(m.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}).toUpperCase()+'*');last=m.d}else o.push('');
+  const btn = ` <button type="button" class="shl" id="${id}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3M7.2 11.2l5.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Share these games</button>`;
+  const js = `<script>(function(){var G=${JSON.stringify(items).replace(/</g, '\\u003c')},U=${JSON.stringify(URL)};
+function txt(){var n=Date.now(),all=G.filter(function(m){return !m.ko||m.ko+150*60000>n}),MAX=${MAXN},tv=all;if(all.length>MAX&&${o.max ? 'false' : 'true'}){var b=all.filter(function(m){return m.b});if(b.length)tv=b}
+var F=${FREE_RX},o=['\\u{1F4FA} *'+${JSON.stringify(HEAD).replace(/</g, '\\u003c')}+'*'],last='';tv.slice(0,MAX).forEach(function(m){if(m.d!==last){o.push('','*'+new Date(m.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}).toUpperCase()+'*');last=m.d}else o.push('');
 var c=m.ch.filter(function(x){return m.x.indexOf(x)<0}),u=(c.length?c:m.ch).slice(0,2);o.push(m.t+'  *'+m.h+' v '+m.a+'*','_'+u.join(', ')+(c.length?'':' (expected)')+'_'+(u.every(function(x){return F.test(x)})?' \\u{1F193}':''))});
 var left=all.length-Math.min(tv.length,MAX);o.push('');if(left>0)o.push('+ '+left+' more '+(left===1?'game':'games')+' on TV');o.push(U);return o.join('\\n')}
-document.getElementById('shareWk').addEventListener('click',function(){var t=txt();if(navigator.share){navigator.share({text:t}).catch(function(e){if(!e||e.name!=='AbortError')window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')})})();</script>`;
+document.getElementById('${id}').addEventListener('click',function(){var t=txt();if(navigator.share){navigator.share({text:t}).catch(function(e){if(!e||e.name!=='AbortError')window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')})})();</script>`;
   return { btn, js };
 }
 function listPage({ slug, title, h1, h1c, desc, lead, crumb, list, showComp, share, extra = '', cardFn = null, empty = '' }) {
@@ -441,7 +449,7 @@ ${sh.js}
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1c6cd6949d724fe697ffd4b014f24d91"}'></script>
 <!-- GoatCounter: privacy-friendly counts of page views and taps on a few features (no cookies, no personal data) -->
 <script data-goatcounter="https://couchkickoff.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>(function(){var T=[['#updInfo','update-panel'],['#shareWk,.sharebtn','share'],['.tm','team-name'],['[data-cv]','competition-name'],['#teamPill [data-fav]','banner-favourite'],['#chips [data-g="1"]','favourites-filter'],['#addToggle,#compToggle','add-favourite'],['.exptag','expected-info'],['.instlnk','install-app'],['.aboutlnk','about'],['#calOpen,.calrow a,.calwrap a','calendar'],['.bl','channel-link'],['.rep','report-mistake']];
+<script>(function(){var T=[['#updInfo','update-panel'],['#shareWk,.sharebtn','share'],['#shareTeam','share-team'],['.tm','team-name'],['[data-cv]','competition-name'],['#teamPill [data-fav]','banner-favourite'],['#chips [data-g="1"]','favourites-filter'],['#addToggle,#compToggle','add-favourite'],['.exptag','expected-info'],['.instlnk','install-app'],['.aboutlnk','about'],['#calOpen,.calrow a,.calwrap a','calendar'],['.bl','channel-link'],['.rep','report-mistake']];
 function c(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'tap-'+n,title:n,event:true})}catch(_){}}
 document.addEventListener('click',function(e){if(!e.isTrusted)return;for(var i=0;i<T.length;i++){if(e.target.closest&&e.target.closest(T[i][0])){c(T[i][1]);return}}},true);
 try{if((matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!sessionStorage.getItem('gcApp')){sessionStorage.setItem('gcApp','1');addEventListener('load',function(){setTimeout(function(){try{window.goatcounter.count({path:'opened-in-app',title:'opened in app',event:true})}catch(_){}},1500)})}}catch(_){}})()</script>
