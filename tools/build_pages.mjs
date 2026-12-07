@@ -427,6 +427,7 @@ ${style}
 .tfoot{margin:26px 2px 0;font-size:13.5px;color:var(--muted)}.tfoot a{color:var(--green);font-weight:700}
 .tl{color:inherit;text-decoration:underline;text-decoration-color:rgba(20,40,30,.22);text-decoration-thickness:1px;text-underline-offset:3px}.tl:hover,.tl:focus-visible{text-decoration-color:currentColor}
 .shl{float:right;display:inline-flex;align-items:center;gap:5px;margin-left:6px;font-size:13px!important;padding:0;border:0;background:none;color:var(--green);font:700 inherit;font-weight:700;cursor:pointer;vertical-align:baseline}.shl svg{width:13px;height:13px;fill:currentColor;transform:translateY(1px)}.shl:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+.pt{width:100%;border-collapse:collapse;font:14px/1.3 Inter,'Inter FbR','Inter FbA',sans-serif;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}.pt th{font-size:12px;color:var(--muted);text-align:right;padding:9px 8px;font-weight:600}.pt th:nth-child(2){text-align:left}.pt td{padding:7px 8px;border-top:1px solid #eef2ef;vertical-align:middle}.pt .n{color:var(--muted);width:18px;text-align:right}.pt .v{text-align:right;white-space:nowrap}.pt .v span{color:var(--muted);font-size:12px}.bar{height:4px;background:#eef2ef;border-radius:2px;margin-top:4px}.bar i{display:block;height:4px;border-radius:2px}.fnote{font-size:13px;color:var(--muted);margin:10px 2px 0}.tvt{font-size:14px;margin-top:16px}.tvt a{color:var(--green-d,#15803d);font-weight:700;text-decoration:none}
 .fw{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.45}
 .fx{font-size:14.5px}.fx h2{font-family:Outfit,'Outfit FbR','Outfit FbA',Inter,'Inter FbR','Inter FbA',sans-serif;font-size:19px;font-weight:800;margin:24px 2px 6px}.fx ul{margin:0 0 0 2px;padding-left:18px}.fx li{margin:5px 0}
 .cta{display:block;text-align:center;background:var(--green);color:#fff!important;text-decoration:none;border-radius:12px;padding:12px;margin:20px 0 0;font-weight:700}
@@ -465,6 +466,7 @@ for (const c of COMPS) {
   const list = data.filter(m => m.c === c && m.a && m.d !== 'TBC' && m.d >= ukToday && m.d <= HORIZON && isTV(m) && !isWomen(m)).sort(byTime);
   const nx = list[0];
   extraPages.push({ slug: compSlug(c), crumb: `${c} on TV`, h1: `${c} on TV`, h1c: c, list, showComp: false,
+    extra: c === 'Premier League' ? '<p class="fnote tvt"><a href="/premier-league-tv-table/">Which clubs are on TV most? See the Premier League TV table →</a></p>\n' : '',
     title: `${c} on TV: fixtures, UK channels and kick-off times | Couch Kick-Off`,
     desc: nx ? `Which ${c} games are on TV? Next: ${nx.h} v ${nx.a}, ${longDate(nx.d)}${nx.t === 'TBC' ? '' : ' ' + nx.t} on ${chanText(nx)}. Every televised ${c} game with UK channels, checked daily.`
       : `Which ${c} games are on UK TV? Channels and kick-off times, checked daily.`,
@@ -514,6 +516,36 @@ for (const c of COMPS) {
 <li>Scottish league games on BBC Scotland and BBC ALBA.</li>
 <li>Selected Carabao Cup, FA Cup and EFL games on ITV and the BBC.</li>
 <li>England on ITV, Wales on BBC and S4C, in qualifiers and the Nations League.</li></ul></section>
+` });
+}
+// ---- Premier League TV table (/premier-league-tv-table/): clubs ranked by games live on UK TV this season ----
+// Games before our own data starts come from data/pl-tv-history-2026-27.txt (official PL selections, checked by hand, never edited by the routines).
+// Only rounds where every TV pick is announced are counted: the table stops before the first Premier League game still to be picked.
+const TVTABLE = 'premier-league-tv-table';
+{
+  const SHORTP = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
+  let hist = [];
+  try { hist = fs.readFileSync('data/pl-tv-history-2026-27.txt', 'utf8').split('\n').filter(l => /^\d{4}-/.test(l)).map(l => { const [d, h, a, f] = l.split('|'); return { d: d.slice(0, 10), h, a, f: f.trim() === '-' ? null : f.trim() }; }); }
+  catch { problems.push('data/pl-tv-history-2026-27.txt is missing'); }
+  const conf = m => m.ch.filter(c => c !== 'Not on UK TV' && c !== 'TV pick TBC' && !m.exp.includes(c));
+  const pl = data.filter(m => m.c === 'Premier League' && m.a && m.d !== 'TBC');
+  const undecided = pl.filter(m => !conf(m).length && !m.ch.includes('Not on UK TV')).map(m => m.d).sort()[0] || '9999';
+  const seen = new Set(hist.map(m => m.h + '|' + m.a));
+  const live = pl.filter(m => m.d < undecided && !seen.has(m.h + '|' + m.a)).map(m => { const c = conf(m); return { d: m.d, h: m.h, a: m.a, f: !c.length ? null : c.some(x => /Sky/.test(x)) ? 'Sky' : c.some(x => /TNT/.test(x)) ? 'TNT' : 'Other' }; });
+  const games = [...hist, ...live], T = {};
+  for (const m of games) for (const t of [m.h, m.a]) { const o = T[t] = T[t] || { t, g: 0, tv: 0, Sky: 0, TNT: 0 }; o.g++; if (m.f) { o.tv++; if (o[m.f] !== undefined) o[m.f]++; } }
+  const rows = Object.values(T).sort((x, y) => y.tv / y.g - x.tv / x.g || y.tv - x.tv || SHORTP(x.t).localeCompare(SHORTP(y.t)));
+  const first = games.map(m => m.d).sort()[0], last = games.map(m => m.d).sort().pop(), same = rows.every(o => o.g === rows[0].g);
+  const fmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const tr = rows.map((o, i) => { const c = tColour(o.t) || '#334155', pc = Math.round(o.tv / o.g * 100);
+    return `<tr><td class="n">${i + 1}</td><td>${SLUG_OF[o.t] ? `<a class="tl" href="/${SLUG_OF[o.t]}/" style="color:${c};font-weight:800">` : `<span style="color:${c};font-weight:800">`}${esc(SHORTP(o.t))}${SLUG_OF[o.t] ? '</a>' : '</span>'}<div class="bar"><i style="width:${pc}%;background:${c}"></i></div></td><td class="v"><b>${o.tv}</b><span>/${o.g}</span></td><td class="v">${o.Sky}</td><td class="v">${o.TNT}</td></tr>`; }).join('');
+  const top = rows[0], bot = rows[rows.length - 1];
+  if (rows.length) extraPages.push({ slug: TVTABLE, crumb: 'Premier League TV table', h1: 'Premier League TV\u00a0table', h1c: 'Premier League', list: [], showComp: false,
+    title: `Most televised Premier League teams 2026/27: the TV table | Couch Kick-Off`,
+    desc: `Which Premier League clubs are on UK TV most this season? ${SHORTP(top.t)} lead with ${top.tv} of ${top.g} games live; ${SHORTP(bot.t)} have ${bot.tv}. Sky and TNT picks for every club, updated daily.`,
+    lead: `Which clubs are on UK TV most this season: ${same ? `${rows[0].g} games each` : 'every game'}, from ${fmt(first)} to ${fmt(last)}, with every TV pick announced.`,
+    empty: `<table class="pt"><thead><tr><th></th><th>Club</th><th>On TV</th><th>Sky</th><th>TNT</th></tr></thead><tbody>${tr}</tbody></table>
+<p class="fnote">The rest are Saturday 3pm kick-offs, which can't be shown live in the UK. Built from the Premier League's official TV selections and our daily-checked listings, so it grows as new picks are announced.</p>
 ` });
 }
 for (const pg of extraPages) {

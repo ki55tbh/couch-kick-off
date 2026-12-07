@@ -1,0 +1,104 @@
+# Premier League 2026/27, matchweeks 1 to 10 (21 Aug to 8 Nov 2026): live UK TV as announced.
+# Sources: Premier League fixture release (MW1) and fixture amendment notices for Aug/Sep, Oct/Nov, Nov,
+# plus "Further fixture amendments ... September and October 2026"; cross-checked with 101 Great Goals lists and club sites.
+# date time|home|away|channel ("-" = Saturday 3pm, not on UK TV)
+2026-08-21 20:00|Arsenal|Coventry City|Sky
+2026-08-22 12:30|Hull City|Manchester United|TNT
+2026-08-22 15:00|Everton|Crystal Palace|-
+2026-08-22 15:00|Ipswich Town|Sunderland|-
+2026-08-22 15:00|Nottingham Forest|Leeds United|-
+2026-08-22 17:30|Brentford|Tottenham Hotspur|Sky
+2026-08-23 14:00|Brighton|Aston Villa|Sky
+2026-08-23 14:00|Manchester City|Bournemouth|Sky
+2026-08-23 16:30|Newcastle United|Liverpool|Sky
+2026-08-24 20:00|Fulham|Chelsea|Sky
+2026-08-28 20:00|Crystal Palace|Manchester City|Sky
+2026-08-29 12:30|Liverpool|Nottingham Forest|TNT
+2026-08-29 15:00|Bournemouth|Everton|-
+2026-08-29 15:00|Coventry City|Hull City|-
+2026-08-29 17:30|Tottenham Hotspur|Newcastle United|Sky
+2026-08-30 14:00|Chelsea|Brighton|Sky
+2026-08-30 14:00|Leeds United|Brentford|Sky
+2026-08-30 14:00|Sunderland|Fulham|Sky
+2026-08-30 16:30|Manchester United|Ipswich Town|Sky
+2026-08-31 20:00|Aston Villa|Arsenal|Sky
+2026-09-04 20:00|Ipswich Town|Liverpool|Sky
+2026-09-05 12:30|Newcastle United|Bournemouth|TNT
+2026-09-05 15:00|Brentford|Sunderland|-
+2026-09-05 15:00|Brighton|Leeds United|-
+2026-09-05 15:00|Fulham|Crystal Palace|-
+2026-09-05 15:00|Manchester City|Coventry City|-
+2026-09-05 15:00|Nottingham Forest|Tottenham Hotspur|-
+2026-09-05 17:30|Hull City|Aston Villa|Sky
+2026-09-06 14:00|Everton|Manchester United|Sky
+2026-09-06 16:30|Arsenal|Chelsea|Sky
+2026-09-12 15:00|Bournemouth|Brentford|-
+2026-09-12 15:00|Aston Villa|Nottingham Forest|-
+2026-09-12 15:00|Chelsea|Hull City|-
+2026-09-12 15:00|Crystal Palace|Ipswich Town|-
+2026-09-12 15:00|Liverpool|Fulham|-
+2026-09-12 17:30|Tottenham Hotspur|Everton|Sky
+2026-09-12 20:00|Sunderland|Arsenal|TNT
+2026-09-13 14:00|Coventry City|Brighton|Sky
+2026-09-13 16:30|Manchester United|Manchester City|Sky
+2026-09-14 20:00|Leeds United|Newcastle United|Sky
+2026-09-18 20:00|Brentford|Chelsea|Sky
+2026-09-19 12:30|Tottenham Hotspur|Aston Villa|TNT
+2026-09-19 15:00|Brighton|Arsenal|-
+2026-09-19 15:00|Everton|Ipswich Town|-
+2026-09-19 15:00|Manchester City|Sunderland|-
+2026-09-19 15:00|Newcastle United|Hull City|-
+2026-09-19 17:30|Nottingham Forest|Coventry City|Sky
+2026-09-20 14:00|Leeds United|Crystal Palace|Sky
+2026-09-20 14:00|Bournemouth|Liverpool|Sky
+2026-09-20 16:30|Fulham|Manchester United|Sky
+2026-10-10 12:30|Arsenal|Leeds United|TNT
+2026-10-10 15:00|Aston Villa|Brentford|-
+2026-10-10 15:00|Chelsea|Bournemouth|-
+2026-10-10 15:00|Ipswich Town|Fulham|-
+2026-10-10 15:00|Sunderland|Brighton|-
+2026-10-10 17:30|Manchester United|Tottenham Hotspur|Sky
+2026-10-11 14:00|Crystal Palace|Nottingham Forest|Sky
+2026-10-11 14:00|Hull City|Everton|Sky
+2026-10-11 16:30|Liverpool|Manchester City|Sky
+2026-10-12 20:00|Coventry City|Newcastle United|Sky
+2026-10-17 12:30|Everton|Chelsea|TNT
+2026-10-17 15:00|Brentford|Liverpool|-
+2026-10-17 15:00|Fulham|Hull City|-
+2026-10-17 15:00|Manchester City|Ipswich Town|-
+2026-10-17 17:30|Newcastle United|Aston Villa|Sky
+2026-10-18 14:00|Bournemouth|Sunderland|Sky
+2026-10-18 14:00|Brighton|Crystal Palace|Sky
+2026-10-18 14:00|Leeds United|Manchester United|Sky
+2026-10-18 16:30|Nottingham Forest|Arsenal|Sky
+2026-10-19 20:00|Tottenham Hotspur|Coventry City|Sky
+2026-10-23 20:00|Ipswich Town|Nottingham Forest|Sky
+2026-10-24 12:30|Aston Villa|Manchester City|TNT
+2026-10-24 15:00|Arsenal|Everton|-
+2026-10-24 15:00|Coventry City|Fulham|-
+2026-10-24 17:30|Chelsea|Tottenham Hotspur|Sky
+2026-10-25 14:00|Crystal Palace|Newcastle United|Sky
+2026-10-25 14:00|Hull City|Brentford|Sky
+2026-10-25 14:00|Liverpool|Brighton|Sky
+2026-10-25 14:00|Manchester United|Bournemouth|Sky
+2026-10-25 16:30|Sunderland|Leeds United|Sky
+2026-10-31 12:30|Chelsea|Manchester United|TNT
+2026-10-31 15:00|Bournemouth|Leeds United|-
+2026-10-31 15:00|Brentford|Nottingham Forest|-
+2026-10-31 15:00|Coventry City|Sunderland|-
+2026-10-31 15:00|Hull City|Ipswich Town|-
+2026-10-31 15:00|Manchester City|Brighton|-
+2026-10-31 17:30|Tottenham Hotspur|Crystal Palace|Sky
+2026-10-31 20:00|Aston Villa|Fulham|Sky
+2026-11-01 16:30|Liverpool|Arsenal|Sky
+2026-11-02 20:00|Newcastle United|Everton|Sky
+2026-11-06 20:00|Everton|Coventry City|Sky
+2026-11-07 12:30|Leeds United|Tottenham Hotspur|TNT
+2026-11-07 15:00|Arsenal|Hull City|-
+2026-11-07 15:00|Fulham|Newcastle United|-
+2026-11-07 17:30|Nottingham Forest|Manchester City|Sky
+2026-11-08 14:00|Brighton|Brentford|Sky
+2026-11-08 14:00|Crystal Palace|Liverpool|Sky
+2026-11-08 14:00|Ipswich Town|Bournemouth|Sky
+2026-11-08 14:00|Sunderland|Chelsea|Sky
+2026-11-08 16:30|Manchester United|Aston Villa|Sky
