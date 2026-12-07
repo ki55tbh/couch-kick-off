@@ -240,6 +240,34 @@ function leadText(team, list) {
   const poss = /s$/.test(team) ? `${T}'` : `${T}'s`;
   return `${poss} next confirmed TV game is ${vs(m)} on ${when(m)}, live on ${esc(main(confChans(m)))}.`;
 }
+// Premier League TV table numbers, worked out once and shared by the table page and the 20 PL team pages.
+let PLTV = null;
+function plTv() {
+  if (PLTV) return PLTV;
+  const SHORTP = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
+  let hist = [];
+  try { hist = fs.readFileSync('data/pl-tv-history-2026-27.txt', 'utf8').split('\n').filter(l => /^\d{4}-/.test(l)).map(l => { const [d, h, a, f] = l.split('|'); return { d: d.slice(0, 10), h, a, f: f.trim() === '-' ? null : f.trim() }; }); }
+  catch { problems.push('data/pl-tv-history-2026-27.txt is missing'); }
+  const conf = m => m.ch.filter(c => c !== 'Not on UK TV' && c !== 'TV pick TBC' && !m.exp.includes(c));
+  const pl = data.filter(m => m.c === 'Premier League' && m.a && m.d !== 'TBC');
+  const undecided = pl.filter(m => !conf(m).length && !m.ch.includes('Not on UK TV')).map(m => m.d).sort()[0] || '9999';
+  const seen = new Set(hist.map(m => m.h + '|' + m.a));
+  const live = pl.filter(m => m.d < undecided && !seen.has(m.h + '|' + m.a)).map(m => { const c = conf(m); return { d: m.d, h: m.h, a: m.a, f: !c.length ? null : c.some(x => /Sky/.test(x)) ? 'Sky' : c.some(x => /TNT/.test(x)) ? 'TNT' : 'Other' }; });
+  const games = [...hist, ...live], T = {};
+  for (const m of games) for (const t of [m.h, m.a]) { const o = T[t] = T[t] || { t, g: 0, tv: 0, Sky: 0, TNT: 0 }; o.g++; if (m.f) { o.tv++; if (o[m.f] !== undefined) o[m.f]++; } }
+  const rows = Object.values(T).sort((x, y) => y.tv / y.g - x.tv / x.g || y.tv - x.tv || SHORTP(x.t).localeCompare(SHORTP(y.t)));
+  return (PLTV = { rows, games });
+}
+// One line for a Premier League club's own page: how often they've been live on UK TV, and where that ranks.
+function tvLine(team) {
+  const { rows } = plTv(), k = rows.findIndex(o => o.t === team);
+  if (k < 0 || rows.length < 20) return '';
+  const o = rows[k], who = esc(team), n = rows.length;
+  const tied = r => rows.filter(x => x.tv * r.g === r.tv * x.g).length > 1;
+  const rank = k === 0 ? `${tied(o) ? ', joint ' : ', the '}most` : rows.findIndex(x => x.tv * o.g === o.tv * x.g) + rows.filter(x => x.tv * o.g === o.tv * x.g).length === n ? `${tied(o) ? ', joint ' : ', the '}fewest` : `, ${tied(o) ? 'joint ' : ''}${ord(rows.findIndex(x => x.tv * o.g === o.tv * x.g) + 1)} most`;
+  return `<p class="tvline">📺 On TV in <b>${o.tv} of ${o.g}</b> PL games: <a href="/premier-league-tv-table/">${rank.replace(/^, /, '')} →</a></p>`;
+}
+const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 function page(team, slug) {
   const SHORTT = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
   const list = data.filter(m => (m.h === team || m.a === team) && m.d !== 'TBC' && m.d >= ukToday);
@@ -295,6 +323,7 @@ ${style}
 .nextbox{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:12px 14px;margin:0 0 6px;font-weight:600}
 .nextbox b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:3px}
 .wherebox{border-left-color:var(--line);font-weight:400}.wherebox b{color:var(--muted)}.otherclubs{margin-top:14px}
+.tvline{margin:-6px 2px 14px;font-size:13px;color:var(--text)}.tvline a{color:var(--green);font-weight:700;white-space:nowrap}
 .tfoot{margin:26px 2px 0;font-size:13.5px;color:var(--muted)}.tfoot a{color:var(--green);font-weight:700}
 .tl{color:inherit;text-decoration:underline;text-decoration-color:rgba(20,40,30,.22);text-decoration-thickness:1px;text-underline-offset:3px}.tl:hover,.tl:focus-visible{text-decoration-color:currentColor}
 .calwrap{position:relative;margin:-4px 2px 16px}
@@ -311,7 +340,7 @@ ${style}
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(team)}${tsh.btn}</nav>
 <h1 class="th1"><span${tStyle(team)}>${esc(team)}</span> on TV</h1>
 <p class="lead">${leadText(team, list)}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
-${next ? '' : whereBox(team)}
+${LEAGUE_OF[team] === 'Premier League' ? tvLine(team) : ''}${next ? '' : whereBox(team)}
 <div class="calwrap"><button type="button" class="calbtn-h" id="calOpen" aria-expanded="false" data-sl="${slug}" data-t="${esc(team)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Add ${esc(team)} games to your calendar</button><div class="calmenu" id="calMenu" hidden></div></div>${tsh.js}
 ${months}
 <a class="cta" href="/">See all football on UK TV today</a>
@@ -524,17 +553,7 @@ for (const c of COMPS) {
 const TVTABLE = 'premier-league-tv-table';
 {
   const SHORTP = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
-  let hist = [];
-  try { hist = fs.readFileSync('data/pl-tv-history-2026-27.txt', 'utf8').split('\n').filter(l => /^\d{4}-/.test(l)).map(l => { const [d, h, a, f] = l.split('|'); return { d: d.slice(0, 10), h, a, f: f.trim() === '-' ? null : f.trim() }; }); }
-  catch { problems.push('data/pl-tv-history-2026-27.txt is missing'); }
-  const conf = m => m.ch.filter(c => c !== 'Not on UK TV' && c !== 'TV pick TBC' && !m.exp.includes(c));
-  const pl = data.filter(m => m.c === 'Premier League' && m.a && m.d !== 'TBC');
-  const undecided = pl.filter(m => !conf(m).length && !m.ch.includes('Not on UK TV')).map(m => m.d).sort()[0] || '9999';
-  const seen = new Set(hist.map(m => m.h + '|' + m.a));
-  const live = pl.filter(m => m.d < undecided && !seen.has(m.h + '|' + m.a)).map(m => { const c = conf(m); return { d: m.d, h: m.h, a: m.a, f: !c.length ? null : c.some(x => /Sky/.test(x)) ? 'Sky' : c.some(x => /TNT/.test(x)) ? 'TNT' : 'Other' }; });
-  const games = [...hist, ...live], T = {};
-  for (const m of games) for (const t of [m.h, m.a]) { const o = T[t] = T[t] || { t, g: 0, tv: 0, Sky: 0, TNT: 0 }; o.g++; if (m.f) { o.tv++; if (o[m.f] !== undefined) o[m.f]++; } }
-  const rows = Object.values(T).sort((x, y) => y.tv / y.g - x.tv / x.g || y.tv - x.tv || SHORTP(x.t).localeCompare(SHORTP(y.t)));
+  const { rows, games } = plTv();
   const first = games.map(m => m.d).sort()[0], last = games.map(m => m.d).sort().pop(), same = rows.every(o => o.g === rows[0].g);
   const fmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const tr = rows.map((o, i) => { const c = tColour(o.t) || '#334155', pc = Math.round(o.tv / o.g * 100);
