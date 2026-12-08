@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="bc0661843bdf">
+<meta name="ck-build" content="ff58c00858cc">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2854,7 +2854,7 @@ function shareText(list){const all=list.filter(m=>shareCh(m).length),MAX=15,url=
 document.addEventListener('click',async e=>{if(!e.target.closest('#shareWk')||!shareList)return;const text=shareText(shareList);
   if(navigator.share){try{await navigator.share({text});return}catch(err){if(err&&err.name==='AbortError')return}}
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')});
-document.addEventListener('click',async e=>{if(!e.target.closest('[data-ss]'))return;const text='📺 Couch Kick-Off: what football is on UK TV, checked daily\nhttps://couchkickoff.co.uk/';
+document.addEventListener('click',async e=>{if(!e.target.closest('[data-ss]'))return;const text='📺 Couch Kick-Off: Football on UK TV. Just the games you want. All on one page.\nhttps://couchkickoff.co.uk/';
   if(navigator.share){try{await navigator.share({text});return}catch(err){if(err&&err.name==='AbortError')return}}
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')});
 let spyLast=null,spyRAF=0;
