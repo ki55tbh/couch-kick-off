@@ -1,20 +1,32 @@
-# UEFA name|our name|our men's club with the same identity (- if none in our data)
-# Rule: our name = our men's club spelling (or UEFA's name without any trailing "Women"), plus " Women", exactly once.
-Arsenal|Arsenal Women|Arsenal
-Austria Wien|Austria Wien Women|-
-Barcelona|Barcelona Women|Barcelona
-Bayern München|Bayern Munich Women|Bayern Munich
-Benfica|Benfica Women|Benfica
-Chelsea|Chelsea Women|Chelsea
-Häcken|Häcken Women|-
-HB Køge Women|HB Køge Women|-
-Inter|Inter Women|Inter
-Juventus|Juventus Women|Juventus
-Manchester City|Manchester City Women|Manchester City
-OH Leuven|OH Leuven Women|-
-OL Lyonnes|OL Lyonnes Women|-
-Paris FC|Paris FC Women|-
-Paris Saint-Germain|Paris Saint-Germain Women|Paris Saint-Germain
-Real Madrid|Real Madrid Women|Real Madrid
-Roma|Roma Women|Roma
-Servette|Servette Women|-
+# UEFA or WSL name|our name|our men's club with the same identity (- if none in our data)|women-only club (yes/no)
+# Rule: if the club also has a men's team, our name = our men's spelling (or the official name without any trailing "Women") plus " Women", exactly once.
+#       A women-only club (no men's team) keeps its own name with no "Women" added.
+Arsenal|Arsenal Women|Arsenal|no
+Aston Villa|Aston Villa Women|Aston Villa|no
+Austria Wien|Austria Wien Women|-|no
+Barcelona|Barcelona Women|Barcelona|no
+Bayern München|Bayern Munich Women|Bayern Munich|no
+Benfica|Benfica Women|Benfica|no
+Birmingham City|Birmingham City Women|Birmingham City|no
+Brighton & Hove Albion|Brighton Women|Brighton|no
+Charlton Athletic|Charlton Athletic Women|Charlton Athletic|no
+Chelsea|Chelsea Women|Chelsea|no
+Crystal Palace|Crystal Palace Women|Crystal Palace|no
+Everton|Everton Women|Everton|no
+Häcken|Häcken Women|-|no
+HB Køge Women|HB Køge Women|-|no
+Inter|Inter Women|Inter|no
+Juventus|Juventus Women|Juventus|no
+Liverpool|Liverpool Women|Liverpool|no
+London City Lionesses|London City Lionesses|-|yes
+Manchester City|Manchester City Women|Manchester City|no
+Manchester United|Manchester United Women|Manchester United|no
+OH Leuven|OH Leuven Women|-|no
+OL Lyonnes|OL Lyonnes|-|yes
+Paris FC|Paris FC Women|-|no
+Paris Saint-Germain|Paris Saint-Germain Women|Paris Saint-Germain|no
+Real Madrid|Real Madrid Women|Real Madrid|no
+Roma|Roma Women|Roma|no
+Servette|Servette Women|-|no
+Tottenham Hotspur|Tottenham Hotspur Women|Tottenham Hotspur|no
+West Ham United|West Ham United Women|West Ham United|no

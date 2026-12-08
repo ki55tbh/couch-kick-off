@@ -1,0 +1,46 @@
+# Barclays Women's Super League shadow fixtures. Not published. UK time.
+# YYYY-MM-DD HH:MM|Home|Away|WSL|CHANNELS|note|source
+# Channels: S = Sky Sports (and NOW); BBC = a BBC pick (BBC One/Two and iPlayer; exact channel once the BBC names it);
+# WSL YouTube = also on the WSL YouTube channel; TBC = TV pick not announced yet (Sky shows about 90% of games).
+2026-12-11 19:00|Tottenham Hotspur Women|Charlton Athletic Women|WSL|S|Matchweek 12|WSL Football fixtures list (Sky Sports)
+2026-12-11 19:00|Everton Women|Arsenal Women|WSL|S|Matchweek 12|WSL Football fixtures list (Sky Sports)
+2026-12-12 12:45|Chelsea Women|London City Lionesses|WSL|BBC|Matchweek 12|WSL Football fixtures list (BBC)
+2026-12-13 12:00|Crystal Palace Women|Manchester City Women|WSL|S|Matchweek 12|WSL Football fixtures list (Sky Sports)
+2026-12-13 12:00|Manchester United Women|Brighton Women|WSL|S,WSL YouTube|Matchweek 12|WSL Football fixtures list (Sky Sports, YouTube)
+2026-12-13 14:00|West Ham United Women|Aston Villa Women|WSL|S,WSL YouTube|Matchweek 12|WSL Football fixtures list (Sky Sports, YouTube)
+2026-12-13 14:00|Birmingham City Women|Liverpool Women|WSL|S,WSL YouTube|Matchweek 12|WSL Football fixtures list (Sky Sports, YouTube)
+2026-12-19 12:45|Aston Villa Women|London City Lionesses|WSL|S|Matchweek 13|WSL Football fixtures list (Sky Sports)
+2026-12-19 12:45|Brighton Women|Chelsea Women|WSL|S|Matchweek 13|WSL Football fixtures list (Sky Sports)
+2026-12-20 12:00|Manchester City Women|Everton Women|WSL|S|Matchweek 13|WSL Football fixtures list (Sky Sports)
+2026-12-20 12:00|Charlton Athletic Women|Arsenal Women|WSL|S|Matchweek 13|WSL Football Charlton schedule (Sky Sports)
+2026-12-20 14:00|Liverpool Women|Crystal Palace Women|WSL|S,WSL YouTube|Matchweek 13|WSL Football Liverpool schedule (Sky Sports, YouTube)
+2026-12-20 14:00|West Ham United Women|Birmingham City Women|WSL|S,WSL YouTube|Matchweek 13|WSL Football West Ham schedule (Sky Sports, YouTube)
+2026-12-20 14:30|Manchester United Women|Tottenham Hotspur Women|WSL|BBC,S|Matchweek 13|WSL Football Man Utd schedule (BBC, Sky Sports)
+2027-01-10 12:30|Arsenal Women|Brighton Women|WSL|TBC|Matchweek 14. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-10 14:00|Aston Villa Women|Everton Women|WSL|TBC|Matchweek 14. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-10 14:00|Charlton Athletic Women|Birmingham City Women|WSL|TBC|Matchweek 14. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-10 14:00|Crystal Palace Women|Manchester United Women|WSL|TBC|Matchweek 14. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-10 14:00|London City Lionesses|West Ham United Women|WSL|TBC|Matchweek 14. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-10 14:00|Manchester City Women|Chelsea Women|WSL|TBC|Matchweek 14. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-10 14:00|Tottenham Hotspur Women|Liverpool Women|WSL|TBC|Matchweek 14. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-20 19:00|Chelsea Women|Charlton Athletic Women|WSL|TBC|Matchweek 15. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-20 19:00|Everton Women|London City Lionesses|WSL|TBC|Matchweek 15. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-20 19:00|Crystal Palace Women|Aston Villa Women|WSL|TBC|Matchweek 15. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-20 19:00|West Ham United Women|Manchester United Women|WSL|TBC|Matchweek 15. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-20 19:30|Birmingham City Women|Manchester City Women|WSL|TBC|Matchweek 15. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-20 19:45|Brighton Women|Tottenham Hotspur Women|WSL|TBC|Matchweek 15. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-21 19:00|Arsenal Women|Liverpool Women|WSL|TBC|Matchweek 15. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-24 13:00|Manchester United Women|Everton Women|WSL|TBC|Matchweek 16. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-24 14:00|Aston Villa Women|Tottenham Hotspur Women|WSL|TBC|Matchweek 16. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-24 14:00|Brighton Women|Birmingham City Women|WSL|TBC|Matchweek 16. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-24 14:00|Chelsea Women|Crystal Palace Women|WSL|TBC|Matchweek 16. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-24 14:00|London City Lionesses|Arsenal Women|WSL|TBC|Matchweek 16. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-24 14:00|Liverpool Women|West Ham United Women|WSL|TBC|Matchweek 16. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-24 14:00|Manchester City Women|Charlton Athletic Women|WSL|TBC|Matchweek 16. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-30 17:30|Arsenal Women|Manchester City Women|WSL|TBC|Matchweek 17. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-31 13:00|Manchester United Women|London City Lionesses|WSL|TBC|Matchweek 17. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-31 14:00|Birmingham City Women|Aston Villa Women|WSL|TBC|Matchweek 17. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-31 14:00|Charlton Athletic Women|Crystal Palace Women|WSL|TBC|Matchweek 17. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-31 14:00|Everton Women|West Ham United Women|WSL|TBC|Matchweek 17. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-31 14:00|Liverpool Women|Brighton Women|WSL|TBC|Matchweek 17. Provisional time; TV pick not announced|WSL Football season fixture list
+2027-01-31 14:00|Tottenham Hotspur Women|Chelsea Women|WSL|TBC|Matchweek 17. Provisional time; TV pick not announced|WSL Football season fixture list

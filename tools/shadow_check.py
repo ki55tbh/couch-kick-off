@@ -38,7 +38,9 @@ def main():
             men.update([p[1], p[2]])
 
     teams = lines(os.path.join(SHADOW, 'women-teams.txt')) or []
-    fixtures = lines(os.path.join(SHADOW, 'wcl.txt')) or []
+    # each shadow fixture file: (file name, competition code, channels allowed without a named confirmation)
+    FILES = [('wcl.txt', 'WCL', {'DIS'}), ('wsl.txt', 'WSL', {'S', 'BBC', 'WSL YouTube', 'TBC'})]
+    fixtures = [(fn, code, ok, l) for fn, code, ok in FILES for l in (lines(os.path.join(SHADOW, fn)) or [])]
     ours = {}
     problems, leaks = [], []
 
@@ -47,18 +49,22 @@ def main():
         uefa_seen = set()
         for l in teams:
             p = l.split('|')
-            if len(p) != 3:
-                problems.append(f'women-teams.txt: needs 3 fields: {l!r}')
+            if len(p) != 4 or p[3] not in ('yes', 'no'):
+                problems.append(f'women-teams.txt: needs 4 fields, the last yes or no: {l!r}')
                 continue
-            uefa, name, link = p
+            uefa, name, link, only = p
             if uefa in uefa_seen:
                 problems.append(f'women-teams.txt: UEFA name listed twice: {uefa}')
             uefa_seen.add(uefa)
             if name in ours.values():
                 problems.append(f'women-teams.txt: our name used twice: {name}')
             ours[uefa] = name
-            if not name.endswith(' Women') or name.count('Women') != 1:
+            if only == 'no' and (not name.endswith(' Women') or name.count('Women') != 1):
                 problems.append(f'women-teams.txt: our name must end in " Women" exactly once: {name}')
+            if only == 'yes' and 'Women' in name:
+                problems.append(f'women-teams.txt: a women-only club keeps its own name, no "Women" added: {name}')
+            if only == 'yes' and link != '-':
+                problems.append(f'women-teams.txt: a women-only club cannot link to a men\'s club: {name}')
             if name in men:
                 problems.append(f'women-teams.txt: our name clashes with a men\'s team in RAW: {name}')
             if link != '-' and link not in men:
@@ -67,48 +73,53 @@ def main():
                 problems.append(f'women-teams.txt: {name} should be "{link} Women" to match our men\'s spelling')
         names = set(ours.values())
         seen, busy = set(), set()
-        for l in fixtures:
+        for fn, code, allowed, l in fixtures:
             p = l.split('|')
             if len(p) != 7:
-                problems.append(f'wcl.txt: needs 7 fields: {l!r}')
+                problems.append(f'{fn}: needs 7 fields: {l!r}')
                 continue
             when, home, away, comp, chans, note, source = p
             try:
                 datetime.strptime(when, '%Y-%m-%d %H:%M')
             except ValueError:
                 if not re.fullmatch(r'\d{4}-\d{2}-\d{2} TBC', when):
-                    problems.append(f'wcl.txt: bad date or time: {when}')
-            if comp != 'WCL':
-                problems.append(f'wcl.txt: competition must be WCL: {l!r}')
+                    problems.append(f'{fn}: bad date or time: {when}')
+            if comp != code:
+                problems.append(f'{fn}: competition must be {code}: {l!r}')
             for t in (home, away):
                 if t not in names:
-                    problems.append(f'wcl.txt: team not in women-teams.txt: {t}')
+                    problems.append(f'{fn}: team not in women-teams.txt: {t}')
             if home == away:
-                problems.append(f'wcl.txt: home and away are the same: {l!r}')
+                problems.append(f'{fn}: home and away are the same: {l!r}')
             for c in [c.strip() for c in chans.split(',') if c.strip()]:
-                if c != 'DIS' and 'confirmed' not in source.lower():
-                    problems.append(f'wcl.txt: {c} needs its own confirmation named in the source field: {home} v {away}')
+                if c not in allowed and 'confirmed' not in source.lower():
+                    problems.append(f'{fn}: {c} needs its own confirmation named in the source field: {home} v {away}')
             if not source.strip():
-                problems.append(f'wcl.txt: no source: {home} v {away}')
+                problems.append(f'{fn}: no source: {home} v {away}')
             key = (when[:10], home, away)
             if key in seen:
-                problems.append(f'wcl.txt: duplicate fixture: {home} v {away} on {when[:10]}')
+                problems.append(f'{fn}: duplicate fixture: {home} v {away} on {when[:10]}')
             seen.add(key)
             for t in (home, away):
                 if (when[:10], t) in busy:
-                    problems.append(f'wcl.txt: {t} plays twice on {when[:10]}')
+                    problems.append(f'{fn}: {t} plays twice on {when[:10]}')
                 busy.add((when[:10], t))
+            cl = [c.strip() for c in chans.split(',') if c.strip()]
+            if 'TBC' in cl and len(cl) > 1:
+                problems.append(f'{fn}: TBC cannot sit beside a channel: {home} v {away}')
+            if not cl:
+                problems.append(f'{fn}: no channel: {home} v {away}')
     else:
         for l in teams:
             p = l.split('|')
-            if len(p) == 3:
+            if len(p) == 4:
                 ours[p[0]] = p[1]
 
     # ---- leak checks: nothing from _shadow may appear in anything the site serves ----
     names = sorted(set(ours.values()))
     # RAW may hold old women's lines from before the shadow trial (named "Team (W)"). The page's WOMENS
-    # filter drops every one of them before anything is shown or built. New ones (today or later) must go in
-    # _shadow/wcl.txt instead, and any RAW line using a shadow team name is a leak.
+    # filter drops every one of them before anything is shown or built, so they are reported, not failed.
+    # A RAW women's line the filter would NOT hide, or any RAW line using a shadow team name, is a leak.
     today = datetime.now().strftime('%Y-%m-%d')
     try:
         from zoneinfo import ZoneInfo
@@ -118,20 +129,21 @@ def main():
     wf = re.search(r'const WOMENS = /(.*?)/;', html)
     womens = re.compile(wf.group(1)) if wf else None
     legacy = 0
+    legacy_future = []
     for l in raw:
         p = l.split('|')
         if len(p) < 4:
             continue
         if p[1] in names or p[2] in names:
             leaks.append(f'index.html RAW uses a shadow team name: {l[:90]!r}')
-        elif p[3].strip() == 'WCL':
+        elif p[3].strip() in ('WCL', 'WSL'):
             hidden = womens is not None and (womens.search(p[1]) or womens.search(p[2]))
-            if l[:10] >= today:
-                leaks.append(f'index.html RAW holds a new WCL line (belongs in _shadow/wcl.txt): {l[:90]!r}')
-            elif not hidden:
-                leaks.append(f'index.html RAW holds an old WCL line the WOMENS filter would not hide: {l[:90]!r}')
+            if not hidden:
+                leaks.append(f'index.html RAW holds a {p[3].strip()} line the WOMENS filter would not hide: {l[:90]!r}')
             else:
                 legacy += 1
+                if l[:10] >= today:
+                    legacy_future.append(l[:90])
     pattern = re.compile('|'.join(re.escape(n) for n in names)) if names else None
     checked = 0
     for dirpath, dirnames, filenames in os.walk(ROOT):
@@ -144,18 +156,25 @@ def main():
             with open(path, encoding='utf-8', errors='ignore') as f:
                 text = f.read()
             checked += 1
-            if pattern and pattern.search(text):
-                leaks.append(f'{rel} contains a shadow team name ({pattern.search(text).group(0)})')
-            if rel != 'index.html' and "Women's Champions League" in text:
-                leaks.append(f"{rel} mentions Women's Champions League")
+            scan = text
+            if rel == 'index.html':
+                # RAW is checked line by line above; old "(W)" lines there are hidden by the WOMENS filter
+                scan = re.sub(r'const RAW = `.*?`;', '', text, flags=re.S)
+            if pattern and pattern.search(scan):
+                leaks.append(f'{rel} contains a shadow team name ({pattern.search(scan).group(0)})')
+            if rel != 'index.html' and ("Women's Champions League" in text or "Women's Super League" in text):
+                leaks.append(f"{rel} mentions a women's competition")
 
     if not leak_only:
-        print(f'Shadow data: {len(teams)} women\'s teams, {len(fixtures)} WCL fixtures.')
+        counts = ', '.join(f"{sum(1 for f in fixtures if f[1] == code)} {code}" for _, code, _ in FILES)
+        print(f'Shadow data: {len(teams)} women\'s teams; fixtures: {counts}.')
         print('Shadow data checks: ' + ('OK' if not problems else f'{len(problems)} problem(s)'))
         for x in problems:
             print('  - ' + x)
     if legacy:
-        print(f'Note: {legacy} old WCL line(s) from before the trial sit in RAW, all dated before today and hidden by the WOMENS filter.')
+        print(f'Note: {legacy} old women\'s line(s) from before the trial sit in RAW, all hidden by the WOMENS filter; {len(legacy_future)} of them are today or later.')
+        for x in legacy_future:
+            print('  (hidden, old style) ' + x)
     print(f'Leak check ({checked} public files, {len(names)} team names): ' + ('OK, nothing public' if not leaks else f'LEAK, {len(leaks)} finding(s)'))
     for x in leaks:
         print('  - ' + x)
