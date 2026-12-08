@@ -274,6 +274,14 @@ function tvLine(team) {
   return `<p class="tvline">📺 On TV in <b>${o.tv} of ${o.g}</b> PL games: <a href="/premier-league-tv-table/">${rank.replace(/^, /, '')} →</a></p>`;
 }
 const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+// Women's club page heading: scaled by name length (30px down to 25px) so "Arsenal Women on TV" stays on one line
+// on phones, and the club name stays together where there's room (natural wrapping below 340px, so nothing overflows).
+// Men's pages keep the plain heading above.
+function womenH1(team) {
+  const k = ((team + ' on TV').length * 0.53).toFixed(2);
+  return `<style>.th1.tw{clear:both}@media (min-width:340px){.th1.tw .tn{white-space:nowrap}}</style>
+<h1 class="th1 tw" style="font-size:clamp(25px,calc((100vw - 28px) / ${k}),30px)"><span class="tn"${tStyle(team)}>${esc(team)}</span> on TV</h1>`;
+}
 function page(team, slug) {
   const SHORTT = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
   const list = data.filter(m => (m.h === team || m.a === team) && m.d !== 'TBC' && m.d >= ukToday);
@@ -344,7 +352,7 @@ ${style}
 <main class="tp">
 <a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"></a>
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(team)}${tsh.btn}</nav>
-<h1 class="th1"><span${tStyle(team)}>${esc(team)}</span> on TV</h1>
+${/ Women$/.test(team) || LEAGUE_OF[team] === "Women's Super League" ? womenH1(team) : `<h1 class="th1"><span${tStyle(team)}>${esc(team)}</span> on TV</h1>`}
 <p class="lead">${leadText(team, list)}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
 ${LEAGUE_OF[team] === 'Premier League' ? tvLine(team) : ''}${next ? '' : whereBox(team)}
 <div class="calwrap"><button type="button" class="calbtn-h" id="calOpen" aria-expanded="false" data-sl="${slug}" data-t="${esc(team)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Add ${esc(team)} games to your calendar</button><div class="calmenu" id="calMenu" hidden></div></div>${tsh.js}
@@ -377,7 +385,7 @@ let rows = 0;
 for (const [team, slug] of TEAMS) {
   const html = page(team, slug);
   rows += (html.match(/<div class="m[ "]/g) || []).length;
-  if (!/<h1 class="th1">/.test(html) || !html.includes('1c6cd6949d724fe697ffd4b014f24d91')) problems.push(`${slug}/index.html is missing its heading or analytics snippet`);
+  if (!/<h1 class="th1( tw)?"/.test(html) || !html.includes('1c6cd6949d724fe697ffd4b014f24d91')) problems.push(`${slug}/index.html is missing its heading or analytics snippet`);
   if (!CHECK) fs.mkdirSync(slug, { recursive: true });
   out(`${slug}/index.html`, html);
   urls.push(`${SITE}/${slug}/`);
