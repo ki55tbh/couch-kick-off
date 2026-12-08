@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="ff58c00858cc">
+<meta name="ck-build" content="ce6fae50dc80">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -175,7 +175,7 @@ a.bl{text-decoration:none;display:inline-flex}.ext{font-size:9px;margin-left:4px
 .updpanel .pills span{padding:3px 9px;border-radius:999px;background:#eef7e6;color:#166534;font-size:12.5px;font-weight:700;white-space:nowrap}
 .updpanel ul{margin:0;padding:0;list-style:none}
 .updpanel li{padding:7px 0;border-top:1px solid #eef1ee}
-.updpanel li b{display:block;font-weight:700}
+.updpanel li b{display:block;font-weight:700}.updpanel li b .uc{font-weight:600;font-size:12.5px;color:var(--muted);white-space:nowrap}.updpanel li b .uc::before{content:"· ";color:var(--muted)}
 .updpanel li>span{display:block;color:var(--muted);font-size:13.5px}.updpanel li>span.d{display:inline}.updpanel .ups{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:1px;margin:2px 0}.updpanel .ups .b{font-size:11px;padding:3px 7px}.updpanel .ups .skyb{padding:0}.updpanel .ups .skyb .s1{padding:3px 4px 3px 7px}.updpanel .ups .skyb .s2{padding:3px 7px 3px 4px}
 .updpanel .morebtn{margin:4px 0 0;padding:6px 0 0;border:0;border-top:1px solid #eef1ee;width:100%;text-align:left;background:none;color:#15803d;font:700 13.5px/1.4 Inter,'Inter FbR','Inter FbA',sans-serif;cursor:pointer}.aboutlnk{color:var(--green);font-weight:700;text-decoration:none}.instl,.instbtn{display:none}.show-install .instl{display:inline;white-space:nowrap}.can-install .instbtn{display:inline-flex}.instlnk{color:var(--green);font-weight:700;text-decoration:none}.aboutlnk,.instlnk{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--green) 45%,transparent)}.instbtn{align-items:center;gap:6px;margin-top:8px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:9px 16px;font:700 14px/1 Inter,'Inter FbR','Inter FbA',sans-serif;cursor:pointer}#apptip{scroll-margin-top:16px}.steps{margin:0 0 10px;padding-left:20px}.steps li{margin:0 0 8px}.instbtn{margin:0 0 14px!important}
 .dots{font-size:1.5em;line-height:0;vertical-align:-.12em;font-weight:900;padding:0 1px}.aboutlnk:hover{text-decoration:underline}
@@ -2898,7 +2898,9 @@ function updPanelHTML(c,all){const n=c.n,pl=(k,one,many)=>n[k]?`<span>${n[k]} ${
     const lab=m?{'added, on':'added','picked for TV, on':'picked for TV','confirmed on':'confirmed','now also on':'now also on','exact channel:':'exact channel'}[m[1]]:t;
     return m?`<span class="d">${esc(when(x))}${esc(lab)}</span> <span class="ups">${split(m[2]).map(pill).join('')}</span>`:`<span>${esc(when(x))}${esc(lab)}</span>`};
   const tname=t=>t.split(' v ').map(n=>short(n)).join(' v ');
-  const row=x=>Array.isArray(x)?`<li><b>${esc(tname(x[0]))}</b>${desc(x)}</li>`:`<li><span>${esc(x)}</span></li>`;
+  const compOf=x=>{const g=DATA_ALL.find(m=>m.d===x[2]&&m.h+' v '+m.a===x[0])||DATA_ALL.find(m=>m.h+' v '+m.a===x[0]);return g?g.c:''};
+  const cl=x=>{const c=compOf(x);if(!c)return '';const k=compTxt(c);return ` <span class="uc"${k?` style="color:${k}"`:''}>${esc(CARD_COMP[c]||c)}</span>`};
+  const row=x=>Array.isArray(x)?`<li><b>${esc(tname(x[0]))}${cl(x)}</b>${desc(x)}</li>`:`<li><span>${esc(x)}</span></li>`;
   // Soonest games first
   const L=c.l.slice().sort((a,b)=>Array.isArray(a)&&Array.isArray(b)?((a[2]||'')+(a[3]||'')).localeCompare((b[2]||'')+(b[3]||'')):0);
   const shown=all?L:L.slice(0,6),hidden=L.length-shown.length+(c.more||0);
