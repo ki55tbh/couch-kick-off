@@ -39,6 +39,10 @@ For every checked line record: date, UK time, home v away, competition, what the
 
 Record all verdicts BEFORE fixing anything.
 
+## Step 2b: Women's Champions League shadow trial (unpublished)
+
+Check every line of `_shadow/wcl.txt` dated in the next 14 days against UEFA's fixture list (uefa.com/womenschampionsleague): date, UK kick-off (CET minus one hour), home and away teams, and that the channel is DIS unless another broadcaster's own announcement is named. Check that every UEFA fixture in those 14 days is in the file. Run `python3 tools/shadow_check.py`. Fix confirmed errors in `_shadow/` only, and report the shadow results as their own lines in the Step 5 report: fixtures checked, errors found, missing fixtures, and the leak check result. Shadow errors never count towards the public accuracy figures.
+
 ## Step 3: completeness. Missing televised games in the same 7 days
 
 Go the other way round: take the official UK TV schedules for the window (Sky Sports, TNT Sports, BBC, ITV, Premier Sports, DAZN, Prime Video, Disney+; aggregators only to find candidates). Count as MISSING any live men's game broadcast in the UK that has no RAW line at all, in a covered competition (Premier League, Championship, League One, League Two, EFL Trophy, FA Cup, Carabao Cup, Scottish Premiership and cups, Champions/Europa/Conference League, LaLiga, Serie A, Bundesliga, Nations League, Euro qualifiers, friendlies involving home nations or major nations, CONCACAF Nations League League A only, usually free on CONCACAF's YouTube channel: check https://www.youtube.com/@concacaf/streams, MLS Cup Playoffs and MLS Cup on Apple TV: check mlssoccer.com). A listed placeholder/TBC since confirmed is INCORRECT, not MISSING; a listed Expected game counts as listed. Europa League and Conference League games streamed live only on HBO Max (TNT Sports' streaming service) count as televised: list them with channel "HBO Max", as the Europa League already is. HBO Max UK's football page (https://www.hbomax.com/gb/en/sports/football) says every Europa League and Conference League match is live (a BLANKET basis).

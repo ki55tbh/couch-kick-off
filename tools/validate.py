@@ -4,7 +4,7 @@
 Usage: python3 tools/validate.py            (compares with the last committed version)
 Checks: every fixture line has at least 5 fields; no duplicate fixture lines; the fixture
 count has not dropped by more than 10%; the UPDATED, KIT and AUDITS blocks and the About
-section and the Cloudflare Web Analytics snippet are present; the page script parses (node --check).
+section and the Cloudflare Web Analytics snippet are present; the page script parses (node --check); nothing from the unpublished _shadow/ trial data appears in public files (tools/shadow_check.py).
 """
 import re, subprocess, sys, tempfile
 
@@ -56,6 +56,10 @@ def main():
         errors.append((r.stdout + r.stderr).strip()[:1500])
     else:
         team_ok = r.stdout.strip()
+    # Shadow trial data (_shadow/) must never reach the public site: a leak fails validation.
+    r = subprocess.run(['python3', 'tools/shadow_check.py', '--leak-only'], capture_output=True, text=True)
+    if r.returncode == 2:
+        errors.append('shadow data leak: ' + r.stdout.strip()[:800])
     if errors:
         print('VALIDATION FAILED:\n- ' + '\n- '.join(errors))
         sys.exit(1)

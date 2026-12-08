@@ -1,0 +1,11 @@
+# UEFA Women's Champions League shadow fixtures. Not published. UK time.
+# YYYY-MM-DD HH:MM|Home|Away|WCL|CHANNELS|note|source
+2026-12-16 20:00|Roma Women|Real Madrid Women|WCL|DIS|League phase, matchday 6|UEFA fixture list (21:00 CET); Disney+ all 75 matches
+2026-12-16 20:00|Bayern Munich Women|Barcelona Women|WCL|DIS|League phase, matchday 6|UEFA fixture list (21:00 CET); Disney+ all 75 matches
+2026-12-16 20:00|Inter Women|Arsenal Women|WCL|DIS|League phase, matchday 6|UEFA fixture list (21:00 CET); Disney+ all 75 matches
+2026-12-16 20:00|HB Køge Women|Benfica Women|WCL|DIS|League phase, matchday 6|UEFA fixture list (21:00 CET); Disney+ all 75 matches
+2026-12-16 20:00|Manchester City Women|Austria Wien Women|WCL|DIS|League phase, matchday 6|UEFA fixture list (21:00 CET); Disney+ all 75 matches
+2026-12-16 20:00|OH Leuven Women|Chelsea Women|WCL|DIS|League phase, matchday 6|UEFA fixture list (21:00 CET); Disney+ all 75 matches
+2026-12-16 20:00|OL Lyonnes Women|Häcken Women|WCL|DIS|League phase, matchday 6|UEFA fixture list (21:00 CET); Disney+ all 75 matches
+2026-12-16 20:00|Paris Saint-Germain Women|Juventus Women|WCL|DIS|League phase, matchday 6|UEFA fixture list (21:00 CET); Disney+ all 75 matches
+2026-12-16 20:00|Servette Women|Paris FC Women|WCL|DIS|League phase, matchday 6|UEFA fixture list (21:00 CET); Disney+ all 75 matches
