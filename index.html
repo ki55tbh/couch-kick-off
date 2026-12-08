@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="703bf34ba12b">
+<meta name="ck-build" content="4ab471b6dee7">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -163,7 +163,7 @@ a.bl{text-decoration:none;display:inline-flex}.ext{font-size:9px;margin-left:4px
 .todaylist{margin:0;padding-left:18px}.todaylist li{margin:0 0 4px}.todaylist b{color:var(--text)}
 .teamlinks{line-height:1.9}.teamlinks a{color:var(--green);text-decoration:none;font-weight:600;white-space:nowrap}.teamlinks a:hover{text-decoration:underline}
 .stamp .sep{display:inline-block;width:0;height:15px;border-left:1px solid #9faca4;color:transparent;overflow:hidden;vertical-align:-2px;margin:0 9px}.show-install .stamp .sep{display:none}.show-install .stamp .aboutlnk{margin:0 9px 0 10px}.show-install .stamp .instlnk{margin:0 9px}.stamp .nw{white-space:nowrap}
-.stamp .siteshare{display:inline;margin:0 0 0 9px;padding:0;border:0;background:none;color:#15803d;font:inherit;font-weight:600;line-height:inherit;cursor:pointer;white-space:nowrap}.stamp .siteshare svg{width:14px;height:14px;fill:currentColor;vertical-align:-2px;margin-right:4px}body:not(.show-install) .stamp .ssw{display:none}body:not(.show-install) .stamp .siteshare svg{margin-right:0}body:not(.show-install) .stamp .siteshare{padding:4px;margin:-4px -4px -4px 5px}.stamp .siteshare:focus-visible{outline:2px solid #15803d;outline-offset:2px;border-radius:3px}
+.stamp .siteshare{display:inline;margin:0 0 0 9px;padding:0;border:0;background:none;color:#15803d;font:inherit;font-weight:600;line-height:inherit;cursor:pointer;white-space:nowrap}.stamp .siteshare svg{width:14px;height:14px;fill:currentColor;vertical-align:-2px;margin-right:4px}body:not(.show-install) .stamp .ssw{display:none}body:not(.show-install) .stamp .siteshare svg{margin-right:0}body:not(.show-install) .stamp .siteshare{padding:4px;margin:-4px -4px -4px 10px}.stamp .siteshare:focus-visible{outline:2px solid #15803d;outline-offset:2px;border-radius:3px}
 
 .stamp .infobtn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin:-6px -5.5px -6px .5px;padding:0;border:0;background:none;color:var(--green-d,#15803d);cursor:pointer;vertical-align:middle;border-radius:50%}
 .stamp .infobtn:focus-visible{outline:2px solid #15803d;outline-offset:1px}
@@ -2873,7 +2873,7 @@ function spyDay(){const strip=$('days');if(!strip)return;
   try{strip.scrollTo({left:Math.max(0,left),behavior:'smooth'})}catch(_){strip.scrollLeft=left}}
 window.addEventListener('scroll',()=>{cancelAnimationFrame(spyRAF);spyRAF=requestAnimationFrame(spyDay)},{passive:true});
 function fmtStamp(t){const d=new Date(t+':00Z');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})+', '+t.slice(11,16)}
-const ABOUT_LINK='<wbr><span class="nw"><span class="sep">·</span><a class="aboutlnk" href="#about">About</a></span><span class="instl"><wbr><span class="nw"><span class="sep">·</span><a class="instlnk" href="#apptip">Install app</a></span></span><wbr><span class="nw"><span class="sep">·</span><button type="button" class="siteshare" id="shareSite" aria-label="Share Couch Kick-Off"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3M7.2 11.2l5.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="ssw">Share</span></button></span>';
+const ABOUT_LINK='<wbr><span class="nw"><span class="sep">·</span><a class="aboutlnk" href="#about">About</a></span><span class="instl"><wbr><span class="nw"><span class="sep">·</span><a class="instlnk" href="#apptip">Install app</a></span></span><wbr><span class="nw"><button type="button" class="siteshare" id="shareSite" aria-label="Share Couch Kick-Off"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3M7.2 11.2l5.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="ssw">Share</span></button></span>';
 function renderStamp(){const el=$('stamp');if(!el)return;
   if(UPDATED.status==='failed'){el.className='stamp fail';el.innerHTML=`<span class="ok"></span>Last update check failed (${fmtStamp(UPDATED.last_attempt)}). Showing TV picks from <b>${fmtStamp(UPDATED.last_ok)}</b>${ABOUT_LINK}`;}
   else{const ch=updChanges();el.className='stamp';el.innerHTML=`<span class="ok"></span>TV picks updated: <b>${fmtStamp(UPDATED.last_ok)}</b>${ch?INFO_BTN:''}${ABOUT_LINK}`;}
