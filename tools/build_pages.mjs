@@ -129,7 +129,7 @@ const CARD_COMP = {'Champions League':'UEFA Champions League','Europa League':'U
 const cardCompLink = c => COMPS.includes(c) ? `<a class="tl" href="/${compSlug(c)}/"${cBold(c)}>${esc(CARD_COMP[c] || c)}</a>` : `<span${cBold(c)}>${esc(CARD_COMP[c] || c)}</span>`;
 const WEEKEND = 'football-on-tv-this-weekend';
 const FREEPG = 'free-football-on-tv';
-const navLinks = () => `<p class="tfoot"><b>More:</b> <a href="/${WEEKEND}/">This weekend</a> · <a href="/${FREEPG}/">Free football</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)}</a>`).join(' · ') + ' · <a href="/premier-league-tv-table/">Premier League TV table</a></p>';
+const navLinks = () => `<p class="tfoot"><b>More:</b> <a href="/${WEEKEND}/">This weekend</a> · <a href="/${FREEPG}/">Free football</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)}</a>`).join(' · ') + ' · <a href="/premier-league-tv-table/">Premier League TV table</a> · <a href="/premier-league-tv-picks/">Latest Premier League TV picks</a></p>';
 
 // Logo as a shared file rather than base64 in every page
 const logoB64 = /<img class="logo" src="data:image\/webp;base64,([^"]+)"/.exec(src)[1];
@@ -495,7 +495,7 @@ for (const c of COMPS) {
   const list = data.filter(m => m.c === c && m.a && m.d !== 'TBC' && m.d >= ukToday && m.d <= HORIZON && isTV(m) && !isWomen(m)).sort(byTime);
   const nx = list[0];
   extraPages.push({ slug: compSlug(c), crumb: `${c} on TV`, h1: `${c} on TV`, h1c: c, list, showComp: false,
-    extra: c === 'Premier League' ? '<p class="fnote tvt"><a href="/premier-league-tv-table/">Which clubs are on TV most? See the Premier League TV table →</a></p>\n' : '',
+    extra: c === 'Premier League' ? '<p class="fnote tvt"><a href="/premier-league-tv-picks/">Just announced: the latest Premier League TV picks →</a><br><a href="/premier-league-tv-table/">Which clubs are on TV most? See the Premier League TV table →</a></p>\n' : '',
     title: `${c} on TV: fixtures, UK channels and kick-off times | Couch Kick-Off`,
     desc: nx ? `Which ${c} games are on TV? Next: ${nx.h} v ${nx.a}, ${longDate(nx.d)}${nx.t === 'TBC' ? '' : ' ' + nx.t} on ${chanText(nx)}. Every televised ${c} game with UK channels, checked daily.`
       : `Which ${c} games are on UK TV? Channels and kick-off times, checked daily.`,
@@ -567,6 +567,37 @@ const TVTABLE = 'premier-league-tv-table';
 <p class="fnote">The rest are Saturday 3pm kick-offs, which can't be shown live in the UK. Built from the Premier League's official TV selections and our daily-checked listings, so it grows as new picks are announced.</p>
 ` });
 }
+// ---- Latest Premier League TV picks (/premier-league-tv-picks/) ----
+// data/pl-picks.json records the UK date each PL game was first listed with a confirmed broadcaster ("-" = before our history).
+// Started by tools/picks_backfill.mjs; each build adds newly picked games with today's date.
+const PICKSPG = 'premier-league-tv-picks';
+{
+  let picks = {}; try { picks = JSON.parse(fs.readFileSync('data/pl-picks.json', 'utf8')); } catch { problems.push('data/pl-picks.json is missing'); }
+  const conf = m => m.ch.filter(c => c !== 'Not on UK TV' && c !== 'TV pick TBC' && !m.exp.includes(c));
+  const pl = data.filter(m => m.c === 'Premier League' && m.a && m.d !== 'TBC');
+  let added = 0;
+  for (const m of pl) { const k = m.h + '|' + m.a; if (!picks[k] && conf(m).length) { picks[k] = ukToday; added++; } }
+  if (added && !CHECK) fs.writeFileSync('data/pl-picks.json', JSON.stringify(Object.fromEntries(Object.entries(picks).sort())).replace(/,"/g, ',\n"') + '\n');
+  const dated = Object.values(picks).filter(d => d !== '-').sort(), latest = dated[dated.length - 1];
+  const from = latest ? new Date(Date.parse(latest + 'T12:00:00Z') - 30 * 864e5).toISOString().slice(0, 10) : '9999';
+  const recent = pl.filter(m => { const d = picks[m.h + '|' + m.a]; return d && d !== '-' && d >= from && m.d >= ukToday; });
+  const undecided = pl.filter(m => !conf(m).length && !m.ch.includes('Not on UK TV')).map(m => m.d).sort()[0];
+  const lastSet = undecided && pl.filter(m => m.d < undecided).map(m => m.d).sort().pop();
+  const groups = [...new Set(recent.map(m => picks[m.h + '|' + m.a]))].sort().reverse();
+  let body = '';
+  for (const g of groups) {
+    const l = recent.filter(m => picks[m.h + '|' + m.a] === g).sort((x, y) => (x.d + x.t).localeCompare(y.d + y.t));
+    body += `<section class="day"><div class="dayhead"><h2>New ${esc(shortDay(g))}: ${l.length} ${l.length === 1 ? 'game' : 'games'}</h2></div>` + l.map(m => card(m, null)).join('') + '</section>';
+  }
+  if (!body) body = '<p class="fnote">No new Premier League TV picks in the last few weeks. New picks appear here as soon as they are announced.</p>';
+  const n = recent.length, latestTxt = latest ? shortDay(latest) : '';
+  extraPages.push({ slug: PICKSPG, crumb: 'Premier League TV picks', h1: 'Premier League TV\u00a0picks', h1c: 'Premier League', list: [], showComp: false,
+    title: 'Premier League TV picks: latest Sky Sports and TNT Sports selections | Couch Kick-Off',
+    desc: `The newest Premier League games picked for live UK TV on Sky Sports and TNT Sports${latest ? `, latest added ${latestTxt}` : ''}. Checked every morning.`,
+    lead: `${n ? `${n} upcoming ${n === 1 ? 'game' : 'games'} recently picked for live UK TV, newest first.` : 'The newest Premier League games picked for live UK TV.'}${lastSet ? ` TV picks are set for every game up to ${esc(shortDay(lastSet))}; games from ${esc(shortDay(undecided))} haven't been picked yet.` : ''}`,
+    empty: body + `<p class="fnote tvt"><a href="/premier-league-on-tv/">See every Premier League game on TV →</a><br><a href="/premier-league-tv-table/">Which clubs are on TV most? The TV table →</a></p>
+` });
+}
 for (const pg of extraPages) {
   const html = listPage(pg);
   if (!html.includes('1c6cd6949d724fe697ffd4b014f24d91')) problems.push(`${pg.slug}/index.html is missing its analytics snippet`);
@@ -595,7 +626,7 @@ const links = LEAGUES.map(lg => `<p class="teamlinks"><b>${lg}:</b> ` + TEAMS.fi
 const A = '<!-- TEAMPAGES -->', B = '<!-- /TEAMPAGES -->';
 const i = src.indexOf(A), j = src.indexOf(B);
 if (i < 0 || j < 0) throw new Error('TEAMPAGES markers missing from index.html');
-const compLinks = `<p class="teamlinks"><a href="/${WEEKEND}/">Football on TV this weekend</a> · <a href="/${FREEPG}/">Free football on TV</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)} on TV</a>`).join(' · ') + ' · <a href="/premier-league-tv-table/">Premier League TV table</a></p>';
+const compLinks = `<p class="teamlinks"><a href="/${WEEKEND}/">Football on TV this weekend</a> · <a href="/${FREEPG}/">Free football on TV</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)} on TV</a>`).join(' · ') + ' · <a href="/premier-league-tv-table/">Premier League TV table</a> · <a href="/premier-league-tv-picks/">Latest Premier League TV picks</a></p>';
 let mainHTML = src.slice(0, i + A.length) + '\n  <h3>This weekend and competitions</h3>\n  ' + compLinks + '\n  <h3>Team pages</h3>\n  ' + links + '\n  ' + src.slice(j);
 // Build fingerprint: a hash of the page with the daily data stripped out. The page's swipe refresh compares it:
 // same fingerprint = only the TV data changed, so it updates in place; different = the design or code changed, so it reloads.

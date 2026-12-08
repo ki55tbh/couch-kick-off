@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://couchkickoff.co.uk/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -307,7 +307,7 @@
   </url>
   <url>
     <loc>https://couchkickoff.co.uk/hibernian/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -442,7 +442,7 @@
   </url>
   <url>
     <loc>https://couchkickoff.co.uk/notts-county/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -512,7 +512,7 @@
   </url>
   <url>
     <loc>https://couchkickoff.co.uk/rangers/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -677,7 +677,7 @@
   </url>
   <url>
     <loc>https://couchkickoff.co.uk/premier-league-on-tv/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -707,17 +707,17 @@
   </url>
   <url>
     <loc>https://couchkickoff.co.uk/league-two-on-tv/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://couchkickoff.co.uk/scottish-premiership-on-tv/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://couchkickoff.co.uk/fa-cup-on-tv/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -727,12 +727,12 @@
   </url>
   <url>
     <loc>https://couchkickoff.co.uk/laliga-on-tv/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
     <loc>https://couchkickoff.co.uk/serie-a-on-tv/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -753,6 +753,11 @@
   <url>
     <loc>https://couchkickoff.co.uk/premier-league-tv-table/</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://couchkickoff.co.uk/premier-league-tv-picks/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
 </urlset>
