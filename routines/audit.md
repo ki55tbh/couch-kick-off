@@ -39,9 +39,9 @@ For every checked line record: date, UK time, home v away, competition, what the
 
 Record all verdicts BEFORE fixing anything.
 
-## Step 2b: Women's football shadow collection (unpublished)
+## Step 2b: Women's football
 
-Check every line of `_shadow/wcl.txt` dated in the next 14 days against UEFA's fixture list (uefa.com/womenschampionsleague): date, UK kick-off (CET minus one hour), home and away teams, and that the channel is DIS unless another broadcaster's own announcement is named. Check that every UEFA fixture in those 14 days is in the file. Do the same for `_shadow/wsl.txt` against WSL Football's live fixture list and club schedule pages: date, UK kick-off, teams, and the broadcaster labels (Sky Sports, BBC, YouTube); every WSL game in the next 14 days must be in the file, and games still marked TBC must really have no announced pick. Run `python3 tools/shadow_check.py`. Fix confirmed errors in `_shadow/` only, and report the shadow results as their own lines in the Step 5 report: fixtures checked, errors found, missing fixtures, and the leak check result. Shadow errors never count towards the public accuracy figures.
+Check every WSL and Women's Champions League line in RAW dated in the next 14 days: Women's Champions League against UEFA's fixture list (date, UK kick-off = CET minus one hour, teams, channel DIS unless another broadcaster's own announcement is named); WSL against WSL Football's live fixture list and club schedule pages (date, UK kick-off, teams, Sky Sports / BBC / YouTube labels, and that TBC games really have no announced pick). Check that every game in those 14 days is listed. Report women's results as their own lines in the Step 5 report (games checked, errors, missing games), as well as in the overall figures.
 
 ## Step 3: completeness. Missing televised games in the same 7 days
 

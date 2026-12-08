@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Couch Kick-Off//Team TV calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Charlton Athletic Women on TV
+X-WR-CALDESC:Charlton Athletic Women games on UK TV\, from couchkickoff.co.
+ uk. Updated daily.
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:tottenham-hotspur-women-charlton-athletic-women-women-s-super-league@co
+ uchkickoff.co.uk
+DTSTAMP:20261208T094600Z
+DTSTART:20261211T190000Z
+DTEND:20261211T210000Z
+SUMMARY:Tottenham Hotspur Women v Charlton Athletic Women · Sky Sports
+LOCATION:Sky Sports
+DESCRIPTION:Women's Super League\nOn TV: Sky Sports\nhttps://couchkickoff.c
+ o.uk/charlton-athletic-women/
+URL:https://couchkickoff.co.uk/charlton-athletic-women/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tottenham Hotspur Women v Charlton Athletic Women on Sky Sports
+  in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:charlton-athletic-women-arsenal-women-women-s-super-league@couchkickoff
+ .co.uk
+DTSTAMP:20261208T094600Z
+DTSTART:20261220T120000Z
+DTEND:20261220T140000Z
+SUMMARY:Charlton Athletic Women v Arsenal Women · Sky Sports
+LOCATION:Sky Sports
+DESCRIPTION:Women's Super League\nOn TV: Sky Sports\nhttps://couchkickoff.c
+ o.uk/charlton-athletic-women/
+URL:https://couchkickoff.co.uk/charlton-athletic-women/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Charlton Athletic Women v Arsenal Women on Sky Sports in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

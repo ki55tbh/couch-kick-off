@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
 // Team pages are made for every club in these leagues (taken from the fixture data, so promotions are automatic)
-const LEAGUES = ['Premier League', 'Championship', 'League One', 'League Two', 'Scottish Premiership', 'Scottish Championship', 'Scottish League One', 'Scottish League Two'];
+const LEAGUES = ['Premier League', 'Championship', 'League One', 'League Two', 'Scottish Premiership', 'Scottish Championship', 'Scottish League One', 'Scottish League Two', "Women's Super League"];
 // Scottish clubs are listed by hand because most lower-league games are never televised, so many clubs never appear in the data.
 // Update these lists each summer after promotions and relegations (2026/27 season). English clubs come from the data automatically.
 const SCOTTISH = {
@@ -53,7 +53,7 @@ function diffData(oldD, newD, today) {
   const cnt = { added: 0, confirmed: 0, exact: 0, channels: 0, times: 0, moved: 0, notv: 0 }, items = [];
   const nice = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0];
   for (const m of newD) {
-    if (!m.a) continue;
+    if (!m.a || m.w) continue; // the public update panel stays men's-only, like the home page default
     const o = take(m); if (!live(m)) continue;
     const nt = tv(m), game = `${m.h} v ${m.a}`;
     if (!o) { if (nt.length) { cnt.added++; items.push([1, m, game, `added, on ${nice(nt)}`]); } continue; }
@@ -109,7 +109,12 @@ const style = cut('<style>', '</style>') + '</style>';
 const FREE = /BBC|ITV|STV|S4C|YouTube|England App|Channel 4|Channel 5/;
 const COMPS = ['Premier League', 'Champions League', 'Europa League', 'Conference League', 'Championship', 'League One', 'League Two',
   'Scottish Premiership', 'FA Cup', 'Carabao Cup', 'LaLiga', 'Serie A', 'Bundesliga'];
-const compSlug = c => slugify(c) + '-on-tv';
+// Women's competitions: their own pages, reached from one quiet "Women's football on TV" link (not the men's lists)
+const WCOMPS = ["Women's Super League", "Women's Champions League"];
+const WCOMP_SLUG = { "Women's Super League": 'wsl-on-tv', "Women's Champions League": 'womens-champions-league-on-tv' };
+const WOMENPG = 'womens-football-on-tv';
+const compSlug = c => WCOMP_SLUG[c] || slugify(c) + '-on-tv';
+const hasCompPage = c => COMPS.includes(c) || !!WCOMP_SLUG[c];
 // Internal links: a team name links to its team page, a competition name to its competition page (when one exists)
 // Team colours, the same as the home page (KIT, kit, lum and teamColour taken from index.html)
 const { teamColour: tColour, lum: tLum } = new Function(cut('const KIT=', 'const SHORTN') + '; return {teamColour, lum};')();
@@ -123,13 +128,13 @@ const teamPlain = t => `<span${tStyle(t)}>${tName(t)}</span>`;
 const COMPCOL = new Function(cut('const COMPCOL=', '\n') + '; return COMPCOL;')();
 const cStyle = c => COMPCOL[c] ? ` style="color:${COMPCOL[c]}"` : '';
 const cBold = c => COMPCOL[c] ? ` style="color:${COMPCOL[c]};font-weight:700"` : '';
-const compLink = c => COMPS.includes(c) ? `<a class="tl" href="/${compSlug(c)}/">${esc(c)}</a>` : esc(c);
+const compLink = c => hasCompPage(c) ? `<a class="tl" href="/${compSlug(c)}/">${esc(c)}</a>` : esc(c);
 // Fuller names on fixture cards only (same list as CARD_COMP in index.html)
 const CARD_COMP = {'Champions League':'UEFA Champions League','Europa League':'UEFA Europa League','Conference League':'UEFA Conference League','Championship':'EFL Championship','League One':'EFL League One','League Two':'EFL League Two'};
-const cardCompLink = c => COMPS.includes(c) ? `<a class="tl" href="/${compSlug(c)}/"${cBold(c)}>${esc(CARD_COMP[c] || c)}</a>` : `<span${cBold(c)}>${esc(CARD_COMP[c] || c)}</span>`;
+const cardCompLink = c => hasCompPage(c) ? `<a class="tl" href="/${compSlug(c)}/"${cBold(c)}>${esc(CARD_COMP[c] || c)}</a>` : `<span${cBold(c)}>${esc(CARD_COMP[c] || c)}</span>`;
 const WEEKEND = 'football-on-tv-this-weekend';
 const FREEPG = 'free-football-on-tv';
-const navLinks = () => `<p class="tfoot"><b>More:</b> <a href="/${WEEKEND}/">This weekend</a> · <a href="/${FREEPG}/">Free football</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)}</a>`).join(' · ') + ' · <a href="/premier-league-tv-table/">Premier League TV table</a> · <a href="/premier-league-tv-picks/">Latest Premier League TV picks</a></p>';
+const navLinks = () => `<p class="tfoot"><b>More:</b> <a href="/${WEEKEND}/">This weekend</a> · <a href="/${FREEPG}/">Free football</a> · <a href="/${WOMENPG}/">Women's football</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)}</a>`).join(' · ') + ' · <a href="/premier-league-tv-table/">Premier League TV table</a> · <a href="/premier-league-tv-picks/">Latest Premier League TV picks</a></p>';
 
 // Logo as a shared file rather than base64 in every page
 const logoB64 = /<img class="logo" src="data:image\/webp;base64,([^"]+)"/.exec(src)[1];
@@ -217,7 +222,8 @@ function teamTitle(team, next) {
   // Written the way people say a fixture, home team first: "West Ham on TV: Sheff Utd v West Ham, Fri 4 Dec 20:00, Sky Sports"
   // Lead with the short name people search for (West Ham, Man Utd), but the full name where the short one is an abbreviation
   // (Nott'm Forest, Sheff Wed, Oxford Utd): "Nottingham Forest on TV: Hull v Nott'm Forest"
-  const sn = TSHORT(team), who = /'|^Sheff |(?<!^Man) Utd$/.test(sn) ? team : sn, fx = `${TSHORT(next.h)} v ${TSHORT(next.a)}`;
+  // Women's clubs: keep "Women" in the name, and a women-only club (London City Lionesses) keeps its full name
+  const sn = LEAGUE_OF[team] === "Women's Super League" && !/ Women$/.test(team) ? team : TSHORT(team) + (/ Women$/.test(team) ? ' Women' : ''), who = /'|^Sheff |(?<!^Man) Utd$/.test(sn) ? team : sn, fx = `${TSHORT(next.h)} v ${TSHORT(next.a)}`;
   for (const w of [when, day]) { const t = `${who} on TV: ${fx}, ${w}${chan}`; if (t.length <= 76) return t; }
   return `${who} on TV: ${fx}, ${day}`;
 }
@@ -278,7 +284,7 @@ function page(team, slug) {
   const desc = !list.length ? `When is ${team} on TV? UK TV channels and kick-off times for ${team}, checked daily.` : next ? `When is ${team} on TV? Next: ${opp(next)}, ${longDate(next.d)}${next.t === 'TBC' ? '' : ' ' + next.t} on ${chanText(next)}. Every upcoming ${team} game with UK channels, checked daily.`
     : `Every upcoming ${team} game with UK TV channels and kick-off times, checked daily.`;
   // Share this club's next TV games (same message format as the weekend page), next to the calendar link
-  const tsh = shareBlock(list, { id: 'shareTeam', head: `${SHORTT(team)} on TV`, url: `${SITE}/${slug}/`, max: 5 });
+  const tsh = shareBlock(list, { id: 'shareTeam', head: `${LEAGUE_OF[team] === "Women's Super League" && !/ Women$/.test(team) ? team : SHORTT(team) + (/ Women$/.test(team) ? ' Women' : '')} on TV`, url: `${SITE}/${slug}/`, max: 5 });
   let months = '', cur = '';
   for (const m of list) {
     const mn = monthName(m.d);
@@ -501,6 +507,28 @@ for (const c of COMPS) {
       : `Which ${c} games are on UK TV? Channels and kick-off times, checked daily.`,
     lead: `Every ${esc(c)} game on UK TV over the next eight weeks, with the channel and kick-off time. ${list.length} televised ${list.length === 1 ? 'game' : 'games'} listed.` });
 }
+// Women's competition pages: every upcoming game, including ones whose TV pick isn't announced yet (Sky shows
+// about 90% of WSL games), so fans can see the whole schedule. Shown whatever the home page's filter says.
+const WDESC = { "Women's Super League": 'Sky Sports, BBC and the WSL YouTube channel', "Women's Champions League": 'Disney+' };
+for (const c of WCOMPS) {
+  const list = data.filter(m => m.c === c && m.a && m.d !== 'TBC' && m.d >= ukToday && m.d <= HORIZON && !m.ch.includes('Not on UK TV')).sort(byTime);
+  const nx = list.find(isTV), short = c === "Women's Super League" ? 'WSL' : c;
+  extraPages.push({ slug: compSlug(c), crumb: `${short} on TV`, h1: `${c} on TV`, h1c: c, list, showComp: false,
+    extra: `<p class="fnote tvt"><a href="/${WOMENPG}/">All women's football on TV →</a></p>\n`,
+    title: c === "Women's Super League" ? 'WSL on TV: Women\'s Super League fixtures, UK channels and kick-off times | Couch Kick-Off' : `${c} on TV: fixtures, UK channels and kick-off times | Couch Kick-Off`,
+    desc: nx ? `Which ${short} games are on TV? Next: ${TSHORT(nx.h)} v ${TSHORT(nx.a)}, ${longDate(nx.d)}${nx.t === 'TBC' ? '' : ' ' + nx.t} on ${chanText(nx)}. Every ${short} game on ${WDESC[c]}, checked daily.`
+      : `Which ${short} games are on UK TV? Channels and kick-off times, checked daily.`,
+    lead: `Every ${esc(c)} game over the next eight weeks, with the UK channel and kick-off time. ${list.length} ${list.length === 1 ? 'game' : 'games'} listed.` });
+}
+{
+  const list = data.filter(m => m.w && m.a && m.d !== 'TBC' && m.d >= ukToday && m.d <= HORIZON && !m.ch.includes('Not on UK TV')).sort(byTime);
+  const teamsW = TEAMS.filter(([t]) => LEAGUE_OF[t] === "Women's Super League");
+  extraPages.push({ slug: WOMENPG, crumb: "Women's football on TV", h1: "Women's football on TV", list, showComp: true,
+    extra: `<p class="fnote tvt">${WCOMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)} on TV →</a>`).join('<br>')}</p>\n<p class="teamlinks"><b>WSL clubs:</b> ${teamsW.map(([t, sl]) => `<a href="/${sl}/">${esc(t)}</a>`).join(' · ')}</p>\n`,
+    title: "Women's football on TV: WSL and Women's Champions League UK channels | Couch Kick-Off",
+    desc: `Every Women's Super League and Women's Champions League game on UK TV: Sky Sports, BBC, Disney+ and YouTube, with kick-off times. Checked daily.`,
+    lead: `Women's Super League and Women's Champions League games over the next eight weeks, with the UK channel and kick-off time. ${list.length} ${list.length === 1 ? 'game' : 'games'} listed.` });
+}
 {
   const dow = new Date(ukToday + 'T12:00:00Z').getUTCDay();
   const toFri = dow === 0 ? -2 : dow === 6 ? -1 : 5 - dow;
@@ -626,7 +654,7 @@ const links = LEAGUES.map(lg => `<p class="teamlinks"><b>${lg}:</b> ` + TEAMS.fi
 const A = '<!-- TEAMPAGES -->', B = '<!-- /TEAMPAGES -->';
 const i = src.indexOf(A), j = src.indexOf(B);
 if (i < 0 || j < 0) throw new Error('TEAMPAGES markers missing from index.html');
-const compLinks = `<p class="teamlinks"><a href="/${WEEKEND}/">Football on TV this weekend</a> · <a href="/${FREEPG}/">Free football on TV</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)} on TV</a>`).join(' · ') + ' · <a href="/premier-league-tv-table/">Premier League TV table</a> · <a href="/premier-league-tv-picks/">Latest Premier League TV picks</a></p>';
+const compLinks = `<p class="teamlinks"><a href="/${WEEKEND}/">Football on TV this weekend</a> · <a href="/${FREEPG}/">Free football on TV</a> · <a href="/${WOMENPG}/">Women's football on TV</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)} on TV</a>`).join(' · ') + ' · <a href="/premier-league-tv-table/">Premier League TV table</a> · <a href="/premier-league-tv-picks/">Latest Premier League TV picks</a></p>';
 let mainHTML = src.slice(0, i + A.length) + '\n  <h3>This weekend and competitions</h3>\n  ' + compLinks + '\n  <h3>Team pages</h3>\n  ' + links + '\n  ' + src.slice(j);
 // Build fingerprint: a hash of the page with the daily data stripped out. The page's swipe refresh compares it:
 // same fingerprint = only the TV data changed, so it updates in place; different = the design or code changed, so it reloads.

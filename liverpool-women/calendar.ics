@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Couch Kick-Off//Team TV calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Liverpool Women on TV
+X-WR-CALDESC:Liverpool Women games on UK TV\, from couchkickoff.co.uk. Upda
+ ted daily.
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:birmingham-city-women-liverpool-women-women-s-super-league@couchkickoff
+ .co.uk
+DTSTAMP:20261208T094600Z
+DTSTART:20261213T140000Z
+DTEND:20261213T160000Z
+SUMMARY:Birmingham City Women v Liverpool Women · Sky Sports
+LOCATION:Sky Sports\, WSL YouTube
+DESCRIPTION:Women's Super League\nOn TV: Sky Sports\, WSL YouTube\nhttps://
+ couchkickoff.co.uk/liverpool-women/
+URL:https://couchkickoff.co.uk/liverpool-women/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Birmingham City Women v Liverpool Women on Sky Sports in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-women-crystal-palace-women-women-s-super-league@couchkickoff.
+ co.uk
+DTSTAMP:20261208T094600Z
+DTSTART:20261220T140000Z
+DTEND:20261220T160000Z
+SUMMARY:Liverpool Women v Crystal Palace Women · Sky Sports
+LOCATION:Sky Sports\, WSL YouTube
+DESCRIPTION:Women's Super League\nOn TV: Sky Sports\, WSL YouTube\nhttps://
+ couchkickoff.co.uk/liverpool-women/
+URL:https://couchkickoff.co.uk/liverpool-women/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Liverpool Women v Crystal Palace Women on Sky Sports in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

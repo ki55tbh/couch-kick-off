@@ -34,7 +34,7 @@ def main():
     men = set()
     for l in raw:
         p = l.split('|')
-        if len(p) > 3:
+        if len(p) > 3 and p[3].strip() not in ('WSL', 'WCL'):
             men.update([p[1], p[2]])
 
     teams = lines(os.path.join(SHADOW, 'women-teams.txt')) or []
@@ -116,7 +116,9 @@ def main():
                 ours[p[0]] = p[1]
 
     # ---- leak checks: nothing from _shadow may appear in anything the site serves ----
-    names = sorted(set(ours.values()))
+    # Only teams in fixture files still in _shadow/ are secret. When a competition launches, its file moves to
+    # _shadow/archive/ and its games are public on purpose.
+    names = sorted({x for f in fixtures for x in f[3].split('|')[1:3]})
     # RAW may hold old women's lines from before the shadow trial (named "Team (W)"). The page's WOMENS
     # filter drops every one of them before anything is shown or built, so they are reported, not failed.
     # A RAW women's line the filter would NOT hide, or any RAW line using a shadow team name, is a leak.
@@ -136,7 +138,7 @@ def main():
             continue
         if p[1] in names or p[2] in names:
             leaks.append(f'index.html RAW uses a shadow team name: {l[:90]!r}')
-        elif p[3].strip() in ('WCL', 'WSL'):
+        elif p[3].strip() in [code for fn, code, _ in FILES if os.path.exists(os.path.join(SHADOW, fn))]:
             hidden = womens is not None and (womens.search(p[1]) or womens.search(p[2]))
             if not hidden:
                 leaks.append(f'index.html RAW holds a {p[3].strip()} line the WOMENS filter would not hide: {l[:90]!r}')
@@ -144,6 +146,18 @@ def main():
                 legacy += 1
                 if l[:10] >= today:
                     legacy_future.append(l[:90])
+    # Public women's lines (launched competitions) must use the agreed names from women-teams.txt: never the old
+    # "Team (W)" style, never a men's name, so women's and men's clubs can't merge.
+    launched = [code for fn, code, _ in FILES if not os.path.exists(os.path.join(SHADOW, fn))]
+    agreed = {l.split('|')[1] for l in teams if len(l.split('|')) == 4}
+    for l in raw:
+        p = l.split('|')
+        if len(p) > 3 and p[3].strip() in launched:
+            for t in (p[1], p[2]):
+                if t not in agreed:
+                    leaks.append(f'index.html RAW women\'s line uses a name not in _shadow/women-teams.txt: {t!r} in {l[:80]!r}')
+    full = {'WCL': "Women's Champions League", 'WSL': "Women's Super League"}
+    secret_comps = [full[code] for fn, code, _ in FILES if os.path.exists(os.path.join(SHADOW, fn))]
     pattern = re.compile('|'.join(re.escape(n) for n in names)) if names else None
     checked = 0
     for dirpath, dirnames, filenames in os.walk(ROOT):
@@ -162,8 +176,9 @@ def main():
                 scan = re.sub(r'const RAW = `.*?`;', '', text, flags=re.S)
             if pattern and pattern.search(scan):
                 leaks.append(f'{rel} contains a shadow team name ({pattern.search(scan).group(0)})')
-            if rel != 'index.html' and ("Women's Champions League" in text or "Women's Super League" in text):
-                leaks.append(f"{rel} mentions a women's competition")
+            for comp in secret_comps:
+                if rel != 'index.html' and comp in text:
+                    leaks.append(f'{rel} mentions {comp}, still in a shadow trial')
 
     if not leak_only:
         counts = ', '.join(f"{sum(1 for f in fixtures if f[1] == code)} {code}" for _, code, _ in FILES)

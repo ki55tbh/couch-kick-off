@@ -46,7 +46,17 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
+    <loc>https://couchkickoff.co.uk/arsenal-women/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
     <loc>https://couchkickoff.co.uk/aston-villa/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://couchkickoff.co.uk/aston-villa-women/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
@@ -68,6 +78,11 @@
   <url>
     <loc>https://couchkickoff.co.uk/birmingham-city/</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://couchkickoff.co.uk/birmingham-city-women/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -103,6 +118,11 @@
   <url>
     <loc>https://couchkickoff.co.uk/brighton/</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://couchkickoff.co.uk/brighton-women/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -151,7 +171,17 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
+    <loc>https://couchkickoff.co.uk/charlton-athletic-women/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
     <loc>https://couchkickoff.co.uk/chelsea/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://couchkickoff.co.uk/chelsea-women/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
@@ -198,6 +228,11 @@
   <url>
     <loc>https://couchkickoff.co.uk/crystal-palace/</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://couchkickoff.co.uk/crystal-palace-women/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -253,6 +288,11 @@
   <url>
     <loc>https://couchkickoff.co.uk/everton/</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://couchkickoff.co.uk/everton-women/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -366,8 +406,18 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
+    <loc>https://couchkickoff.co.uk/liverpool-women/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
     <loc>https://couchkickoff.co.uk/livingston/</loc>
     <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://couchkickoff.co.uk/london-city-lionesses/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -381,8 +431,18 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
+    <loc>https://couchkickoff.co.uk/manchester-city-women/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
     <loc>https://couchkickoff.co.uk/manchester-united/</loc>
     <lastmod>2026-12-07</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://couchkickoff.co.uk/manchester-united-women/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
   <url>
@@ -626,6 +686,11 @@
     <changefreq>daily</changefreq>
   </url>
   <url>
+    <loc>https://couchkickoff.co.uk/tottenham-hotspur-women/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
     <loc>https://couchkickoff.co.uk/tranmere-rovers/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
@@ -647,6 +712,11 @@
   </url>
   <url>
     <loc>https://couchkickoff.co.uk/west-ham-united/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://couchkickoff.co.uk/west-ham-united-women/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>
@@ -737,6 +807,21 @@
   </url>
   <url>
     <loc>https://couchkickoff.co.uk/bundesliga-on-tv/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://couchkickoff.co.uk/wsl-on-tv/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://couchkickoff.co.uk/womens-champions-league-on-tv/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://couchkickoff.co.uk/womens-football-on-tv/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>daily</changefreq>
   </url>

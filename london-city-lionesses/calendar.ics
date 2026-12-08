@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Couch Kick-Off//Team TV calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:London City Lionesses on TV
+X-WR-CALDESC:London City Lionesses games on UK TV\, from couchkickoff.co.uk
+ . Updated daily.
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:chelsea-women-london-city-lionesses-women-s-super-league@couchkickoff.c
+ o.uk
+DTSTAMP:20261208T094600Z
+DTSTART:20261212T124500Z
+DTEND:20261212T144500Z
+SUMMARY:Chelsea Women v London City Lionesses · BBC
+LOCATION:BBC
+DESCRIPTION:Women's Super League\nOn TV: BBC\nhttps://couchkickoff.co.uk/lo
+ ndon-city-lionesses/
+URL:https://couchkickoff.co.uk/london-city-lionesses/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Chelsea Women v London City Lionesses on BBC in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:aston-villa-women-london-city-lionesses-women-s-super-league@couchkicko
+ ff.co.uk
+DTSTAMP:20261208T094600Z
+DTSTART:20261219T124500Z
+DTEND:20261219T144500Z
+SUMMARY:Aston Villa Women v London City Lionesses · Sky Sports
+LOCATION:Sky Sports
+DESCRIPTION:Women's Super League\nOn TV: Sky Sports\nhttps://couchkickoff.c
+ o.uk/london-city-lionesses/
+URL:https://couchkickoff.co.uk/london-city-lionesses/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Aston Villa Women v London City Lionesses on Sky Sports in 1 ho
+ ur
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
