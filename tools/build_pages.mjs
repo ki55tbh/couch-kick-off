@@ -413,7 +413,7 @@ function shareBlock(list, o = {}) {
   const items = list.filter(m => m.ch.some(c => c !== 'TV pick TBC' && c !== 'Not on UK TV')).map(m => ({ d: m.d, t: m.t, h: SHORT(m.h), a: SHORT(m.a), b: BIG.includes(m.c) ? 1 : 0,
     ch: m.ch.filter(c => c !== 'TV pick TBC' && c !== 'Not on UK TV'), x: m.exp.filter(c => m.ch.includes(c)), ko: m.t === 'TBC' ? 0 : Date.parse(`${m.d}T${m.t}:00${ukOffset(m.d, m.t)}`) }));
   if (!items.length) return { btn: '', js: '' };
-  const btn = ` <button type="button" class="shl" id="${id}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3M7.2 11.2l5.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Share these games</button>`;
+  const btn = ` <button type="button" class="shl" id="${id}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3M7.2 11.2l5.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Share</button>`;
   const js = `<script>(function(){var G=${JSON.stringify(items).replace(/</g, '\\u003c')},U=${JSON.stringify(URL)};
 function txt(){var n=Date.now(),all=G.filter(function(m){return !m.ko||m.ko+150*60000>n}),MAX=${MAXN},tv=all;if(all.length>MAX&&${o.max ? 'false' : 'true'}){var b=all.filter(function(m){return m.b});if(b.length)tv=b}
 var F=${FREE_RX},o=['\\u{1F4FA} *'+${JSON.stringify(HEAD).replace(/</g, '\\u003c')}+'*'],last='';tv.slice(0,MAX).forEach(function(m){if(m.d!==last){o.push('','*'+new Date(m.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}).toUpperCase()+'*');last=m.d}else o.push('');

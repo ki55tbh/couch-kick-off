@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="0883cad28e8f">
+<meta name="ck-build" content="d3ae3fb13362">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2823,7 +2823,7 @@ function render(){
   lazy.key=key;lazy.queue=queue;lazy.built=0;lazy.out=out;
   out.innerHTML='';
   lazy.add(Math.max(LAZY_FIRST,1),keep);
-  {const fm=out.querySelector('.month');if(fm&&shareList&&shareList.some(m=>shareCh(m).length))fm.insertAdjacentHTML('beforeend','<button type="button" class="sharebtn" id="shareWk"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3M7.2 11.2l5.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Share these games</button>')}
+  {const fm=out.querySelector('.month');if(fm&&shareList&&shareList.some(m=>shareCh(m).length))fm.insertAdjacentHTML('beforeend','<button type="button" class="sharebtn" id="shareWk"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3M7.2 11.2l5.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Share</button>')}
   lazy.check();
   spyLast=null;requestAnimationFrame(spyDay);
 }
