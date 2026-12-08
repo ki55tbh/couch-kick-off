@@ -80,3 +80,5 @@ Compare old RAW with new RAW and count: new televised fixtures confirmed; expect
 ## Finish
 
 End with a short summary (include the "Team pages OK: N team pages" line from validate.py, or if nothing was published, say so and why) as your final message: "Couch Kick-Off updated: 4 new televised fixtures confirmed, 2 channel changes, 1 kick-off time moved." plus one line naming anything notable, the commit hash, and the link https://couchkickoff.co.uk. If anything failed, say so plainly first, including whether the website was updated.
+
+After the summary, add one more line for Gareth only: "Women's shadow trial: N fixtures in _shadow/wcl.txt, X added or changed today, leak check OK" (or the problem, if the check failed). Never mention the shadow trial in UPDATED.summary, the commit message or anywhere else that appears on the site.
