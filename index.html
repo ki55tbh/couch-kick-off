@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="9cd816b1429d">
+<meta name="ck-build" content="1b80d5a9c2a9">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2527,7 +2527,7 @@ function compPanelHTML(all){const counts={},wc={};for(const m of DATA_ALL){if(is
   const main=PANEL_MAIN.filter(c=>counts[c]);const head=[...PANEL_MAIN,...PANEL_NEXT];
   const rest=PANEL_NEXT.filter(c=>counts[c]).concat(POPULAR.filter(c=>counts[c]&&!head.includes(c)),Object.keys(counts).filter(c=>!head.includes(c)&&!POPULAR.includes(c)).sort());
   const list=main.concat(rest);const show=all?list:main;
-  return `<button type="button" class="x" id="compClose" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="cph">Show games for a competition</div><div class="cpl">${show.map(c=>`<button type="button" data-cv="${esc(c)}"${COMPCOL[c]?` style="--c:${COMPCOL[c]}"`:''}>${esc(c)}<span class="n">${counts[c]}</span></button>`).join('')}${!all&&rest.length?`<button type="button" class="more" data-cpmore="1">More ▾</button>`:''}</div>${womenGroupHTML(wc)}`}
+  return `<button type="button" class="x" id="compClose" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="cph">Choose a competition</div><div class="cpl">${show.map(c=>`<button type="button" data-cv="${esc(c)}"${COMPCOL[c]?` style="--c:${COMPCOL[c]}"`:''}>${esc(c)}<span class="n">${counts[c]}</span></button>`).join('')}${!all&&rest.length?`<button type="button" class="more" data-cpmore="1">More ▾</button>`:''}</div>${womenGroupHTML(wc)}`}
 // Women's group at the foot of the Competitions panel: a button per women's competition (opens its games, like the
 // others) and one remembered choice, off by default, to include women's games in the main list
 function womenGroupHTML(wc){const cs=WCOMPS.filter(c=>wc[c]);if(!cs.length)return '';return `<div class="cph cpw">Women's</div><div class="cpl">${cs.map(c=>`<button type="button" data-cv="${esc(c)}"${COMPCOL[c]?` style="--c:${COMPCOL[c]}"`:''}>${esc(c)}<span class="n">${wc[c]}</span></button>`).join('')}</div>`}
