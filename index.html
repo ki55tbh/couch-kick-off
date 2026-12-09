@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="850c25cda3dc">
+<meta name="ck-build" content="9f9b18c6c67a">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -260,6 +260,8 @@ main>.month:first-child{margin-top:10px}
 #chPanel input{width:17px;height:17px;margin:0;flex:none;accent-color:var(--green-d,#15803d)}
 #chPanel .cpbig{display:flex;align-items:center;justify-content:center;width:100%;min-height:34px;margin-top:10px;font:700 14px Inter,'Inter FbR','Inter FbA',sans-serif;color:#14532d;background:#fff;border:1.5px solid #14532d;border-radius:999px;cursor:pointer}
 #chPanel .cpbig:disabled{opacity:.4;cursor:default}
+#chPanel .chb{display:grid;grid-template-columns:1fr 1.6fr;gap:6px;margin-top:10px}#chPanel .chb .cpbig{margin-top:0}
+#chPanel .cpbig.go{background:var(--green-d,#15803d);border-color:var(--green-d,#15803d);color:#fff}
 #chPanel .x{position:absolute;top:2px;right:2px;width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}#chPanel .x:hover{background:#f1f4f1;color:var(--text)}#chPanel .x svg{width:14px;height:14px}
 /* Phones: shorter labels so All, Favourites, Comps and Channels fit on one row */
 .lbl-ph{display:none}@media (hover:none) and (max-width:440px),(pointer:coarse) and (max-width:440px){.lbl-ph{display:inline}.lbl-dt{display:none}}
@@ -2532,7 +2534,8 @@ function chBtnText(open){const n=st.chs.length;return 'Channels'+(n?` (${n})`:''
 function fitChips(){chips.classList.remove('short','tight');if(window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;const v=[...chips.children].filter(e=>e.offsetParent);const wraps=()=>v.length&&v[v.length-1].offsetTop>v[0].offsetTop+4;if(wraps()){chips.classList.add('short');if(wraps())chips.classList.add('tight')}}
 window.addEventListener('resize',fitChips);
 const CH_TV='<svg class="cpi" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5l4 3.5 4-3.5" fill="none" stroke="#14532d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="2.5" y="6.5" width="19" height="13" rx="2.5" fill="#15803d"/><rect x="5" y="9" width="14" height="8" rx="1.2" fill="#dcf3d0"/><path d="M8 21.5h8" stroke="#14532d" stroke-width="1.8" stroke-linecap="round"/></svg>';
-function chPanelHTML(){return `<button type="button" class="x" data-chdone="1" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="cph">${CH_TV}<span>Channels</span></div><div class="cps">Show games on any of these</div><div class="csh">TV channels and streaming</div><div class="chl">${CH_NAMES.map(c=>`<label><input type="checkbox" data-ch="${esc(c)}"${st.chs.includes(c)?' checked':''}><span>${esc(c)}</span></label>`).join('')}</div><button type="button" class="cpbig" data-chclear="1"${st.chs.length?'':' disabled'}>Clear channels</button>`}
+function chPanelHTML(){return `<button type="button" class="x" data-chdone="1" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="cph">${CH_TV}<span>Channels</span></div><div class="cps">Show games on any of these</div><div class="csh">TV channels and streaming</div><div class="chl">${CH_NAMES.map(c=>`<label><input type="checkbox" data-ch="${esc(c)}"${st.chs.includes(c)?' checked':''}><span>${esc(c)}</span></label>`).join('')}</div><div class="chb"><button type="button" class="cpbig" data-chclear="1"${st.chs.length?'':' disabled'}>Clear</button><button type="button" class="cpbig go" data-chdone="1" data-chdone2="1">${chDoneText()}</button></div>`}
+function chDoneText(){const n=window.shownCount;return n==null?'Done':n?`Show ${n} game${n===1?'':'s'}`:'No games, change channels'}
 function toggleChPanel(force){const p=$('chPanel'),open=force!==undefined?force:p.hidden;if(open)p.innerHTML=chPanelHTML();p.hidden=!open;$('chBtn').setAttribute('aria-expanded',String(open));$('chBtn').innerHTML=chBtnText(open)}
 $('chPanel').addEventListener('change',e=>{const b=e.target.closest('[data-ch]');if(!b)return;const c=b.dataset.ch;st.chs=b.checked?[...new Set([...st.chs,c])].sort((x,y)=>CH_NAMES.indexOf(x)-CH_NAMES.indexOf(y)):st.chs.filter(x=>x!==c);save();render();const cl=$('chPanel').querySelector('[data-chclear]');if(cl)cl.disabled=!st.chs.length});
 $('chPanel').addEventListener('click',e=>{if(e.target.closest('[data-chclear]')){st.chs=[];save();render();$('chPanel').innerHTML=chPanelHTML()}else if(e.target.closest('[data-chdone]'))toggleChPanel(false)});
@@ -2848,6 +2851,7 @@ function render(){
   const list=st.day==='weekend'?base.filter(m=>wk.includes(m.d)):st.day?base.filter(m=>m.d===st.day):base;
   const out=$('list');
   shareList=st.day==='weekend'?list:null;
+  window.shownCount=list.length;{const d=$('chPanel').querySelector('[data-chdone2]');if(d)d.textContent=chDoneText()}
   if(!list.length){lazy.queue=[];lazy.built=0;lazy.key='';const other=st.chs.length||st.day||st.big||st.conf||st.comp||st.q||st.when!=='all';out.innerHTML=st.grp===1&&!other?`<div class="empty">No upcoming games listed for your favourites yet.<br><button type="button" class="btn small" id="showAllG" style="margin-top:12px">Show all games</button></div>`:`<div class="empty">${st.grp===1?'No games for your favourites match those filters.':'No games match those filters.'}</div>`;{const b=$('showAllG');if(b)b.onclick=()=>{st.grp=0;render()}}return}
   const days={};list.forEach(m=>(days[m.d]=days[m.d]||[]).push(m));
   // Build-as-you-scroll: each day's HTML is only made when it is about to be needed, so phones don't build 1,000+ cards nobody can see yet

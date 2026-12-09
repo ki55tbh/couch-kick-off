@@ -255,6 +255,8 @@ main>.month:first-child{margin-top:10px}
 #chPanel input{width:17px;height:17px;margin:0;flex:none;accent-color:var(--green-d,#15803d)}
 #chPanel .cpbig{display:flex;align-items:center;justify-content:center;width:100%;min-height:34px;margin-top:10px;font:700 14px Inter,'Inter FbR','Inter FbA',sans-serif;color:#14532d;background:#fff;border:1.5px solid #14532d;border-radius:999px;cursor:pointer}
 #chPanel .cpbig:disabled{opacity:.4;cursor:default}
+#chPanel .chb{display:grid;grid-template-columns:1fr 1.6fr;gap:6px;margin-top:10px}#chPanel .chb .cpbig{margin-top:0}
+#chPanel .cpbig.go{background:var(--green-d,#15803d);border-color:var(--green-d,#15803d);color:#fff}
 #chPanel .x{position:absolute;top:2px;right:2px;width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}#chPanel .x:hover{background:#f1f4f1;color:var(--text)}#chPanel .x svg{width:14px;height:14px}
 /* Phones: shorter labels so All, Favourites, Comps and Channels fit on one row */
 .lbl-ph{display:none}@media (hover:none) and (max-width:440px),(pointer:coarse) and (max-width:440px){.lbl-ph{display:inline}.lbl-dt{display:none}}
