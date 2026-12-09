@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="ce6fae50dc80">
+<meta name="ck-build" content="4cb26d00597f">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2780,7 +2780,7 @@ addEventListener('scroll',()=>{if(lazy.built<lazy.queue.length)requestAnimationF
 addEventListener('resize',()=>lazy.check(),{passive:true});
 function render(){
   shownData();
-  {const L=document.querySelector('.layout');if(L)L.classList.toggle('solo',!(st.favs.length||st.favComps.length));}
+  {const L=document.querySelector('.layout');if(L)L.classList.toggle('solo',!st.favs.length);}
   if(st.grp===1&&!hasFavs())st.grp=0;if(hasFavs())document.querySelector('.myteams').classList.remove('await');
   const pill=$('teamPill'); pill.hidden=!st.q&&!st.comp; if(!st.q&&st.comp){{const k=COMPCOL[st.comp];pill.style.setProperty('--c',k?inkOf(k):'#0f172a');pill.style.setProperty('--cb',k||'#0f172a')}const n=data.filter(m=>m.c===st.comp&&!isPast(m)).length;pill.innerHTML=`<span class="tpt"><span class="tpn"><b>${esc(st.comp)}</b> <span class="tpc">(${n})</span></span></span><button data-close aria-label="Close and go back">✕ Close</button>`;} if(st.q) {const tc=teamColour(st.q)||'#0f172a',tk=lum(tc)<.9?tc:'#0f172a';pill.style.setProperty('--c',inkOf(tk));pill.style.setProperty('--cb',tk);const n=data.filter(m=>(m.h===st.q||m.a===st.q)&&!isPast(m)).length,fv=isFavTeam(st.q);
     const tp=[...document.querySelectorAll('.teamlinks a')].find(a=>a.textContent===st.q);
