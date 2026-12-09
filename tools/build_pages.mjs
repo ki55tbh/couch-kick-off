@@ -350,7 +350,7 @@ ${style}
 </head>
 <body>
 <main class="tp">
-<a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"></a>
+<a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"><script>if(Date.now()<Date.parse('2027-01-03T00:00:00Z')){var i=document.currentScript.previousElementSibling;i.src='/logo-xmas.webp';i.height=372}</script></a>
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(team)}${tsh.btn}</nav>
 ${/ Women$/.test(team) || LEAGUE_OF[team] === "Women's Super League" ? womenH1(team) : `<h1 class="th1"><span${tStyle(team)}>${esc(team)}</span> on TV</h1>`}
 <p class="lead">${leadText(team, list)}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
@@ -478,7 +478,7 @@ ${style}
 </head>
 <body>
 <main class="tp">
-<a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"></a>
+<a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"><script>if(Date.now()<Date.parse('2027-01-03T00:00:00Z')){var i=document.currentScript.previousElementSibling;i.src='/logo-xmas.webp';i.height=372}</script></a>
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(crumb)}${sh.btn}</nav>
 <h1 class="th1">${h1c ? `<span${cStyle(h1c)}>${esc(h1c)}</span>${esc(h1.slice(h1c.length))}` : esc(h1)}</h1>
 <p class="lead">${lead}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
