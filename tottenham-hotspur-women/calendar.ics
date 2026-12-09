@@ -12,7 +12,7 @@ X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:tottenham-hotspur-women-charlton-athletic-women-women-s-super-league@co
  uchkickoff.co.uk
-DTSTAMP:20261208T094600Z
+DTSTAMP:20261209T094400Z
 DTSTART:20261211T190000Z
 DTEND:20261211T210000Z
 SUMMARY:Tottenham Hotspur Women v Charlton Athletic Women · Sky Sports
@@ -31,13 +31,13 @@ END:VEVENT
 BEGIN:VEVENT
 UID:manchester-united-women-tottenham-hotspur-women-women-s-super-league@co
  uchkickoff.co.uk
-DTSTAMP:20261208T094600Z
+DTSTAMP:20261209T094400Z
 DTSTART:20261220T143000Z
 DTEND:20261220T163000Z
 SUMMARY:Manchester United Women v Tottenham Hotspur Women · BBC
-LOCATION:BBC\, Sky Sports
-DESCRIPTION:Women's Super League\nOn TV: BBC\, Sky Sports\nhttps://couchkic
- koff.co.uk/tottenham-hotspur-women/
+LOCATION:BBC\, Sky Sports Mix
+DESCRIPTION:Women's Super League\nOn TV: BBC\, Sky Sports Mix\nhttps://couc
+ hkickoff.co.uk/tottenham-hotspur-women/
 URL:https://couchkickoff.co.uk/tottenham-hotspur-women/
 TRANSP:TRANSPARENT
 BEGIN:VALARM

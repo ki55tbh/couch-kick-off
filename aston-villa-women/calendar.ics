@@ -12,38 +12,39 @@ X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:west-ham-united-women-aston-villa-women-women-s-super-league@couchkicko
  ff.co.uk
-DTSTAMP:20261208T094600Z
+DTSTAMP:20261209T094400Z
 DTSTART:20261213T140000Z
 DTEND:20261213T160000Z
-SUMMARY:West Ham United Women v Aston Villa Women · Sky Sports
-LOCATION:Sky Sports\, WSL YouTube
-DESCRIPTION:Women's Super League\nOn TV: Sky Sports\, WSL YouTube\nhttps://
- couchkickoff.co.uk/aston-villa-women/
+SUMMARY:West Ham United Women v Aston Villa Women · Sky Sports+
+LOCATION:Sky Sports+\, WSL YouTube
+DESCRIPTION:Women's Super League\nOn TV: Sky Sports+\, WSL YouTube\nhttps:/
+ /couchkickoff.co.uk/aston-villa-women/
 URL:https://couchkickoff.co.uk/aston-villa-women/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:West Ham United Women v Aston Villa Women on Sky Sports in 1 ho
- ur
+DESCRIPTION:West Ham United Women v Aston Villa Women on Sky Sports+ in 1 h
+ our
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:aston-villa-women-london-city-lionesses-women-s-super-league@couchkicko
  ff.co.uk
-DTSTAMP:20261208T094600Z
+DTSTAMP:20261209T094400Z
 DTSTART:20261219T124500Z
 DTEND:20261219T144500Z
-SUMMARY:Aston Villa Women v London City Lionesses · Sky Sports
-LOCATION:Sky Sports
-DESCRIPTION:Women's Super League\nOn TV: Sky Sports\nhttps://couchkickoff.c
- o.uk/aston-villa-women/
+SUMMARY:Aston Villa Women v London City Lionesses · Sky Sports Premier Lea
+ gue
+LOCATION:Sky Sports Premier League
+DESCRIPTION:Women's Super League\nOn TV: Sky Sports Premier League\nhttps:/
+ /couchkickoff.co.uk/aston-villa-women/
 URL:https://couchkickoff.co.uk/aston-villa-women/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Aston Villa Women v London City Lionesses on Sky Sports in 1 ho
- ur
+DESCRIPTION:Aston Villa Women v London City Lionesses on Sky Sports Premier
+  League in 1 hour
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT

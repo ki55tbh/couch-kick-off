@@ -12,37 +12,38 @@ X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:birmingham-city-women-liverpool-women-women-s-super-league@couchkickoff
  .co.uk
-DTSTAMP:20261208T094600Z
+DTSTAMP:20261209T094400Z
 DTSTART:20261213T140000Z
 DTEND:20261213T160000Z
-SUMMARY:Birmingham City Women v Liverpool Women · Sky Sports
-LOCATION:Sky Sports\, WSL YouTube
-DESCRIPTION:Women's Super League\nOn TV: Sky Sports\, WSL YouTube\nhttps://
- couchkickoff.co.uk/birmingham-city-women/
+SUMMARY:Birmingham City Women v Liverpool Women · Sky Sports Mix
+LOCATION:Sky Sports Mix\, WSL YouTube
+DESCRIPTION:Women's Super League\nOn TV: Sky Sports Mix\, WSL YouTube\nhttp
+ s://couchkickoff.co.uk/birmingham-city-women/
 URL:https://couchkickoff.co.uk/birmingham-city-women/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Birmingham City Women v Liverpool Women on Sky Sports in 1 hour
+DESCRIPTION:Birmingham City Women v Liverpool Women on Sky Sports Mix in 1 
+ hour
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:west-ham-united-women-birmingham-city-women-women-s-super-league@couchk
  ickoff.co.uk
-DTSTAMP:20261208T094600Z
+DTSTAMP:20261209T094400Z
 DTSTART:20261220T140000Z
 DTEND:20261220T160000Z
-SUMMARY:West Ham United Women v Birmingham City Women · Sky Sports
-LOCATION:Sky Sports\, WSL YouTube
-DESCRIPTION:Women's Super League\nOn TV: Sky Sports\, WSL YouTube\nhttps://
- couchkickoff.co.uk/birmingham-city-women/
+SUMMARY:West Ham United Women v Birmingham City Women · Sky Sports+
+LOCATION:Sky Sports+\, WSL YouTube
+DESCRIPTION:Women's Super League\nOn TV: Sky Sports+\, WSL YouTube\nhttps:/
+ /couchkickoff.co.uk/birmingham-city-women/
 URL:https://couchkickoff.co.uk/birmingham-city-women/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:West Ham United Women v Birmingham City Women on Sky Sports in 
- 1 hour
+DESCRIPTION:West Ham United Women v Birmingham City Women on Sky Sports+ in
+  1 hour
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
