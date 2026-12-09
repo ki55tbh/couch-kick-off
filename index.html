@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="0f8f0853c0d9">
+<meta name="ck-build" content="f3e0ccdb1c70">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -274,6 +274,7 @@ main>.month:first-child{margin-top:10px}
 #compPanel .cpg>.cpl:not(.top){padding-left:7px}
 #compPanel .gl{font:800 9px Inter,'Inter FbR','Inter FbA',sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#15803d;line-height:30px;white-space:nowrap}
 #compPanel .gl.cpw{color:#5b2a86}
+#compPanel .gl .llg{display:none}@media (min-width:700px){#compPanel .gl .llg{display:inline}#compPanel .gl .lsh{display:none}}
 #compPanel .cpm{padding:8px 0}
 #compPanel button{font:700 13px Inter,'Inter FbR','Inter FbA',sans-serif;padding:6px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,#475569) 35%,#fff);background:#fff;color:var(--c,#334155);cursor:pointer;white-space:nowrap}
 #compPanel button .n{color:var(--muted);margin-left:4px}
@@ -2532,7 +2533,7 @@ $('chPanel').addEventListener('click',e=>{if(e.target.closest('[data-chclear]'))
 // (label column on the left at every width). "More competitions" adds the rest into their groups; Women's is last.
 const CP_GROUPS=[['',['Premier League','Champions League','Europa League','Conference League','FA Cup','Carabao Cup']],['England',['Championship','League One','League Two']],['Scotland',['Scottish Premiership']],['Europe',['LaLiga','Serie A','Bundesliga']]];
 const CP_MORE=[['England',c=>/EFL|National League|FA Trophy/.test(c)],['Scotland',c=>/Scottish|Premier Sports Cup|SPFL/.test(c)],['International',c=>INTL.includes(c)],['Other',()=>true]];
-const CP_LABEL={International:"Int'l"};
+const CP_LABEL={International:'<span class="lsh">Int\'l</span><span class="llg">International</span>'};
 function compPanelHTML(all){const counts={},wc={};for(const m of DATA_ALL){if(isPast(m))continue;if(m.w)wc[m.c]=(wc[m.c]||0)+1;else counts[m.c]=(counts[m.c]||0)+1}
   const g=CP_GROUPS.map(([n,l])=>[n,l.filter(c=>counts[c])]);const used=new Set(CP_GROUPS.flatMap(x=>x[1]));const rest=Object.keys(counts).filter(c=>!used.has(c));
   if(all)for(const [name,f] of CP_MORE){const l=rest.filter(c=>!used.has(c)&&f(c)).sort((a,b)=>counts[b]-counts[a]);l.forEach(c=>used.add(c));if(!l.length)continue;const e=g.find(x=>x[0]===name);e?e[1].push(...l):g.push([name,l])}
