@@ -259,21 +259,23 @@ main>.month:first-child{margin-top:10px}
 .chips .chip{transition:background-color .15s,border-color .15s,color .15s}.chips.tight .chip{padding-left:6px;padding-right:6px}.chips.tight .chip[data-g="0"]{padding-left:10px;padding-right:10px}
 /* Phones: draw the arrow as a shape so it is the same size on every phone (font arrows vary a lot) */.chevs{display:none}@media not all and (hover:hover) and (pointer:fine){.chev{display:none}.chevs{display:inline-block;width:8px;height:6px;vertical-align:1px}}
 #compPanel{position:relative;margin:-3px 0 2px;padding:10px 12px;border:1px solid var(--line2);border-radius:14px;background:#fff;box-shadow:var(--shadow)}.myteams.await{box-shadow:0 0 0 2px var(--green),var(--shadow);transition:box-shadow .2s}
-#compPanel .cph{font:800 13px Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--ink,#0f172a);margin:0 36px 8px 0}
+#compPanel{overflow-y:auto;overscroll-behavior:contain}
+#compPanel .cph{display:flex;align-items:center;gap:8px;font:700 19px Outfit,'Outfit FbR','Outfit FbA',sans-serif;color:var(--ink,#0f172a);margin:0 36px 1px 0;line-height:1.2}
+#compPanel .cpi{width:20px;height:20px;flex:none}
+#compPanel .cps{font:500 13px Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--muted);margin:0 0 10px}
+#compPanel .csh{display:flex;align-items:center;gap:6px;font:700 14px Outfit,'Outfit FbR','Outfit FbA',sans-serif;color:#14532d;background:#eef7e9;border-radius:8px;padding:5px 10px;margin:0 0 8px}
+#compPanel .csh .cpi{width:17px;height:17px}
+#compPanel .cg+.csh,#compPanel .cg+.cpbig,#compPanel .cpbig+.csh{margin-top:12px}
+#compPanel .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:6px 5px;grid-auto-flow:row dense}
+#compPanel .cg button{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0;min-height:34px;font:700 13px Inter,'Inter FbR','Inter FbA',sans-serif;padding:6px 9px 6px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,#475569) 40%,#fff);background:#fff;color:var(--c,#334155);cursor:pointer;text-align:left}
+#compPanel .cg button .t{overflow:hidden;white-space:nowrap}
+#compPanel .cg button .n{flex:none;color:#4b5a51;font-weight:600;font-size:12.5px}
+#compPanel .cg button.w2{grid-column:span 2}#compPanel .cg button.w1{grid-column:1/-1}
+#compPanel .cpbig{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:36px;font:700 14px Inter,'Inter FbR','Inter FbA',sans-serif;color:#14532d;background:#fff;border:1.5px solid #14532d;border-radius:999px;cursor:pointer}
+#compPanel .cpbig .chv{width:12px;height:8px}
+#compPanel .cpbig:hover,#compPanel .cg button:hover{background:#f5faf3}
+@media (min-width:700px){#compPanel .cg{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
 #compPanel .x{position:absolute;top:2px;right:2px;width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}#compPanel .x:hover{background:#f1f4f1;color:var(--text)}#compPanel .x svg{width:14px;height:14px}
-#compPanel .cpl{display:flex;flex-wrap:wrap;gap:5px}
-#compPanel .cpg{display:grid;grid-template-columns:max-content 1fr}
-#compPanel .cpg>.top,#compPanel .cpm{grid-column:1/-1}
-#compPanel .cpg>.top{padding-bottom:8px}
-#compPanel .gl,#compPanel .cpg>.cpl:not(.top),#compPanel .cpm{border-top:1px solid #eef1ee;padding:7px 0}
-#compPanel .cpg>.cpl:not(.top){padding-left:7px}
-#compPanel .gl{font:800 9px Inter,'Inter FbR','Inter FbA',sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#15803d;line-height:30px;white-space:nowrap}
-#compPanel .gl.cpw{color:#5b2a86}
-#compPanel .gl .llg{display:none}@media (min-width:700px){#compPanel .gl .llg{display:inline}#compPanel .gl .lsh{display:none}}
-#compPanel .cpm{padding:8px 0}
-#compPanel button{font:700 13px Inter,'Inter FbR','Inter FbA',sans-serif;padding:6px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,#475569) 35%,#fff);background:#fff;color:var(--c,#334155);cursor:pointer;white-space:nowrap}
-#compPanel button .n{color:var(--muted);margin-left:4px}
-#compPanel button.more{border-style:dashed;color:var(--muted);display:block;width:100%;padding:7px 10px;text-align:center}
 .scv{cursor:pointer}
 .m.onair:not(.fav)::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:#16a34a}
 .tagrow{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:2}
