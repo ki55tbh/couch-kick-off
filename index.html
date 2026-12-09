@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="bc53b15bf1b5">
+<meta name="ck-build" content="87db071948be">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -271,8 +271,6 @@ main>.month:first-child{margin-top:10px}
 #compPanel button .n{color:var(--muted);margin-left:5px}
 #compPanel button.more{border-style:dashed;color:var(--muted)}
 #compPanel .cpw{margin:12px 36px 8px 0;padding-top:10px;border-top:1px solid var(--line2)}
-#compPanel .cpt{display:flex;align-items:center;gap:8px;margin-top:10px;font:600 13px Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--ink,#0f172a);cursor:pointer}
-#compPanel .cpt input{width:18px;height:18px;margin:0;accent-color:var(--green,#0a7a4b)}
 .scv{cursor:pointer}
 .m.onair:not(.fav)::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:#16a34a}
 .tagrow{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:2}
@@ -2477,10 +2475,10 @@ const GROUPS = [
   ['YouTube',m=>m.ch.some(c=>/YouTube/.test(c))],
 ];
 const CH_NAMES=GROUPS.slice(2).map(g=>g[0]); // channel/service filters (Free onwards)
-const st={q:'',comp:'',grp:0,chs:[],hidePast:true,big:false,conf:false,when:'all',favs:[],favComps:[],wom:false};
+const st={q:'',comp:'',grp:0,chs:[],hidePast:true,big:false,conf:false,when:'all',favs:[],favComps:[]};
 function load(){try{const s=JSON.parse(localStorage.getItem('fotv2')||'{}');
-  st.favs=Array.isArray(s.favs)?s.favs:[]; st.favComps=Array.isArray(s.favComps)?s.favComps.map(c=>c==='Nations League'?'UEFA Nations League':c):[];  st.big=!!s.big; st.hidePast=s.hidePast!==false; st.day=''; st.conf=!!s.conf; st.chs=Array.isArray(s.chs)?s.chs.filter(c=>CH_NAMES.includes(c)):[]; st.wom=!!s.wom;}catch(e){}}
-function save(){try{localStorage.setItem('fotv2',JSON.stringify({favs:st.favs,favComps:st.favComps,big:st.big,hidePast:st.hidePast,conf:st.conf,chs:st.chs,wom:st.wom}))}catch(e){}}
+  st.favs=Array.isArray(s.favs)?s.favs:[]; st.favComps=Array.isArray(s.favComps)?s.favComps.map(c=>c==='Nations League'?'UEFA Nations League':c):[];  st.big=!!s.big; st.hidePast=s.hidePast!==false; st.day=''; st.conf=!!s.conf; st.chs=Array.isArray(s.chs)?s.chs.filter(c=>CH_NAMES.includes(c)):[];}catch(e){}}
+function save(){try{localStorage.setItem('fotv2',JSON.stringify({favs:st.favs,favComps:st.favComps,big:st.big,hidePast:st.hidePast,conf:st.conf,chs:st.chs}))}catch(e){}}
 load();
 st.favs=st.favs.filter(t=>ALLTEAMS.includes(t));
 const POPULAR=['Premier League','Champions League','FA Cup','Carabao Cup','Europa League','Conference League','Championship','UEFA Nations League','Euro 2028 Qualifiers','Scottish Premiership','LaLiga','Serie A','Bundesliga','League One','League Two','EFL Trophy','National League','International Friendly','U21 Friendly','Scottish Championship','Scottish League One','NIFL Premiership','LaLiga2','Serie C','Brasileirão'];
@@ -2497,7 +2495,7 @@ function toggleComp(c){ st.favComps = isFavComp(c)? st.favComps.filter(x=>x!==c)
 function toggleFav(t){ st.favs = isFavTeam(t)? st.favs.filter(x=>x!==t) : [...st.favs,t]; save(); renderAll(); }
 // Women's games show in the main list only when the visitor has chosen them (Competitions panel), and always for
 // their favourite teams and competitions and inside a women's team or competition view. Men's football stays the default.
-function shownData(){data.length=0;for(const m of DATA_ALL)if(!m.w||st.wom||isFavTeam(m.h)||isFavTeam(m.a)||isFavComp(m.c)||st.comp===m.c||st.q===m.h||st.q===m.a)data.push(m)}
+function shownData(){data.length=0;for(const m of DATA_ALL)if(!m.w||isFavTeam(m.h)||isFavTeam(m.a)||isFavComp(m.c)||st.comp===m.c||st.q===m.h||st.q===m.a)data.push(m)}
 shownData();
 
 // ---------- UI wiring ----------
@@ -2532,10 +2530,9 @@ function compPanelHTML(all){const counts={},wc={};for(const m of DATA_ALL){if(is
   return `<button type="button" class="x" id="compClose" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="cph">Show games for a competition</div><div class="cpl">${show.map(c=>`<button type="button" data-cv="${esc(c)}"${COMPCOL[c]?` style="--c:${COMPCOL[c]}"`:''}>${esc(c)}<span class="n">${counts[c]}</span></button>`).join('')}${!all&&rest.length?`<button type="button" class="more" data-cpmore="1">More ▾</button>`:''}</div>${womenGroupHTML(wc)}`}
 // Women's group at the foot of the Competitions panel: a button per women's competition (opens its games, like the
 // others) and one remembered choice, off by default, to include women's games in the main list
-function womenGroupHTML(wc){const cs=WCOMPS.filter(c=>wc[c]);if(!cs.length)return '';return `<div class="cph cpw">Women's</div><div class="cpl">${cs.map(c=>`<button type="button" data-cv="${esc(c)}"${COMPCOL[c]?` style="--c:${COMPCOL[c]}"`:''}>${esc(c)}<span class="n">${wc[c]}</span></button>`).join('')}</div><label class="cpt"><input type="checkbox" data-wom${st.wom?' checked':''}> Show women's games in the main list</label>`}
+function womenGroupHTML(wc){const cs=WCOMPS.filter(c=>wc[c]);if(!cs.length)return '';return `<div class="cph cpw">Women's</div><div class="cpl">${cs.map(c=>`<button type="button" data-cv="${esc(c)}"${COMPCOL[c]?` style="--c:${COMPCOL[c]}"`:''}>${esc(c)}<span class="n">${wc[c]}</span></button>`).join('')}</div>`}
 function toggleCompPanel(force){const p=$('compPanel'),open=force!==undefined?force:p.hidden;if(open)p.innerHTML=compPanelHTML(false);p.hidden=!open;$('compBtn').setAttribute('aria-expanded',String(open));$('compBtn').innerHTML=compBtnHTML(open)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-cpmore]'))$('compPanel').innerHTML=compPanelHTML(true)});
-$('compPanel').addEventListener('change',e=>{const b=e.target.closest('[data-wom]');if(!b)return;st.wom=b.checked;save();renderAll()});
 document.addEventListener('click',e=>{if(e.target.closest('#compClose')){toggleCompPanel(false);$('compBtn').focus({preventScroll:true})}});
 // Escape closes the Competitions or Channels panel and puts focus back on its button
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const cp=$('compPanel'),hp=$('chPanel');
