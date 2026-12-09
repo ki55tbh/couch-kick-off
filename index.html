@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="0dea43799729">
+<meta name="ck-build" content="9cd816b1429d">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -183,7 +183,7 @@ a.bl{text-decoration:none;display:inline-flex}.ext{font-size:9px;margin-left:4px
 .day-c.wk{min-width:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--lime-soft);border-color:#c9eea3}
 .day-c.wk .dw{color:var(--green-d)}.day-c.wk .dn{font-size:15px}
 .day-c.wk.on{background:var(--ink);border-color:var(--ink)}
-.day-c.all{min-width:56px;display:flex;align-items:center;justify-content:center;font-family:Outfit,'Outfit FbR','Outfit FbA',Inter,'Inter FbR','Inter FbA',sans-serif;font-weight:700;font-size:15px}
+.day-c.all .alld{font-size:12px;font-weight:600;font-family:Inter,'Inter FbR','Inter FbA',sans-serif;opacity:.85;margin-top:3px}.day-c.all{min-width:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-family:Outfit,'Outfit FbR','Outfit FbA',Inter,'Inter FbR','Inter FbA',sans-serif;font-weight:700;font-size:15px}
 .day-c.on{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 6px 16px rgba(14,26,19,.18)}
 section.day{}
 .lazy-end{height:1px}
@@ -2808,7 +2808,7 @@ function render(){
   const wkCount=wk.reduce((n,d)=>n+(dayCounts[d]||0),0);
   if(st.day&&st.day!=='weekend'&&!dayCounts[st.day])st.day='';
   let lastM='';
-  $('days').innerHTML=`<button class="day-c all${st.day?'':' on'}" data-day="">All</button>`+(wkCount?`<button class="day-c wk${st.day==='weekend'?' on':''}" data-day="weekend"><span class="dw">This</span><span class="dn">weekend</span><span class="dc">${wkCount} game${wkCount>1?'s':''}</span></button>`:'')+Object.keys(dayCounts).filter(d=>d!=='TBC').map(d=>{
+  $('days').innerHTML=`<button class="day-c all${st.day?'':' on'}" data-day="">All<span class="alld">dates</span></button>`+(wkCount?`<button class="day-c wk${st.day==='weekend'?' on':''}" data-day="weekend"><span class="dw">This</span><span class="dn">weekend</span><span class="dc">${wkCount} game${wkCount>1?'s':''}</span></button>`:'')+Object.keys(dayCounts).filter(d=>d!=='TBC').map(d=>{
     const dt=new Date(d+'T12:00:00Z'), m=dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'});
     const ms=m!==lastM&&lastM?' mstart':''; lastM=m;
     const w=d===today?'Today':dt.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'});
