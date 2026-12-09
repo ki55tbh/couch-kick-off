@@ -330,7 +330,7 @@ function page(team, slug) {
 ${style}
 <style>
 .tp{max-width:720px;margin:0 auto;padding:0 14px 40px}
-.tlogo{display:block;max-width:300px;margin:12px auto 4px}.tlogo img{width:100%;height:auto;display:block}
+.tlogo{display:block;max-width:300px;margin:12px auto 4px}.tlogo img{width:100%;height:auto;display:block}.tlogo img.xmas{width:95.4%;margin:0 auto}
 .crumb{font-size:12.5px;color:var(--muted);margin:10px 2px 6px}.crumb a{color:var(--green);font-weight:700;text-decoration:none}
 .th1{font-family:Outfit,'Outfit FbR','Outfit FbA',Inter,'Inter FbR','Inter FbA',sans-serif;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.015em;margin:4px 2px 8px}
 .lead{margin:0 2px 14px;color:var(--text)}.lead small{display:block;color:var(--muted);margin-top:4px}
@@ -350,7 +350,7 @@ ${style}
 </head>
 <body>
 <main class="tp">
-<a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"><script>if(Date.now()<Date.parse('2027-01-03T00:00:00Z')){var i=document.currentScript.previousElementSibling;i.src='/logo-xmas.webp';i.height=372}</script></a>
+<a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"><script>if(Date.now()<Date.parse('2027-01-03T00:00:00Z')){var i=document.currentScript.previousElementSibling;i.src='/logo-xmas.webp';i.height=372;i.classList.add('xmas')}</script></a>
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(team)}${tsh.btn}</nav>
 ${/ Women$/.test(team) || LEAGUE_OF[team] === "Women's Super League" ? womenH1(team) : `<h1 class="th1"><span${tStyle(team)}>${esc(team)}</span> on TV</h1>`}
 <p class="lead">${leadText(team, list)}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
@@ -462,7 +462,7 @@ function listPage({ slug, title, h1, h1c, desc, lead, crumb, list, showComp, sha
 ${style}
 <style>
 .tp{max-width:720px;margin:0 auto;padding:0 14px 40px}
-.tlogo{display:block;max-width:300px;margin:12px auto 4px}.tlogo img{width:100%;height:auto;display:block}
+.tlogo{display:block;max-width:300px;margin:12px auto 4px}.tlogo img{width:100%;height:auto;display:block}.tlogo img.xmas{width:95.4%;margin:0 auto}
 .crumb{font-size:12.5px;color:var(--muted);margin:10px 2px 6px}.crumb a{color:var(--green);font-weight:700;text-decoration:none}
 .th1{font-family:Outfit,'Outfit FbR','Outfit FbA',Inter,'Inter FbR','Inter FbA',sans-serif;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.015em;margin:4px 2px 8px}
 .lead{margin:0 2px 14px;color:var(--text)}.lead small{display:block;color:var(--muted);margin-top:4px}
@@ -478,7 +478,7 @@ ${style}
 </head>
 <body>
 <main class="tp">
-<a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"><script>if(Date.now()<Date.parse('2027-01-03T00:00:00Z')){var i=document.currentScript.previousElementSibling;i.src='/logo-xmas.webp';i.height=372}</script></a>
+<a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"><script>if(Date.now()<Date.parse('2027-01-03T00:00:00Z')){var i=document.currentScript.previousElementSibling;i.src='/logo-xmas.webp';i.height=372;i.classList.add('xmas')}</script></a>
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(crumb)}${sh.btn}</nav>
 <h1 class="th1">${h1c ? `<span${cStyle(h1c)}>${esc(h1c)}</span>${esc(h1.slice(h1c.length))}` : esc(h1)}</h1>
 <p class="lead">${lead}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
