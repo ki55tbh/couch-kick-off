@@ -263,11 +263,18 @@ main>.month:first-child{margin-top:10px}
 #compPanel{position:relative;margin:-3px 0 2px;padding:10px 12px;border:1px solid var(--line2);border-radius:14px;background:#fff;box-shadow:var(--shadow)}.myteams.await{box-shadow:0 0 0 2px var(--green),var(--shadow);transition:box-shadow .2s}
 #compPanel .cph{font:800 13px Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--ink,#0f172a);margin:0 36px 8px 0}
 #compPanel .x{position:absolute;top:2px;right:2px;width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}#compPanel .x:hover{background:#f1f4f1;color:var(--text)}#compPanel .x svg{width:14px;height:14px}
-#compPanel .cpl{display:flex;flex-wrap:wrap;gap:6px}
-#compPanel button{font:700 13px Inter,'Inter FbR','Inter FbA',sans-serif;padding:6px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,#475569) 35%,#fff);background:#fff;color:var(--c,#334155);cursor:pointer;white-space:nowrap}
-#compPanel button .n{color:var(--muted);margin-left:5px}
-#compPanel button.more{border-style:dashed;color:var(--muted)}
-#compPanel .cpw{margin:12px 36px 8px 0;padding-top:10px;border-top:1px solid var(--line2)}
+#compPanel .cpl{display:flex;flex-wrap:wrap;gap:5px}
+#compPanel .cpg{display:grid;grid-template-columns:max-content 1fr}
+#compPanel .cpg>.top,#compPanel .cpm{grid-column:1/-1}
+#compPanel .cpg>.top{padding-bottom:8px}
+#compPanel .gl,#compPanel .cpg>.cpl:not(.top),#compPanel .cpm{border-top:1px solid #eef1ee;padding:7px 0}
+#compPanel .cpg>.cpl:not(.top){padding-left:7px}
+#compPanel .gl{font:800 9px Inter,'Inter FbR','Inter FbA',sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#15803d;line-height:30px;white-space:nowrap}
+#compPanel .gl.cpw{color:#5b2a86}
+#compPanel .cpm{padding:8px 0}
+#compPanel button{font:700 13px Inter,'Inter FbR','Inter FbA',sans-serif;padding:6px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,#475569) 35%,#fff);background:#fff;color:var(--c,#334155);cursor:pointer;white-space:nowrap}
+#compPanel button .n{color:var(--muted);margin-left:4px}
+#compPanel button.more{border-style:dashed;color:var(--muted);display:block;width:100%;padding:7px 10px;text-align:center}
 .scv{cursor:pointer}
 .m.onair:not(.fav)::before{content:"";position:absolute;left:-1px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:#16a34a}
 .tagrow{position:absolute;top:12px;right:12px;display:flex;gap:6px;z-index:2}
