@@ -130,7 +130,7 @@ label.tog{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:
 @media(min-width:521px){.optrow .opts{flex:0 1 auto}.optrow{gap:22px;justify-content:center}.optrow .reset{margin-left:0}}
 .opts{display:flex;flex-wrap:wrap;gap:6px 14px;flex:1;min-width:0}
 .opts label.tog{white-space:nowrap}
-@media(max-width:520px){.opts{gap:6px 10px;justify-content:flex-start}.opts label.tog{font-size:12.6px;gap:4px;letter-spacing:-.015em}.opts input[type=checkbox]{width:15px;height:15px;margin:0}.reset{padding:6px 9px}.optrow{gap:10px}.optrow .opts{flex:0 1 auto}.optrow .reset{margin-left:0}}
+@media(max-width:520px){.opts{gap:6px 10px;justify-content:flex-start}.opts label.tog{font-size:12.6px;gap:4px;letter-spacing:-.015em}.opts input[type=checkbox]{width:15px;height:15px;margin:0}.reset{padding:6px 9px}.optrow{gap:10px;justify-content:center}.optrow .opts{flex:0 1 auto}.optrow .reset{margin-left:0}}
 
 .days{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;scroll-snap-type:x proximity}
 .days::-webkit-scrollbar{display:none}
@@ -260,7 +260,7 @@ main>.month:first-child{margin-top:10px}
 #chPanel .x{position:absolute;top:2px;right:2px;width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer}#chPanel .x:hover{background:#f1f4f1;color:var(--text)}#chPanel .x svg{width:14px;height:14px}
 /* Phones: shorter labels so All, Favourites, Comps and Channels fit on one row */
 .lbl-ph{display:none}@media (hover:none) and (max-width:440px),(pointer:coarse) and (max-width:440px){.lbl-ph{display:inline}.lbl-dt{display:none}}
-@media not all and (hover:hover) and (pointer:fine){.chips{flex-wrap:wrap;overflow:visible;gap:6px 5px}}
+@media not all and (hover:hover) and (pointer:fine){.chips{flex-wrap:wrap;overflow:visible;gap:6px 5px;justify-content:center}}
 @media (hover:none) and (max-width:440px),(pointer:coarse) and (max-width:440px){.chips .chip{padding:7px 9px;font-size:12.5px}.chips .chip[data-g="0"]{padding:7px 14px}}
 .cshort{display:none}.chips.short .cfull{display:none}.chips.short .cshort{display:inline}
 .chips .chip{transition:background-color .15s,border-color .15s,color .15s}.chips.tight .chip{padding-left:6px;padding-right:6px}.chips.tight .chip[data-g="0"]{padding-left:10px;padding-right:10px}
