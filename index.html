@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="5f9619ccee72">
+<meta name="ck-build" content="8f356ff89066">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -848,7 +848,7 @@ const RAW = `
 2027-05-30 TBC|Getafe|Barcelona|LL|PS?|Matchday 38, the weekend of 29 to 30 May. Exact day and kick-off not set yet. Premier Sports, or Disney+ for its one Saturday night game
 2027-05-30 TBC|Osasuna|Valencia|LL|PS?|Matchday 38, the weekend of 29 to 30 May. Exact day and kick-off not set yet. Premier Sports, or Disney+ for its one Saturday night game
 2026-12-20 18:30|Schalke 04|Borussia Mönchengladbach|BL|PPV|Prime Video pay-per-view (every Sunday game)
-2026-12-18 19:30|Bayern Munich|Werder Bremen|BL|BBC iPlayer|Free on BBC iPlayer. Some Friday games are also streamed live on YouTube by Overlap Daily, Jamie Vardy's channel or the Bundesliga's own channel; which ones isn't announced yet
+2026-12-18 19:30|Bayern Munich|Werder Bremen|BL|BBC iPlayer|May also be free on YouTube
 2026-12-19 14:30|Elversberg|Hamburg|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2026-12-19 14:30|Bayer Leverkusen|Eintracht Frankfurt|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2026-12-20 14:30|Freiburg|Stuttgart|BL|PPV|Prime Video pay-per-view (every Sunday game)
@@ -862,7 +862,7 @@ const RAW = `
 2027-01-09 14:30|Eintracht Frankfurt|Schalke 04|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2027-01-09 14:30|Hoffenheim|Elversberg|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2027-01-09 17:30|Borussia Mönchengladbach|Bayern Munich|BL|Sky Sports Main Event,Sky Sports Football,Sky Sports Ultra HDR,NOW|Sky's Saturday 'top match'
-2027-01-08 19:30|Borussia Dortmund|Mainz|BL|BBC iPlayer|Free on BBC iPlayer. Some Friday games are also streamed live on YouTube by Overlap Daily, Jamie Vardy's channel or the Bundesliga's own channel; which ones isn't announced yet
+2027-01-08 19:30|Borussia Dortmund|Mainz|BL|BBC iPlayer|May also be free on YouTube
 2027-01-10 14:30|Werder Bremen|Union Berlin|BL|PPV|Prime Video pay-per-view (every Sunday game)
 2027-01-09 14:30|Paderborn|RB Leipzig|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2027-01-12 19:30|Mainz|Hoffenheim|BL|TBC|Midweek round: no UK broadcaster has named this game yet
@@ -879,11 +879,11 @@ const RAW = `
 2027-01-16 14:30|Paderborn|Cologne|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2027-01-16 14:30|Hoffenheim|RB Leipzig|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2027-01-17 16:30|Bayer Leverkusen|Schalke 04|BL|PPV|Prime Video pay-per-view (every Sunday game)
-2027-01-15 19:30|Stuttgart|Mainz|BL|BBC iPlayer|Free on BBC iPlayer. Some Friday games are also streamed live on YouTube by Overlap Daily, Jamie Vardy's channel or the Bundesliga's own channel; which ones isn't announced yet
+2027-01-15 19:30|Stuttgart|Mainz|BL|BBC iPlayer|May also be free on YouTube
 2027-01-16 14:30|Hamburg|Augsburg|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2027-01-16 14:30|Borussia Mönchengladbach|Union Berlin|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2027-01-16 14:30|Borussia Dortmund|Freiburg|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
-2027-01-22 19:30|Werder Bremen|Freiburg|BL|BBC iPlayer|Free on BBC iPlayer. Some Friday games are also streamed live on YouTube by Overlap Daily, Jamie Vardy's channel or the Bundesliga's own channel; which ones isn't announced yet
+2027-01-22 19:30|Werder Bremen|Freiburg|BL|BBC iPlayer|May also be free on YouTube
 2027-01-23 17:30|Hamburg|Borussia Dortmund|BL|Sky Sports Football,NOW|Sky's Saturday 'top match'
 2027-01-23 14:30|Paderborn|Mainz|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2027-01-23 14:30|Schalke 04|Augsburg|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
@@ -1244,7 +1244,7 @@ const RAW = `
 2026-11-29 14:30|Freiburg|RB Leipzig|BL|PPV|Prime Video pay-per-view (every Sunday game)
 2026-11-29 16:30|Hoffenheim|Augsburg|BL|PPV|Prime Video pay-per-view (every Sunday game)
 2026-11-29 18:30|Borussia Dortmund|Bayer Leverkusen|BL|PPV|Prime Video pay-per-view (every Sunday game)
-2026-12-04 19:30|Bayern Munich|Paderborn|BL|BBC iPlayer|Free on BBC iPlayer. Some Friday games are also streamed live on YouTube by Overlap Daily, Jamie Vardy's channel or the Bundesliga's own channel; which ones isn't announced yet
+2026-12-04 19:30|Bayern Munich|Paderborn|BL|BBC iPlayer|May also be free on YouTube
 2026-12-05 14:30|Union Berlin|Hamburg|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2026-12-05 14:30|Augsburg|Cologne|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2026-12-05 14:30|Freiburg|Hoffenheim|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
@@ -2514,7 +2514,7 @@ const BRAND=[
   [/NIFL/,'#00295f','#fff'],
   [/SPFL/,'#1c2b5a','#fff'],
 ];
-function expStyle(c){const b=BRAND.find(x=>x[0].test(c));let col=b?(/^#/.test(b[1])&&b[1]!=='#fff'?b[1]:(b[3]||'#4b5a52')):'#4b5a52';if(b&&/^#[0-9a-f]{6}$/i.test(col)&&(h=>{const v=[1,3,5].map(i=>{const c=parseInt(h.substr(i,2),16)/255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)});return 1.05/(.2126*v[0]+.7152*v[1]+.0722*v[2]+.05)<4.5})(col))col=b[2];return `background:#fff;color:${col};border-color:${b&&(b[3]||b[1])||col}`}
+function expStyle(c){const b=BRAND.find(x=>x[0].test(c));let col=b?(/^#/.test(b[1])&&b[1]!=='#fff'?b[1]:(b[3]||'#4b5a52')):'#4b5a52';const low=h=>/^#[0-9a-f]{6}$/i.test(h)&&(()=>{const v=[1,3,5].map(i=>{const c=parseInt(h.substr(i,2),16)/255;return c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4)});return 1.05/(.2126*v[0]+.7152*v[1]+.0722*v[2]+.05)<4.5})()||/^#fff(fff)?$/i.test(h);if(b&&low(col)){const t=b[2];if(t&&!low(t))col=t;else{let[r,g,u]=[1,3,5].map(i=>parseInt(col.substr(i,2),16));for(let i=0;i<40&&low(col);i++){r*=.95;g*=.95;u*=.95;col='#'+[r,g,u].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('')}}}return `background:#fff;color:${col};border-color:${b&&(b[3]||b[1])||col}`}
 function brandStyle(c){const b=BRAND.find(x=>x[0].test(c));return b?`background:${b[1]};color:${b[2]};border-color:${b[3]||b[1]}`:''}
 function cls(c){
   if(/Sky|NOW/.test(c))return'sky'; if(/TNT|HBO/.test(c))return'tnt'; if(/BBC/.test(c))return'bbc';
