@@ -12,7 +12,7 @@ X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:birmingham-city-women-liverpool-women-women-s-super-league@couchkickoff
  .co.uk
-DTSTAMP:20261209T094400Z
+DTSTAMP:20261210T094300Z
 DTSTART:20261213T140000Z
 DTEND:20261213T160000Z
 SUMMARY:Birmingham City Women v Liverpool Women · Sky Sports Mix
@@ -31,7 +31,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:west-ham-united-women-birmingham-city-women-women-s-super-league@couchk
  ickoff.co.uk
-DTSTAMP:20261209T094400Z
+DTSTAMP:20261210T094300Z
 DTSTART:20261220T140000Z
 DTEND:20261220T160000Z
 SUMMARY:West Ham United Women v Birmingham City Women · Sky Sports+

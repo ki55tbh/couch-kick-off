@@ -435,23 +435,45 @@ footer ul{margin:0;padding-left:18px}
 <footer>
   <!-- TODAYTV -->
   <h3 id="today">On UK TV today</h3>
-  <p>Wednesday, 9 December 2026. 15 televised matches, kick-off times UK time:</p>
+  <p>Thursday, 10 December 2026. 37 televised matches, kick-off times UK time:</p>
   <ul class="todaylist">
-    <li><b>17:45</b> Real Betis v Como (Champions League): TNT Sports 3</li>
-    <li><b>17:45</b> Slovan Bratislava v Shakhtar Donetsk (Champions League): TNT Sports 10</li>
-    <li><b>19:00</b> Plymouth Argyle v Peterborough United (EFL Trophy): Sky Sports+</li>
-    <li><b>19:00</b> Rayo Vallecano v Athletic Club (LaLiga): Premier Sports 1 (expected)</li>
-    <li><b>19:45</b> Derby County v Bristol City (Championship): Sky Sports+</li>
-    <li><b>19:45</b> Lincoln City v Stoke City (Championship): Sky Sports+</li>
-    <li><b>19:45</b> Preston North End v Portsmouth (Championship): Sky Sports+</li>
-    <li><b>20:00</b> Arsenal v Real Madrid (Champions League): TNT Sports 1, TNT Sports Ultimate</li>
-    <li><b>20:00</b> Liverpool v Porto (Champions League): TNT Sports 2</li>
-    <li><b>20:00</b> Borussia Dortmund v Inter (Champions League): TNT Sports 5</li>
-    <li><b>20:00</b> LASK v Fenerbahçe (Champions League): TNT Sports 9</li>
-    <li><b>20:00</b> Lens v Bodø/Glimt (Champions League): TNT Sports 8</li>
-    <li><b>20:00</b> PSV Eindhoven v Atlético Madrid (Champions League): TNT Sports 6</li>
-    <li><b>20:00</b> Stuttgart v Lille (Champions League): TNT Sports 7</li>
-    <li><b>20:00</b> Southampton v Burnley (Championship): Sky Sports Main Event, Sky Sports Football, Sky Sports Ultra HDR</li>
+    <li><b>15:30</b> Kairat Almaty v Universitatea Craiova (Conference League): TNT Sports 5</li>
+    <li><b>17:45</b> Anderlecht v Hoffenheim (Europa League): TNT Sports 8</li>
+    <li><b>17:45</b> Ararat-Armenia v NEC Nijmegen (Europa League): HBO Max</li>
+    <li><b>17:45</b> AZ Alkmaar v Sturm Graz (Europa League): HBO Max</li>
+    <li><b>17:45</b> Celje v Olympiacos (Europa League): HBO Max</li>
+    <li><b>17:45</b> Marseille v Celta Vigo (Europa League): TNT Sports 7</li>
+    <li><b>17:45</b> Omonia Nicosia v Celtic (Europa League): TNT Sports 4</li>
+    <li><b>17:45</b> Jagiellonia Białystok v Crystal Palace (Europa League): TNT Sports 1</li>
+    <li><b>17:45</b> Rennes v Dinamo Zagreb (Europa League): TNT Sports 9</li>
+    <li><b>17:45</b> Hapoel Be'er Sheva v Juventus (Europa League): TNT Sports 6</li>
+    <li><b>17:45</b> Copenhagen v Lugano (Conference League): HBO Max</li>
+    <li><b>17:45</b> Iberia Tbilisi v Red Star Belgrade (Conference League): HBO Max</li>
+    <li><b>17:45</b> Getafe v Inter Escaldes (Conference League): HBO Max</li>
+    <li><b>17:45</b> KuPS v CSKA Sofia (Conference League): HBO Max</li>
+    <li><b>17:45</b> Lincoln Red Imps v Midtjylland (Conference League): HBO Max</li>
+    <li><b>17:45</b> Riga v Atalanta (Conference League): TNT Sports 10</li>
+    <li><b>17:45</b> Freiburg v Panathinaikos (Conference League): HBO Max</li>
+    <li><b>17:45</b> Brann v Braga (Conference League): HBO Max</li>
+    <li><b>17:45</b> Trabzonspor v Jablonec (Conference League): HBO Max</li>
+    <li><b>20:00</b> Benfica v OFI Crete (Europa League): TNT Sports 9</li>
+    <li><b>20:00</b> Bayer Leverkusen v Beşiktaş (Europa League): TNT Sports 6</li>
+    <li><b>20:00</b> Bournemouth v Viktoria Plzeň (Europa League): TNT Sports 1</li>
+    <li><b>20:00</b> Lech Poznań v Ferencváros (Europa League): HBO Max</li>
+    <li><b>20:00</b> Levski Sofia v Lillestrøm (Europa League): HBO Max</li>
+    <li><b>20:00</b> Lyon v Union Saint-Gilloise (Europa League): TNT Sports 7</li>
+    <li><b>20:00</b> AC Milan v Sunderland (Europa League): TNT Sports 2</li>
+    <li><b>20:00</b> Real Sociedad v Torreense (Europa League): TNT Sports 8</li>
+    <li><b>20:00</b> RB Salzburg v Sparta Prague (Europa League): HBO Max</li>
+    <li><b>20:00</b> Brighton v Monaco (Conference League): TNT Sports 3</li>
+    <li><b>20:00</b> Hearts v Borac Banja Luka (Conference League): TNT Sports 4</li>
+    <li><b>20:00</b> Leicester City v Sheffield Wednesday (League One): Sky Sports Main Event, Sky Sports Football, Sky Sports Ultra HDR</li>
+    <li><b>20:00</b> Aarhus v Twente (Conference League): HBO Max</li>
+    <li><b>20:00</b> Egnatia v Kauno Žalgiris (Conference League): HBO Max</li>
+    <li><b>20:00</b> Hajduk Split v Nordsjælland (Conference League): HBO Max</li>
+    <li><b>20:00</b> Mjällby v Pafos (Conference League): HBO Max</li>
+    <li><b>20:00</b> Sint-Truiden v Ajax (Conference League): TNT Sports 10</li>
+    <li><b>20:00</b> Thun v Gent (Conference League): HBO Max</li>
   </ul>
   <!-- /TODAYTV -->
   <!-- TEAMPAGES -->
@@ -534,7 +556,7 @@ const CARD_COMP = {'Champions League':'UEFA Champions League','Europa League':'U
 const PRIME_NOTE = "Prime Video shows one Tuesday game a week; its UK pick isn't confirmed";
 // date time | home | away | comp | channels | note
 // Updated by the scheduled task on every run. status: 'ok' or 'failed'.
-const UPDATED = {last_ok:'2026-12-09T09:44', last_attempt:'2026-12-09T09:44', status:'ok', summary:'Daily update 9 Dec: 1 new televised fixture (Mansfield v Leyton Orient on Sky Sports+), 1 expected (Lincoln v Norwich on Sky Sports+), 1 exact channel (Peterborough v Wycombe on Sky Sports Main Event and Sky Sports Football), 28 Euro 2028 qualifiers added for Scotland, Northern Ireland, Wales and Republic of Ireland with UEFA dates and kick-offs (channels TBC), no kick-off changes', changes:{"d":"2026-12-09","n":{"added":2,"confirmed":0,"exact":1,"channels":0,"times":0,"moved":0,"notv":0},"l":[["Lincoln City v Norwich City","added, on Sky Sports+ and NOW","2026-12-13","14:00"],["Mansfield Town v Leyton Orient","added, on Sky Sports+ and NOW","2026-12-22","19:45"],["Peterborough United v Wycombe Wanderers","exact channel: Sky Sports Main Event and Sky Sports Football","2026-12-26","15:00"]],"more":0}};
+const UPDATED = {last_ok:'2026-12-10T09:43', last_attempt:'2026-12-10T09:43', status:'ok', summary:'Daily update 10 Dec: no new televised fixtures, 5 LaLiga games for 20 and 21 Dec now listed on Premier Sports 1 (still expected), no kick-off changes; today to Saturday checked against Sky and FotMob', changes:{"d":"2026-12-10","n":{"added":0,"confirmed":0,"exact":5,"channels":0,"times":0,"moved":0,"notv":0},"l":[["Rayo Vallecano v Málaga","exact channel: Premier Sports 1","2026-12-20","13:00"],["Celta Vigo v Atlético Madrid","exact channel: Premier Sports 1","2026-12-20","15:15"],["Alavés v Elche","exact channel: Premier Sports 1","2026-12-20","17:30"],["Deportivo La Coruña v Real Madrid","exact channel: Premier Sports 1","2026-12-20","20:00"],["Athletic Club v Real Betis","exact channel: Premier Sports 1","2026-12-21","20:00"]],"more":0}};
 // Weekly accuracy audit history, written by the Monday audit task (not shown on the page). Newest last.
 // Each entry: {week:'YYYY-MM-DD', checked:N, correct:N, incorrect:N, unverified:N, fixed:N}
 const AUDITS = [{week:'2026-11-16', checked:81, correct:46, incorrect:2, unverified:33, missing:0, fixed:2, expected:0, promoted:0, bcast_confirmed:36}, {week:'2026-11-23', method:2, f_checked:120, f_correct:120, f_incorrect:0, f_unverified:0, b_checked:120, b_correct:79, b_partial:13, b_incorrect:0, b_unverified:28, missing:20, completeness:'partial', fixed:0, expected:0, promoted:0, ppv_exceptions:3, listed:112, note:'Revised 23 Nov after review of the original report (ChatGPT recheck, confirmed by Gareth): 13 of the 41 unverified broadcasts were PARTIAL (7 Sky Sports Ultra HDR not confirmed, 6 additional TNT Sports channels or Ultimate not confirmed), 28 UNVERIFIED. 16 Conference League games streamed only on HBO Max were missing and added (BLANKET basis: hbomax.com/gb/en/sports/football). Completeness before fixes 112/132 (84.8%), 132/132 after all 20 additions; still PARTIAL because some broadcaster schedules could not be checked'}, {week:'2026-11-30', method:2, f_checked:92, f_correct:90, f_incorrect:1, f_unverified:1, b_checked:92, b_correct:48, b_partial:6, b_incorrect:5, b_unverified:33, b_blanket:11, missing:0, completeness:'partial', fixed:6, expected:3, promoted:0, ppv_exceptions:2}, {week:'2026-12-07', method:2, f_checked:119, f_correct:119, f_incorrect:0, f_unverified:0, b_checked:119, b_correct:68, b_partial:25, b_incorrect:1, b_unverified:25, b_blanket:49, missing:13, completeness:'partial', fixed:1, expected:11, promoted:2, ppv_exceptions:3}];
@@ -605,15 +627,15 @@ const RAW = `
 2026-12-12 20:00|Real Betis|Racing Santander|LL|DIS?|Saturday night game, which Disney+ shows exclusively (not on Premier Sports)
 2026-12-13 17:30|Real Sociedad|Getafe|LL|Premier Sports 1?
 2026-12-13 13:00|Atlético Madrid|Valencia|LL|LaLigaTV?
-2026-12-21 20:00|Athletic Club|Real Betis|LL|PS?
+2026-12-21 20:00|Athletic Club|Real Betis|LL|Premier Sports 1?
 2026-12-20 17:30|Getafe|Levante|LL|PS?
-2026-12-20 17:30|Alavés|Elche|LL|PS?
+2026-12-20 17:30|Alavés|Elche|LL|Premier Sports 1?
 2026-12-19 15:15|Valencia|Espanyol|LL|NOTV|Saturday 3pm blackout, so it won't be shown live in the UK
 2026-12-19 17:30|Osasuna|Villarreal|LL|PS?
 2026-12-19 20:00|Barcelona|Real Sociedad|LL|DIS?|Saturday night game, which Disney+ shows exclusively (not on Premier Sports)
-2026-12-20 15:15|Celta Vigo|Atlético Madrid|LL|PS?
-2026-12-20 13:00|Rayo Vallecano|Málaga|LL|PS?
-2026-12-20 20:00|Deportivo La Coruña|Real Madrid|LL|PS?
+2026-12-20 15:15|Celta Vigo|Atlético Madrid|LL|Premier Sports 1?
+2026-12-20 13:00|Rayo Vallecano|Málaga|LL|Premier Sports 1?
+2026-12-20 20:00|Deportivo La Coruña|Real Madrid|LL|Premier Sports 1?
 2026-12-19 13:00|Sevilla|Racing Santander|LL|PS?
 2027-01-03 TBC|Real Madrid|Getafe|LL|PS?|Matchday 18, the weekend of 2 to 3 Jan. Exact day and kick-off not set yet. Premier Sports, or Disney+ for its one Saturday night game
 2027-01-03 TBC|Real Sociedad|Osasuna|LL|PS?|Matchday 18, the weekend of 2 to 3 Jan. Exact day and kick-off not set yet. Premier Sports, or Disney+ for its one Saturday night game
