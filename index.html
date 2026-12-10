@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="375f1388b6a6">
+<meta name="ck-build" content="5f9619ccee72">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2588,8 +2588,8 @@ $('chPanel').addEventListener('click',e=>{if(e.target.closest('[data-chclear]'))
 // Competitions panel (9 Dec 2026, two-column design from Gareth's ChatGPT mock-up): Popular competitions in a
 // two-column grid (name left, count right), a full-width More control, Other competitions when expanded, then
 // Women's football. A name too long for half a row takes the full row (cpFit), so text never shrinks.
-const CP_POPULAR=['Premier League','Champions League','Europa League','Conference League','FA Cup','Carabao Cup','Championship','League One','League Two','Scottish Premiership','LaLiga','Serie A','Bundesliga'];
-const CP_ORDER=['LaLiga','Serie A','Bundesliga','Copa del Rey','UEFA Nations League','Euro 2028 Qualifiers','International Friendly','EFL Trophy'];
+const CP_POPULAR=['Premier League','Champions League','Europa League','Conference League','FA Cup','Carabao Cup','Championship','League One','League Two','Scottish Premiership','LaLiga','Serie A','Bundesliga','Copa del Rey'];
+const CP_ORDER=['LaLiga','Serie A','Bundesliga','UEFA Nations League','Euro 2028 Qualifiers','International Friendly','EFL Trophy'];
 const CP_TROPHY='<svg class="cpi" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e0a400" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1.2 1.8A6 6 0 0 1 7 8.5V7zm10 0v1.5c0 .5 0 .9-.2 1.3A2 2 0 0 0 18 8V7h-1zM7 20h10v2H7z"/></svg>';
 const CP_FEMALE='<svg class="cpi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#14532d" stroke-width="2.2" stroke-linecap="round" d="M12 14.5a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 0V21m-3-3h6"/></svg>';
 function compPanelHTML(all){const counts={},wc={};for(const m of DATA_ALL){if(isPast(m))continue;if(m.w)wc[m.c]=(wc[m.c]||0)+1;else counts[m.c]=(counts[m.c]||0)+1}
