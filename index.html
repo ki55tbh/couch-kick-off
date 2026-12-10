@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="31b297f2b9b8">
+<meta name="ck-build" content="9a41c733c9ba">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -549,7 +549,7 @@ const CP = {
   UEL:'Europa League', UECL:'Conference League', NL:'UEFA Nations League', WSL:"Women's Super League", SPL:'Scottish Premiership',
   WCL:"Women's Champions League", EFLT:'EFL Trophy', CC:'Carabao Cup', NLG:'National League',
   U21:'U21 Friendly', ALW:'A-League Women', FBL:'Frauen-Bundesliga', SAF:'Serie A Femminile',
-  WSL2:'WSL 2', WLC:"Women's League Cup", NIP:'NIFL Premiership', SCH:'Scottish Championship'
+  WSL2:'WSL 2', WFAC:"Women's FA Cup", CDR:'Copa del Rey', WLC:"Women's League Cup", NIP:'NIFL Premiership', SCH:'Scottish Championship'
 };
 // Fuller names shown on fixture cards only (filters, favourites, pages and URLs keep the names in CP)
 const CARD_COMP = {'Champions League':'UEFA Champions League','Europa League':'UEFA Europa League','Conference League':'UEFA Conference League','Championship':'EFL Championship','League One':'EFL League One','League Two':'EFL League Two'};
@@ -1253,7 +1253,7 @@ const RAW = `
 2026-12-05 17:30|Eintracht Frankfurt|Werder Bremen|BL|Sky Sports Football,NOW|Sky's Saturday 'top match'
 2026-12-06 14:30|Schalke 04|Borussia Dortmund|BL|PPV|Prime Video pay-per-view (every Sunday game)
 2026-12-06 16:30|Elversberg|Stuttgart|BL|PPV|Prime Video pay-per-view (every Sunday game)
-2026-12-11 19:30|Hamburg|Schalke 04|BL|BBC iPlayer|Free on BBC iPlayer. Some Friday games are also streamed live on YouTube by Overlap Daily, Jamie Vardy's channel or the Bundesliga's own channel; which ones isn't announced yet
+2026-12-11 19:30|Hamburg|Schalke 04|BL|BBC iPlayer,YouTube (Bundesliga)|Free on BBC iPlayer and the Bundesliga YouTube channel
 2026-12-12 14:30|Paderborn|Elversberg|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2026-12-12 14:30|Cologne|RB Leipzig|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
 2026-12-12 14:30|Stuttgart|Union Berlin|BL|NOTV|Saturday afternoon game: no UK broadcaster shows these live
@@ -2205,6 +2205,24 @@ const RAW = `
 2026-12-01 19:45|York City|Shrewsbury Town|L2|Sky Sports+,NOW
 2026-12-01 20:00|Reading|Doncaster Rovers|L1|Sky Sports+,NOW
 2026-11-27 19:30|Largs Thistle|Ayr United|Scottish Cup|BBC Scotland,BBC iPlayer|Third round
+2026-12-15 18:00|Zamora|Real Betis|CDR|Premier Sports 2?,Premier Sports Player?|Round of 32
+2026-12-15 18:00|Europa|Málaga|CDR|TBC|Round of 32. Premier Sports hasn't listed this game yet
+2026-12-15 20:00|Antequera|Villarreal|CDR|TBC|Round of 32. Premier Sports hasn't listed this game yet
+2026-12-15 20:00|Real Zaragoza|Barcelona|CDR|Premier Sports 1?,Premier Sports Player?|Round of 32
+2026-12-15 20:00|Cartagena|Sevilla|CDR|Premier Sports Player?|Round of 32
+2026-12-16 18:00|Girona|Alavés|CDR|Premier Sports Player?|Round of 32
+2026-12-16 18:00|Castellón|Albacete|CDR|TBC|Round of 32. Premier Sports hasn't listed this game yet
+2026-12-16 18:00|Reus|Real Sociedad|CDR|Premier Sports Player?|Round of 32
+2026-12-16 20:00|Mirandés|Deportivo La Coruña|CDR|TBC|Round of 32. Premier Sports hasn't listed this game yet
+2026-12-16 20:00|Arosa|Atlético Madrid|CDR|Premier Sports 1?,Premier Sports Player?|Round of 32
+2026-12-16 20:00|Rayo Majadahonda|Osasuna|CDR|TBC|Round of 32. Premier Sports hasn't listed this game yet
+2026-12-16 20:00|Sant Andreu|Valencia|CDR|TBC|Round of 32. Premier Sports hasn't listed this game yet
+2026-12-17 18:00|Cádiz|Sporting Gijón|CDR|TBC|Round of 32. Premier Sports hasn't listed this game yet
+2026-12-17 18:00|Andorra|Tenerife|CDR|TBC|Round of 32. Premier Sports hasn't listed this game yet
+2026-12-17 20:00|Granada|Athletic Club|CDR|Premier Sports 1?,Premier Sports Player?|Round of 32
+2026-12-17 20:00|Real Ávila|Real Madrid|CDR|Premier Sports 2?,Premier Sports Player?|Round of 32
+2026-12-12 12:15|Nottingham Forest Women|Sunderland Women|WFAC|TNT Sports 1,HBO Max|Third round
+2026-12-13 13:30|Ipswich Town Women|Southampton Women|WFAC|Channel 4,TNT Sports 1,HBO Max|Third round
 2027-01-15 19:45|Brechin City|Dundee|Scottish Cup|BBC Scotland,BBC iPlayer|Fourth round
 2027-01-16 12:15|Greenock Morton|Aberdeen|Scottish Cup|BBC One Scotland,BBC iPlayer|Fourth round
 2027-01-17 13:00|Ross County|Rangers|Scottish Cup|Premier Sports,Premier Sports Player|Fourth round
@@ -2447,7 +2465,7 @@ const RAW = `
 const BIG = ['Premier League','Champions League','Europa League','Conference League','FA Cup','Carabao Cup','UEFA Nations League','Euro 2028 Qualifiers'];
 const WOMENS = /\(W\)|^WSL|Women|SWPL|A-League Women|NWSL|Frauen|Femminile/;
 // Women's competitions we cover. Their games are kept (m.w=true); other women's lines stay hidden by WOMENS.
-const WCOMPS = ["Women's Super League","Women's Champions League"];
+const WCOMPS = ["Women's Super League","Women's Champions League","Women's FA Cup"];
 const parseRaw = raw=>raw.trim().split('\n').map(line=>{
   const [dt,h,a,c,ch,n] = line.split('|');
   const tbc = dt==='TBC';
@@ -2571,7 +2589,7 @@ $('chPanel').addEventListener('click',e=>{if(e.target.closest('[data-chclear]'))
 // two-column grid (name left, count right), a full-width More control, Other competitions when expanded, then
 // Women's football. A name too long for half a row takes the full row (cpFit), so text never shrinks.
 const CP_POPULAR=['Premier League','Champions League','Europa League','Conference League','FA Cup','Carabao Cup','Championship','League One','League Two','Scottish Premiership','LaLiga','Serie A','Bundesliga'];
-const CP_ORDER=['LaLiga','Serie A','Bundesliga','UEFA Nations League','Euro 2028 Qualifiers','International Friendly','EFL Trophy'];
+const CP_ORDER=['LaLiga','Serie A','Bundesliga','Copa del Rey','UEFA Nations League','Euro 2028 Qualifiers','International Friendly','EFL Trophy'];
 const CP_TROPHY='<svg class="cpi" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e0a400" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1.2 1.8A6 6 0 0 1 7 8.5V7zm10 0v1.5c0 .5 0 .9-.2 1.3A2 2 0 0 0 18 8V7h-1zM7 20h10v2H7z"/></svg>';
 const CP_FEMALE='<svg class="cpi" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#14532d" stroke-width="2.2" stroke-linecap="round" d="M12 14.5a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 0V21m-3-3h6"/></svg>';
 function compPanelHTML(all){const counts={},wc={};for(const m of DATA_ALL){if(isPast(m))continue;if(m.w)wc[m.c]=(wc[m.c]||0)+1;else counts[m.c]=(counts[m.c]||0)+1}
@@ -2689,7 +2707,7 @@ const ldnParts=x=>Object.fromEntries(LDN.formatToParts(new Date(x)).map(o=>[o.ty
 function ukToUtc(d,t){const [y,mo,da]=d.split('-').map(Number),[h,mi]=t.split(':').map(Number);const g=Date.UTC(y,mo-1,da,h,mi);
   if(LDN){try{const off=x=>{const p=ldnParts(x);return Date.UTC(+p.year,p.month-1,+p.day,+p.hour%24,+p.minute)-x};let r=g-off(g);r=g-off(r);return new Date(r)}catch(_){}}
   const bst=g>=lastSunUTC(y,2)&&g<lastSunUTC(y,9);return new Date(g-(bst?36e5:0))}
-const CUPS=['FA Cup','Carabao Cup','EFL Trophy','Scottish Cup','Scottish League Cup'];
+const CUPS=['FA Cup','Copa del Rey',"Women's FA Cup",'Carabao Cup','EFL Trophy','Scottish Cup','Scottish League Cup'];
 const isKnockout=m=>CUPS.includes(m.c)||/final|knockout|play-off|round of 16|quarter|semi/i.test(m.n||'')||(['Champions League','Europa League','Conference League','UEFA Nations League'].includes(m.c)&&m.d>='2027-02-01');
 const koDate=m=>(m.d==='TBC'||m.t==='TBC')?null:ukToUtc(m.d,m.t);
 // Finished = 2h15 after kick-off (3h for cup ties that can go to extra time and penalties).
@@ -2704,7 +2722,7 @@ const shortDate=d=>d==='TBC'?'TBC':new Date(d+'T12:00:00Z').toLocaleDateString('
 // Channel badges link to the broadcaster's own site (new tab). Unknown channels stay plain badges.
 const CH_URL=[[/^Sky /,'https://www.sky.com/watch/sky-go'],[/^NOW/,'https://www.nowtv.com/membership/watch-sky-sports'],[/^TNT Sports/,'https://www.tntsports.co.uk/'],[/^HBO Max/,'https://www.hbomax.com/gb/en'],
  [/^Premier Sports/,'https://www.premiersports.com/'],[/^DAZN/,'https://www.dazn.com/en-GB/home'],[/^Prime Video/,'https://www.primevideo.com/sports'],[/^Disney\+/,'https://www.disneyplus.com/en-gb'],
- [/^BBC Sport online/,'https://www.bbc.co.uk/sport/football'],[/^BBC/,'https://www.bbc.co.uk/iplayer'],[/^(ITV1|ITVX)/,'https://www.itv.com/watch'],[/^STV/,'https://player.stv.tv/live'],
+ [/^BBC Sport online/,'https://www.bbc.co.uk/sport/football'],[/^BBC/,'https://www.bbc.co.uk/iplayer'],[/^(ITV1|ITVX)/,'https://www.itv.com/watch'],[/^STV/,'https://player.stv.tv/live'],[/^Channel 4/,'https://www.channel4.com'],
  [/^S4C/,'https://www.s4c.cymru/clic/'],[/Overlap Daily|That's Football/,'https://www.youtube.com/@overlapdaily/streams'],[/Jamie Vardy/,'https://www.youtube.com/@thevardyparty/streams'],[/CONCACAF/,'https://www.youtube.com/@concacaf/streams'],[/^Apple TV/,'https://tv.apple.com/gb'],[/YouTube/,'https://www.youtube.com/']];
 function chURL(c){for(const [re,u] of CH_URL)if(re.test(c)){if(u==='https://www.youtube.com/'){const n=c.match(/YouTube \((.+)\)/);if(n)return 'https://www.youtube.com/results?search_query='+encodeURIComponent(n[1])}return u}return ''}
 const ext=c=>chURL(c)?'<span class="ext" aria-hidden="true">↗</span>':'';
@@ -2759,7 +2777,7 @@ function card(m,showDate){
     ${venueOf(m)?`<div class="venue"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>${esc(venueOf(m))}</div>`:''}<div class="comp"><span class="cp${isFavComp(m.c)?' on':''}"${COMPCOL[m.c]?` style="--c:${COMPCOL[m.c]}"`:''} data-cv="${esc(m.c)}" role="button" tabindex="0" title="Show all ${esc(m.c)} games">${esc(CARD_COMP[m.c]||m.c)}</span>${isRound(m.n)?`<span class="rnd"> · ${esc(m.n)}</span>`:''}${notv?`<span class="notvtag"> · ${m.c==='Premier League'?'3pm, not on UK TV':'Not on UK TV'}</span>`:''}${!showDate&&isFav(m)&&!live?'<span class="favtag"><i class="sv" aria-hidden="true"></i> Favourite</span>':''}${notv&&!showDate?repLink(m):''}</div>${notv?(showDate?`<div class="ch">${repLink(m)}</div>`:''):`<div class="ch">${badges}${repLink(m)}</div>`}
     ${m.n&&!notv&&!isRound(m.n)?`<div class="note">${esc(m.n)}</div>`:''}</div></div>`;
 }
-const COMPCOL={'LaLiga':'#ff4b44','Serie A':'#024494','Bundesliga':'#d20515','Premier League':'#3d195b','Champions League':'#0b1d5c','FA Cup':'#c8102e','Carabao Cup':'#00843d','Europa League':'#e2620a','Conference League':'#00953a','Championship':'#0b3d91','League One':'#e2001a','League Two':'#1f7a3c','UEFA Nations League':'#0b2a5b','Euro 2028 Qualifiers':'#143cdb','Scottish Premiership':'#4b2d84','EFL Trophy':'#0b3d91','National League':'#a0001e','International Friendly':'#1d3b8b','U21 Friendly':'#1d3b8b','Scottish Championship':'#4b2d84','Scottish League One':'#4b2d84','NIFL Premiership':'#00295f','LaLiga2':'#ff4b44','Serie C':'#0055a4','Brasileirão':'#009c3b',"Women's Super League":'#5b2a86',"Women's Champions League":'#0b1d5c'};
+const COMPCOL={'Copa del Rey':'#a50021',"Women's FA Cup":'#6b2c91','LaLiga':'#ff4b44','Serie A':'#024494','Bundesliga':'#d20515','Premier League':'#3d195b','Champions League':'#0b1d5c','FA Cup':'#c8102e','Carabao Cup':'#00843d','Europa League':'#e2620a','Conference League':'#00953a','Championship':'#0b3d91','League One':'#e2001a','League Two':'#1f7a3c','UEFA Nations League':'#0b2a5b','Euro 2028 Qualifiers':'#143cdb','Scottish Premiership':'#4b2d84','EFL Trophy':'#0b3d91','National League':'#a0001e','International Friendly':'#1d3b8b','U21 Friendly':'#1d3b8b','Scottish Championship':'#4b2d84','Scottish League One':'#4b2d84','NIFL Premiership':'#00295f','LaLiga2':'#ff4b44','Serie C':'#0055a4','Brasileirão':'#009c3b',"Women's Super League":'#5b2a86',"Women's Champions League":'#0b1d5c'};
 // Favourite competitions on cards use their chip colour when it is dark enough to read as text (4.5:1 on white); lighter ones keep the green
 // Same colour, darkened just enough for white text (and text on white) to reach 4.5:1
 const inkOf=h=>{let r=parseInt(h.substr(1,2),16),g=parseInt(h.substr(3,2),16),b=parseInt(h.substr(5,2),16);for(let i=0;i<40;i++){const x='#'+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');if(1.05/(lum(x)+.05)>=4.5)return x;r*=.95;g*=.95;b*=.95}return '#0f172a'};

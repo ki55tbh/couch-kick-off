@@ -517,7 +517,7 @@ for (const c of COMPS) {
 }
 // Women's competition pages: every upcoming game, including ones whose TV pick isn't announced yet (Sky shows
 // about 90% of WSL games), so fans can see the whole schedule. Shown whatever the home page's filter says.
-const WDESC = { "Women's Super League": 'Sky Sports, BBC and the WSL YouTube channel', "Women's Champions League": 'Disney+' };
+const WDESC = { "Women's Super League": 'Sky Sports, BBC and the WSL YouTube channel', "Women's Champions League": 'Disney+', "Women's FA Cup": 'TNT Sports and Channel 4' };
 for (const c of WCOMPS) {
   const list = data.filter(m => m.c === c && m.a && m.d !== 'TBC' && m.d >= ukToday && m.d <= HORIZON && !m.ch.includes('Not on UK TV')).sort(byTime);
   const nx = list.find(isTV), short = c === "Women's Super League" ? 'WSL' : c;
