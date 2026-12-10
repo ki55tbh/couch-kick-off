@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="8f356ff89066">
+<meta name="ck-build" content="8d1be894c279">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -136,7 +136,7 @@ label.tog{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:
 .opts{display:flex;flex-wrap:wrap;gap:6px 14px;flex:1;min-width:0}
 .opts label.tog{white-space:nowrap}
 @media(max-width:520px){.opts{gap:6px 6px;justify-content:space-between}.opts label.tog{font-size:12.6px;gap:4px;letter-spacing:-.015em}.opts input[type=checkbox]{width:15px;height:15px;margin:0}.reset{padding:6px 9px}.optrow{gap:6px}}
-@media(max-width:409px){.optrow{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:center}.optrow .opts{display:contents}.optrow .reset{justify-self:start;margin-left:0}}
+
 .days{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;scroll-snap-type:x proximity}
 .days::-webkit-scrollbar{display:none}
 .dwrap{position:relative}
@@ -422,7 +422,6 @@ footer ul{margin:0;padding-left:18px}
   <div class="optrow">
     <div class="opts">
       <label class="tog"><input type="checkbox" id="hidePast" checked> Hide finished</label>
-      <label class="tog"><input type="checkbox" id="bigOnly"> <span class="lbl-s">Main comps</span><span class="lbl-l">Main competitions only</span></label>
       <label class="tog"><input type="checkbox" id="confOnly"> <span title="Shows games with confirmed or expected UK TV coverage">TV games only</span></label>
     </div>
     <button class="btn small reset" id="resetBtn">↺ Reset</button>
@@ -2539,7 +2538,7 @@ const GROUPS = [
 const CH_NAMES=GROUPS.slice(2).map(g=>g[0]); // channel/service filters (Free onwards)
 const st={q:'',comp:'',grp:0,chs:[],hidePast:true,big:false,conf:false,when:'all',favs:[],favComps:[]};
 function load(){try{const s=JSON.parse(localStorage.getItem('fotv2')||'{}');
-  st.favs=Array.isArray(s.favs)?s.favs:[]; st.favComps=Array.isArray(s.favComps)?s.favComps.map(c=>c==='Nations League'?'UEFA Nations League':c):[];  st.big=!!s.big; st.hidePast=s.hidePast!==false; st.day=''; st.conf=!!s.conf; st.chs=Array.isArray(s.chs)?s.chs.filter(c=>CH_NAMES.includes(c)):[];}catch(e){}}
+  st.favs=Array.isArray(s.favs)?s.favs:[]; st.favComps=Array.isArray(s.favComps)?s.favComps.map(c=>c==='Nations League'?'UEFA Nations League':c):[];  st.big=false; st.hidePast=s.hidePast!==false; st.day=''; st.conf=!!s.conf; st.chs=Array.isArray(s.chs)?s.chs.filter(c=>CH_NAMES.includes(c)):[];}catch(e){}}
 function save(){try{localStorage.setItem('fotv2',JSON.stringify({favs:st.favs,favComps:st.favComps,big:st.big,hidePast:st.hidePast,conf:st.conf,chs:st.chs}))}catch(e){}}
 load();
 st.favs=st.favs.filter(t=>ALLTEAMS.includes(t));
@@ -2619,7 +2618,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const cp=$('c
 $('days').addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;st.day=b.dataset.day;render();try{window.scrollTo({top:$('list').offsetTop-$('days').closest('.controls').offsetHeight-10,behavior:'smooth'})}catch(_){}});
 $('hidePast').checked=st.hidePast; $('hidePast').onchange=e=>{st.hidePast=e.target.checked;save();renderAll()};
 $('confOnly').checked=st.conf; $('confOnly').onchange=e=>{st.conf=e.target.checked;save();render()};
-$('bigOnly').checked=st.big; $('bigOnly').onchange=e=>{st.big=e.target.checked;save();render()};
+
 function closeAdd(){$('addBox').hidden=true;$('sugg').hidden=true;$('addInput').value='';$('mtHint').hidden=true;try{$('addInput').blur()}catch(_){}}
 $('addToggle').onclick=()=>{const b=$('addBox');b.hidden=!b.hidden;if(!b.hidden)$('addInput').focus();else{closeAdd();document.querySelector('.myteams').classList.remove('await')}renderTeams()};
 // Favourites tapped with none saved: go to the favourites box, open the team search and outline the box in green until a pick is made
@@ -2672,7 +2671,7 @@ $('clearTeams').onclick=e=>twoTap(e.currentTarget,()=>{st.favs=[];save();renderA
 $('clearComps').onclick=e=>twoTap(e.currentTarget,()=>{st.favComps=[];save();renderAll()});
 function resetFilters(){
   st.prev=null;st.q='';st.comp='';st.grp=hasFavs()?1:0;st.chs=[];st.day='';st.hidePast=true;st.big=false;st.conf=false;
-  $('hidePast').checked=true;$('bigOnly').checked=false;$('confOnly').checked=false;
+  $('hidePast').checked=true;$('confOnly').checked=false;
   if($('chPanel')&&!$('chPanel').hidden)$('chPanel').innerHTML=chPanelHTML();
   save();renderAll();
 }
