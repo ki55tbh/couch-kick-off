@@ -27,6 +27,23 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:partick-thistle-st-mirren-scottish-cup@couchkickoff.co.uk
+DTSTAMP:20261210T094300Z
+DTSTART:20270118T194500Z
+DTEND:20270118T214500Z
+SUMMARY:Partick Thistle v St Mirren · Premier Sports
+LOCATION:Premier Sports\, Premier Sports Player
+DESCRIPTION:Scottish Cup · Fourth round\nOn TV: Premier Sports\, Premier S
+ ports Player\nhttps://couchkickoff.co.uk/st-mirren/
+URL:https://couchkickoff.co.uk/st-mirren/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Partick Thistle v St Mirren on Premier Sports in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:st-mirren-celtic-scottish-premiership@couchkickoff.co.uk
 DTSTAMP:20261210T094300Z
 DTSTART:20270124T150000Z

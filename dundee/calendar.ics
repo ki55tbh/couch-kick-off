@@ -26,4 +26,21 @@ DESCRIPTION:Dundee v Dundee United on Sky Sports Main Event in 1 hour
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
+BEGIN:VEVENT
+UID:brechin-city-dundee-scottish-cup@couchkickoff.co.uk
+DTSTAMP:20261210T094300Z
+DTSTART:20270115T194500Z
+DTEND:20270115T214500Z
+SUMMARY:Brechin City v Dundee · BBC Scotland
+LOCATION:BBC Scotland\, BBC iPlayer
+DESCRIPTION:Scottish Cup · Fourth round\nOn TV: BBC Scotland\, BBC iPlayer
+ \nhttps://couchkickoff.co.uk/dundee/
+URL:https://couchkickoff.co.uk/dundee/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Brechin City v Dundee on BBC Scotland in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
 END:VCALENDAR

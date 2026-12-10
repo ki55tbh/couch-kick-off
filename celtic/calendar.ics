@@ -78,6 +78,23 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:motherwell-celtic-scottish-cup@couchkickoff.co.uk
+DTSTAMP:20261210T094300Z
+DTSTART:20270117T160000Z
+DTEND:20270117T180000Z
+SUMMARY:Motherwell v Celtic · Premier Sports
+LOCATION:Premier Sports\, Premier Sports Player
+DESCRIPTION:Scottish Cup · Fourth round\nOn TV: Premier Sports\, Premier S
+ ports Player\nhttps://couchkickoff.co.uk/celtic/
+URL:https://couchkickoff.co.uk/celtic/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Motherwell v Celtic on Premier Sports in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:celtic-marseille-europa-league@couchkickoff.co.uk
 DTSTAMP:20261210T094300Z
 DTSTART:20270121T200000Z

@@ -112,6 +112,23 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:ross-county-rangers-scottish-cup@couchkickoff.co.uk
+DTSTAMP:20261210T094300Z
+DTSTART:20270117T130000Z
+DTEND:20270117T150000Z
+SUMMARY:Ross County v Rangers · Premier Sports
+LOCATION:Premier Sports\, Premier Sports Player
+DESCRIPTION:Scottish Cup · Fourth round\nOn TV: Premier Sports\, Premier S
+ ports Player\nhttps://couchkickoff.co.uk/rangers/
+URL:https://couchkickoff.co.uk/rangers/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ross County v Rangers on Premier Sports in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:aberdeen-rangers-scottish-premiership@couchkickoff.co.uk
 DTSTAMP:20261210T094300Z
 DTSTART:20270129T200000Z

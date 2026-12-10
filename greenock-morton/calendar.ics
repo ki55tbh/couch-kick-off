@@ -10,6 +10,23 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
+UID:greenock-morton-aberdeen-scottish-cup@couchkickoff.co.uk
+DTSTAMP:20261210T094300Z
+DTSTART:20270116T121500Z
+DTEND:20270116T141500Z
+SUMMARY:Greenock Morton v Aberdeen · BBC One Scotland
+LOCATION:BBC One Scotland\, BBC iPlayer
+DESCRIPTION:Scottish Cup · Fourth round\nOn TV: BBC One Scotland\, BBC iPl
+ ayer\nhttps://couchkickoff.co.uk/greenock-morton/
+URL:https://couchkickoff.co.uk/greenock-morton/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Greenock Morton v Aberdeen on BBC One Scotland in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:greenock-morton-partick-thistle-scottish-championship@couchkickoff.co.u
  k
 DTSTAMP:20261210T094300Z
