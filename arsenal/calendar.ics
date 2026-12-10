@@ -10,23 +10,6 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:arsenal-real-madrid-champions-league@couchkickoff.co.uk
-DTSTAMP:20261209T094400Z
-DTSTART:20261209T200000Z
-DTEND:20261209T220000Z
-SUMMARY:Arsenal v Real Madrid · TNT Sports 1
-LOCATION:TNT Sports 1\, TNT Sports Ultimate
-DESCRIPTION:UEFA Champions League\nOn TV: TNT Sports 1\, TNT Sports Ultimat
- e\nhttps://couchkickoff.co.uk/arsenal/
-URL:https://couchkickoff.co.uk/arsenal/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Arsenal v Real Madrid on TNT Sports 1 in 1 hour
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:arsenal-bournemouth-premier-league@couchkickoff.co.uk
 DTSTAMP:20261209T094400Z
 DTSTART:20261213T140000Z

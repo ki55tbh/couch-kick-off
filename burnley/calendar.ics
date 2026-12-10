@@ -10,23 +10,6 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:southampton-burnley-championship@couchkickoff.co.uk
-DTSTAMP:20261209T094400Z
-DTSTART:20261209T200000Z
-DTEND:20261209T220000Z
-SUMMARY:Southampton v Burnley · Sky Sports Main Event
-LOCATION:Sky Sports Main Event\, Sky Sports Football\, Sky Sports Ultra HDR
-DESCRIPTION:EFL Championship\nOn TV: Sky Sports Main Event\, Sky Sports Foo
- tball\, Sky Sports Ultra HDR\nhttps://couchkickoff.co.uk/burnley/
-URL:https://couchkickoff.co.uk/burnley/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Southampton v Burnley on Sky Sports Main Event in 1 hour
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:bolton-wanderers-burnley-championship@couchkickoff.co.uk
 DTSTAMP:20261209T094400Z
 DTSTART:20261226T123000Z
