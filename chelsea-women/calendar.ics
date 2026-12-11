@@ -12,7 +12,7 @@ X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:chelsea-women-london-city-lionesses-women-s-super-league@couchkickoff.c
  o.uk
-DTSTAMP:20261210T094300Z
+DTSTAMP:20261211T094400Z
 DTSTART:20261212T124500Z
 DTEND:20261212T144500Z
 SUMMARY:Chelsea Women v London City Lionesses · BBC
@@ -30,7 +30,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:oh-leuven-women-chelsea-women-women-s-champions-league@couchkickoff.co.
  uk
-DTSTAMP:20261210T094300Z
+DTSTAMP:20261211T094400Z
 DTSTART:20261216T200000Z
 DTEND:20261216T220000Z
 SUMMARY:OH Leuven Women v Chelsea Women · Disney+
@@ -47,7 +47,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:brighton-women-chelsea-women-women-s-super-league@couchkickoff.co.uk
-DTSTAMP:20261210T094300Z
+DTSTAMP:20261211T094400Z
 DTSTART:20261219T124500Z
 DTEND:20261219T144500Z
 SUMMARY:Brighton Women v Chelsea Women · Sky Sports

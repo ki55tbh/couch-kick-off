@@ -11,7 +11,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:everton-women-arsenal-women-women-s-super-league@couchkickoff.co.uk
-DTSTAMP:20261210T094300Z
+DTSTAMP:20261211T094400Z
 DTSTART:20261211T190000Z
 DTEND:20261211T210000Z
 SUMMARY:Everton Women v Arsenal Women · Sky Sports Premier League
@@ -29,7 +29,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:inter-women-arsenal-women-women-s-champions-league@couchkickoff.co.uk
-DTSTAMP:20261210T094300Z
+DTSTAMP:20261211T094400Z
 DTSTART:20261216T200000Z
 DTEND:20261216T220000Z
 SUMMARY:Inter Women v Arsenal Women · Disney+
@@ -47,7 +47,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:charlton-athletic-women-arsenal-women-women-s-super-league@couchkickoff
  .co.uk
-DTSTAMP:20261210T094300Z
+DTSTAMP:20261211T094400Z
 DTSTART:20261220T120000Z
 DTEND:20261220T140000Z
 SUMMARY:Charlton Athletic Women v Arsenal Women · Sky Sports+

@@ -12,7 +12,7 @@ X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:manchester-united-women-brighton-women-women-s-super-league@couchkickof
  f.co.uk
-DTSTAMP:20261210T094300Z
+DTSTAMP:20261211T094400Z
 DTSTART:20261213T120000Z
 DTEND:20261213T140000Z
 SUMMARY:Manchester United Women v Brighton Women · Sky Sports Mix
@@ -30,7 +30,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:brighton-women-chelsea-women-women-s-super-league@couchkickoff.co.uk
-DTSTAMP:20261210T094300Z
+DTSTAMP:20261211T094400Z
 DTSTART:20261219T124500Z
 DTEND:20261219T144500Z
 SUMMARY:Brighton Women v Chelsea Women · Sky Sports

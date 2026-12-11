@@ -12,7 +12,7 @@ X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
 UID:tottenham-hotspur-women-charlton-athletic-women-women-s-super-league@co
  uchkickoff.co.uk
-DTSTAMP:20261210T094300Z
+DTSTAMP:20261211T094400Z
 DTSTART:20261211T190000Z
 DTEND:20261211T210000Z
 SUMMARY:Tottenham Hotspur Women v Charlton Athletic Women · Sky Sports
@@ -31,7 +31,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:charlton-athletic-women-arsenal-women-women-s-super-league@couchkickoff
  .co.uk
-DTSTAMP:20261210T094300Z
+DTSTAMP:20261211T094400Z
 DTSTART:20261220T120000Z
 DTEND:20261220T140000Z
 SUMMARY:Charlton Athletic Women v Arsenal Women · Sky Sports+
