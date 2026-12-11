@@ -80,6 +80,23 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:coventry-city-barrow-fa-cup@couchkickoff.co.uk
+DTSTAMP:20261211T094400Z
+DTSTART:20270110T120000Z
+DTEND:20270110T140000Z
+SUMMARY:Coventry City v Barrow · TNT Sports 1
+LOCATION:TNT Sports 1
+DESCRIPTION:FA Cup · Third round\nOn TV: TNT Sports 1\nhttps://couchkickof
+ f.co.uk/coventry-city/
+URL:https://couchkickoff.co.uk/coventry-city/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Coventry City v Barrow on TNT Sports 1 in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:coventry-city-everton-premier-league@couchkickoff.co.uk
 DTSTAMP:20261211T094400Z
 DTSTART:20270116T123000Z

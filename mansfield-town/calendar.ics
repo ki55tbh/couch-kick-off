@@ -61,6 +61,23 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:mansfield-town-tottenham-hotspur-fa-cup@couchkickoff.co.uk
+DTSTAMP:20261211T094400Z
+DTSTART:20270110T133000Z
+DTEND:20270110T153000Z
+SUMMARY:Mansfield Town v Tottenham Hotspur · BBC One
+LOCATION:BBC One\, BBC iPlayer\, TNT Sports 2
+DESCRIPTION:FA Cup · Third round\nOn TV: BBC One\, BBC iPlayer\, TNT Sport
+ s 2\nhttps://couchkickoff.co.uk/mansfield-town/
+URL:https://couchkickoff.co.uk/mansfield-town/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mansfield Town v Tottenham Hotspur on BBC One in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:mansfield-town-afc-wimbledon-league-one@couchkickoff.co.uk
 DTSTAMP:20261211T094400Z
 DTSTART:20270119T194500Z

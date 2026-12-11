@@ -96,6 +96,23 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:bradford-city-arsenal-fa-cup@couchkickoff.co.uk
+DTSTAMP:20261211T094400Z
+DTSTART:20270108T194500Z
+DTEND:20270108T214500Z
+SUMMARY:Bradford City v Arsenal · TNT Sports 1
+LOCATION:TNT Sports 1
+DESCRIPTION:FA Cup · Third round\nOn TV: TNT Sports 1\nhttps://couchkickof
+ f.co.uk/arsenal/
+URL:https://couchkickoff.co.uk/arsenal/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Bradford City v Arsenal on TNT Sports 1 in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:real-betis-arsenal-champions-league@couchkickoff.co.uk
 DTSTAMP:20261211T094400Z
 DTSTART:20270120T200000Z

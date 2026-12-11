@@ -95,6 +95,23 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:blackburn-rovers-newcastle-united-fa-cup@couchkickoff.co.uk
+DTSTAMP:20261211T094400Z
+DTSTART:20270111T193000Z
+DTEND:20270111T213000Z
+SUMMARY:Blackburn Rovers v Newcastle United · TNT Sports 1
+LOCATION:TNT Sports 1
+DESCRIPTION:FA Cup · Third round\nOn TV: TNT Sports 1\nhttps://couchkickof
+ f.co.uk/newcastle-united/
+URL:https://couchkickoff.co.uk/newcastle-united/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Blackburn Rovers v Newcastle United on TNT Sports 1 in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:arsenal-newcastle-united-premier-league@couchkickoff.co.uk
 DTSTAMP:20261211T094400Z
 DTSTART:20270123T173000Z

@@ -61,6 +61,23 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:exeter-city-manchester-city-fa-cup@couchkickoff.co.uk
+DTSTAMP:20261211T094400Z
+DTSTART:20270109T200000Z
+DTEND:20270109T220000Z
+SUMMARY:Exeter City v Manchester City · TNT Sports 1
+LOCATION:TNT Sports 1
+DESCRIPTION:FA Cup · Third round\nOn TV: TNT Sports 1\nhttps://couchkickof
+ f.co.uk/exeter-city/
+URL:https://couchkickoff.co.uk/exeter-city/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Exeter City v Manchester City on TNT Sports 1 in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:crewe-alexandra-exeter-city-league-two@couchkickoff.co.uk
 DTSTAMP:20261211T094400Z
 DTSTART:20270119T194500Z

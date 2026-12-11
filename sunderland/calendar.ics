@@ -95,6 +95,23 @@ TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:sunderland-middlesbrough-fa-cup@couchkickoff.co.uk
+DTSTAMP:20261211T094400Z
+DTSTART:20270109T121500Z
+DTEND:20270109T141500Z
+SUMMARY:Sunderland v Middlesbrough · TNT Sports 1
+LOCATION:TNT Sports 1
+DESCRIPTION:FA Cup · Third round\nOn TV: TNT Sports 1\nhttps://couchkickof
+ f.co.uk/sunderland/
+URL:https://couchkickoff.co.uk/sunderland/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Sunderland v Middlesbrough on TNT Sports 1 in 1 hour
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:anderlecht-sunderland-europa-league@couchkickoff.co.uk
 DTSTAMP:20261211T094400Z
 DTSTART:20270121T200000Z
