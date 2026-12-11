@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="6a37e29146b4">
+<meta name="ck-build" content="2243db6b2bfc">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -114,7 +114,7 @@ input[type=text]:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(21,12
 .pinned-box h2{margin:0 0 8px;font-family:Outfit,'Outfit FbR','Outfit FbA',Inter,'Inter FbR','Inter FbA',sans-serif;font-size:16px;font-weight:700}
 .seeall{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pin-head{display:flex;align-items:baseline;gap:10px}.pin-head h2{flex:1;min-width:0}.calbtn-h{display:inline-flex;align-items:center;gap:4px;flex:none;border:0;background:none;padding:2px 0;font:700 13px/1 Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--green-d,#15803d);cursor:pointer;align-self:flex-start;margin-top:2px}.calbtn-h svg{display:block;flex:none;transform:translateY(-1.5px)}.cl-s{display:none}.pin-head{container-type:inline-size}@container (max-width:430px){.cl-l{display:none}.cl-s{display:inline}}.calbtn-h:hover .cl-l,.calbtn-h:hover .cl-s{text-decoration:underline;text-underline-offset:3px}.pinned-box{overflow:visible}.pinned-box::before{border-radius:var(--r) var(--r) 0 0}.calmenu{position:absolute;right:14px;top:44px;z-index:5;width:min(300px,calc(100% - 28px));background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px 12px 10px}.calrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid var(--line)}.calname{flex:1 0 100%;font-weight:700;font-size:13.5px;margin-bottom:1px}.calrow a{font:700 12.5px Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 10px}.calmenu small{display:block;margin-top:8px;color:var(--muted);font-size:11.5px;line-height:1.4}
 /* Sticky controls */
-.controls{position:sticky;top:0;z-index:5;background:rgba(243,246,241,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;margin-top:2px;transition:border-color .15s}.controls.stuck{border-bottom-color:var(--line)}
+.controls{position:sticky;top:0;z-index:5;background:rgba(243,246,241,.88);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;margin-top:2px}.controls.stuck{border-bottom-color:var(--line)}
 .controls-inner{max-width:880px;margin:0 auto;padding:10px 12px;display:flex;flex-direction:column;gap:9px}
 @media(min-width:916px){.controls-inner{padding:10px 0}}
 .row{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}
@@ -2656,7 +2656,9 @@ function openView(apply){if(!st.prev){st.prev={grp:st.grp,comp:st.comp,day:st.da
 function openComp(c){try{toggleCompPanel(false)}catch(_){}openView(()=>{st.comp=c;st.q=''})}
 function openTeam(t){try{toggleCompPanel(false)}catch(_){}openView(()=>{st.q=t;st.comp=''})}
 function restoreView(){const p=st.prev;st.q='';st.comp='';st.prev=null;if(p){st.grp=p.grp;st.comp=p.comp;st.day=p.day;st.q=p.q}
-  render();if(p&&p.y!=null){lazy.add(0,p.built||0);lazy.check();window.scrollTo({top:p.y,behavior:'instant'});requestAnimationFrame(spyDay)}}
+  render();if(p&&p.y!=null){lazy.add(0,p.built||0);lazy.check();window.scrollTo({top:p.y,behavior:'instant'});requestAnimationFrame(spyDay)}
+  // Some Android browsers leave the blurred sticky bar half painted after the banner closes; nudge a repaint.
+  const c=document.querySelector('.controls');if(c){c.style.transform='translateZ(0)';requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=''}))}}
 function closeView(){if(history.state&&history.state.ckView)history.back();else restoreView()}
 addEventListener('popstate',()=>{if(st.prev||st.q||st.comp)restoreView()});
 document.addEventListener('click',e=>{const x=e.target.closest('[data-cv]');if(x)openComp(x.dataset.cv)});
@@ -2819,7 +2821,7 @@ const lazy={key:'',queue:[],built:0,out:null,
     while(n++<20&&this.built<this.queue.length&&s.isConnected&&s.getBoundingClientRect().top<innerHeight+LAZY_AHEAD)this.add(LAZY_STEP);
     const e=this.out.querySelector('.lazy-end');if(e&&this.io)this.io.observe(e)},
   all(){if(this.built<this.queue.length)this.add(1e9)}};
-(()=>{const c=document.querySelector('.controls');if(!c)return;const f=()=>c.classList.toggle('stuck',scrollY>0&&c.getBoundingClientRect().top<=0.5);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
+(()=>{const c=document.querySelector('.controls');if(!c)return;const f=()=>{const v=scrollY>0&&c.getBoundingClientRect().top<=0.5;if(v!==c.classList.contains('stuck'))c.classList.toggle('stuck',v)};addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
 lazy.io='IntersectionObserver' in window?new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))lazy.check()},{rootMargin:'0px 0px '+LAZY_AHEAD+'px 0px'}):null;
 addEventListener('scroll',()=>{if(lazy.built<lazy.queue.length)requestAnimationFrame(()=>lazy.check())},{passive:true});
 addEventListener('resize',()=>lazy.check(),{passive:true});
