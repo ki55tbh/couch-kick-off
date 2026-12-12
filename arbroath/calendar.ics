@@ -9,21 +9,4 @@ X-WR-CALDESC:Arbroath games on UK TV\, from couchkickoff.co.uk. Updated dai
 X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:arbroath-partick-thistle-scottish-championship@couchkickoff.co.uk
-DTSTAMP:20261211T094400Z
-DTSTART:20261211T193000Z
-DTEND:20261211T213000Z
-SUMMARY:Arbroath v Partick Thistle · BBC Scotland
-LOCATION:BBC Scotland\, BBC iPlayer
-DESCRIPTION:Scottish Championship\nOn TV: BBC Scotland\, BBC iPlayer\nhttps
- ://couchkickoff.co.uk/arbroath/
-URL:https://couchkickoff.co.uk/arbroath/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Arbroath v Partick Thistle on BBC Scotland in 1 hour
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
 END:VCALENDAR
