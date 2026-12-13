@@ -207,25 +207,20 @@ function whereBox(team) {
 const chFamily = c => /^Sky Sports\+/.test(c) ? 'Sky Sports+' : /^Sky Sports/.test(c) ? 'Sky Sports' : /^TNT Sports/.test(c) ? 'TNT Sports'
   : /Prime Video/.test(c) ? 'Prime Video' : /^BBC/.test(c) ? 'BBC' : /^ITV/.test(c) ? 'ITV' : /^STV/.test(c) ? 'STV'
   : /^Premier Sports/.test(c) ? 'Premier Sports' : /^DAZN/.test(c) ? 'DAZN' : /^YouTube/.test(c) ? 'YouTube' : c;
-function teamTitle(team, next) {
-  // No "| Couch Kick-Off" on these: Google already shows the site name above every result, and the brand pushed the channel out of view
-  const generic = `${team} on TV: next match, channels and kick-off times`;
-  if (!next) return generic;
-  const home = next.h === team, opp = `${TSHORT(home ? next.a : next.h)} (${home ? 'H' : 'A'})`;
-  const day = new Date(next.d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
-  const tv = next.ch.filter(c => c !== 'TV pick TBC' && c !== 'Not on UK TV'), conf = tv.filter(c => !next.exp.includes(c));
-  const fam = [...new Set((conf.length ? conf : tv).map(chFamily))][0];
-  const chan = fam ? `, ${fam}${conf.length ? '' : ' (expected)'}` : '';
-  const when = next.t === 'TBC' ? day : `${day} ${next.t}`;
-  // The team's full name stays first (what people search for); the opponent uses the short name.
-  // Keep it within about 76 characters (two lines in a phone search result); drop the time first if needed
-  // Written the way people say a fixture, home team first: "West Ham on TV: Sheff Utd v West Ham, Fri 4 Dec 20:00, Sky Sports"
-  // Lead with the short name people search for (West Ham, Man Utd), but the full name where the short one is an abbreviation
-  // (Nott'm Forest, Sheff Wed, Oxford Utd): "Nottingham Forest on TV: Hull v Nott'm Forest"
-  // Women's clubs: keep "Women" in the name, and a women-only club (London City Lionesses) keeps its full name
-  const sn = LEAGUE_OF[team] === "Women's Super League" && !/ Women$/.test(team) ? team : TSHORT(team) + (/ Women$/.test(team) ? ' Women' : ''), who = /'|^Sheff |(?<!^Man) Utd$/.test(sn) ? team : sn, fx = `${TSHORT(next.h)} v ${TSHORT(next.a)}`;
-  for (const w of [when, day]) { const t = `${who} on TV: ${fx}, ${w}${chan}`; if (t.length <= 76) return t; }
-  return `${who} on TV: ${fx}, ${day}`;
+// Team page <title> and description: permanent wording, so the snippet Google keeps between crawls (often 2 to 4 weeks)
+// never shows a game that has already been played. The next game stays in the intro sentence on the page.
+// Lead with the short name people search for (West Ham, Man Utd), but the full name where the short one is an abbreviation
+// (Nott'm Forest, Sheff Wed, Oxford Utd). Women's clubs keep "Women"; a women-only club (London City Lionesses) keeps its full name.
+function teamWho(team) {
+  const sn = LEAGUE_OF[team] === "Women's Super League" && !/ Women$/.test(team) ? team : TSHORT(team) + (/ Women$/.test(team) ? ' Women' : '');
+  return /'|^Sheff |(?<!^Man) Utd$/.test(sn) ? team : sn;
+}
+function teamTitle(team) { return `${teamWho(team)} on TV: next match, channel and kick-off time`; }
+function teamDesc(team, list) {
+  const who = teamWho(team);
+  return list.some(m => confChans(m).length)
+    ? `Find out when ${who} are next on TV in the UK, with upcoming fixtures, live TV channels, streaming options and kick-off times. Updated daily.`
+    : `Find out when ${who} are next on TV in the UK. Live TV channels, streaming options and kick-off times are added as they're confirmed. Updated daily.`;
 }
 // The first line of a team page answers the search ("West Ham on TV", "what channel is Rangers on") in words.
 // Only confirmed broadcasters count: expected (amber) and TV pick TBC games never appear here as confirmed.
@@ -288,9 +283,8 @@ function page(team, slug) {
   const next = list.find(isTV);
   const opp = m => m.h === team ? `${m.a} (H)` : `${m.h} (A)`;
   const upd = UPDATED.last_ok ? new Date(UPDATED.last_ok + 'Z').toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
-  const title = teamTitle(team, next);
-  const desc = !list.length ? `When is ${team} on TV? UK TV channels and kick-off times for ${team}, checked daily.` : next ? `When is ${team} on TV? Next: ${opp(next)}, ${longDate(next.d)}${next.t === 'TBC' ? '' : ' ' + next.t} on ${chanText(next)}. Every upcoming ${team} game with UK channels, checked daily.`
-    : `Every upcoming ${team} game with UK TV channels and kick-off times, checked daily.`;
+  const title = teamTitle(team);
+  const desc = teamDesc(team, list);
   // Share this club's next TV games (same message format as the weekend page), next to the calendar link
   const tsh = shareBlock(list, { id: 'shareTeam', head: `${LEAGUE_OF[team] === "Women's Super League" && !/ Women$/.test(team) ? team : SHORTT(team) + (/ Women$/.test(team) ? ' Women' : '')} on TV`, url: `${SITE}/${slug}/`, max: 5 });
   let months = '', cur = '';
@@ -320,7 +314,7 @@ function page(team, slug) {
 <link rel="preload" href="/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Couch Kick-Off">
-<meta property="og:title" content="${esc(team)} on TV | Couch Kick-Off">
+<meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}/${slug}/">
 <meta property="og:image" content="${SITE}/og-image-v2.png">
