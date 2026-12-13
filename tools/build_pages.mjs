@@ -109,6 +109,21 @@ const style = cut('<style>', '</style>') + '</style>';
 const FREE = /BBC|ITV|STV|S4C|YouTube|England App|Channel 4|Channel 5/;
 const COMPS = ['Premier League', 'Champions League', 'Europa League', 'Conference League', 'Championship', 'League One', 'League Two',
   'Scottish Premiership', 'FA Cup', 'Carabao Cup', 'LaLiga', 'Serie A', 'Bundesliga'];
+// Permanent competition descriptions (no fixture dates, so Google's saved snippet never goes stale).
+// Broadcasters named only where they hold established UK rights this season.
+const CDESC = {
+  'Premier League': 'live on Sky Sports and TNT Sports', 'Champions League': 'live on TNT Sports and Prime Video',
+  'Europa League': 'live on TNT Sports and HBO Max', 'Conference League': 'live on HBO Max and TNT Sports',
+  'Championship': 'live on Sky Sports, with selected games on ITV', 'League One': 'live on Sky Sports', 'League Two': 'live on Sky Sports',
+  'Scottish Premiership': 'live on Sky Sports', 'FA Cup': 'live on TNT Sports and the BBC', 'Carabao Cup': 'live on Sky Sports, with selected games on ITV',
+  'LaLiga': 'live on Premier Sports and Disney+', 'Serie A': 'live on DAZN, with selected games on TNT Sports and BBC ALBA',
+  'Bundesliga': 'live on Sky Sports, Prime Video and BBC iPlayer',
+  "Women's Super League": 'on Sky Sports, the BBC and the WSL YouTube channel', "Women's Champions League": 'live on Disney+' };
+// Whole descriptions where the standard pattern doesn't fit (approved wording, 13 Dec 2026)
+const CFULL = {
+  'Scottish Premiership': 'Which Scottish Premiership games are on UK TV? Upcoming games live on Sky Sports and Premier Sports. Channels and kick-off times, updated daily.',
+  'Bundesliga': 'Bundesliga on UK TV, with live games on Sky Sports, BBC iPlayer and Prime Video (pay-per-view). Channels and kick-off times, updated daily.',
+  "Women's Champions League": "Which Women's Champions League games are on UK TV? Watch live on Disney+, with selected matches free on the BBC. Kick-off times, updated daily." };
 // Women's competitions: their own pages, reached from one quiet "Women's football on TV" link (not the men's lists)
 const WCOMPS = ["Women's Super League", "Women's Champions League"];
 const WCOMP_SLUG = { "Women's Super League": 'wsl-on-tv', "Women's Champions League": 'womens-champions-league-on-tv' };
@@ -505,8 +520,7 @@ for (const c of COMPS) {
   extraPages.push({ slug: compSlug(c), crumb: `${c} on TV`, h1: `${c} on TV`, h1c: c, list, showComp: false,
     extra: c === 'Premier League' ? '<p class="fnote tvt"><a href="/premier-league-tv-picks/">Just announced: the latest Premier League TV picks →</a><br><a href="/premier-league-tv-table/">Which clubs are on TV most? See the Premier League TV table →</a></p>\n' : '',
     title: `${c} on TV: fixtures, UK channels and kick-off times | Couch Kick-Off`,
-    desc: nx ? `Which ${c} games are on TV? Next: ${nx.h} v ${nx.a}, ${longDate(nx.d)}${nx.t === 'TBC' ? '' : ' ' + nx.t} on ${chanText(nx)}. Every televised ${c} game with UK channels, checked daily.`
-      : `Which ${c} games are on UK TV? Channels and kick-off times, checked daily.`,
+    desc: CFULL[c] || `Which ${c} games are on UK TV? Upcoming games ${CDESC[c]}. Channels and kick-off times, updated daily.`,
     lead: `Every ${esc(c)} game on UK TV over the next eight weeks, with the channel and kick-off time. ${list.length} televised ${list.length === 1 ? 'game' : 'games'} listed.` });
 }
 // Women's competition pages: every upcoming game, including ones whose TV pick isn't announced yet (Sky shows
@@ -518,8 +532,7 @@ for (const c of WCOMPS) {
   extraPages.push({ slug: compSlug(c), crumb: `${short} on TV`, h1: `${c} on TV`, h1c: c, list, showComp: false,
     extra: `<p class="fnote tvt"><a href="/${WOMENPG}/">All women's football on TV →</a></p>\n`,
     title: c === "Women's Super League" ? 'WSL on TV: Women\'s Super League fixtures, UK channels and kick-off times | Couch Kick-Off' : `${c} on TV: fixtures, UK channels and kick-off times | Couch Kick-Off`,
-    desc: nx ? `Which ${short} games are on TV? Next: ${TSHORT(nx.h)} v ${TSHORT(nx.a)}, ${longDate(nx.d)}${nx.t === 'TBC' ? '' : ' ' + nx.t} on ${chanText(nx)}. Every ${short} game on ${WDESC[c]}, checked daily.`
-      : `Which ${short} games are on UK TV? Channels and kick-off times, checked daily.`,
+    desc: CFULL[c] || `Which ${short} games are on UK TV? Upcoming ${c} games ${CDESC[c]}. Kick-off times, updated daily.`,
     lead: `Every ${esc(c)} game over the next eight weeks, with the UK channel and kick-off time. ${list.length} ${list.length === 1 ? 'game' : 'games'} listed.` });
 }
 {
@@ -542,7 +555,7 @@ for (const c of WCOMPS) {
   const partial = wk.length < 3;
   extraPages.push({ slug: WEEKEND, crumb: 'This weekend', h1: 'Football on TV this weekend', list, showComp: true, share: true,
     title: 'Football on TV this weekend: every UK channel and kick-off time | Couch Kick-Off',
-    desc: `Every football match on UK TV this weekend (${range}): Premier League, EFL, Scottish, European and more, with channels and kick-off times. Checked daily.`,
+    desc: `Football on UK TV this weekend: Premier League, EFL, Scottish, European and more, with channels and kick-off times. Updated daily.`,
     lead: partial ? `Every televised game still to come this weekend (${esc(range)}), with the UK channel and kick-off time. ${list.length} ${list.length === 1 ? 'game' : 'games'} on TV.`
       : `Every televised game from ${esc(range)}, with the UK channel and kick-off time. ${list.length} ${list.length === 1 ? 'game' : 'games'} on TV.` });
 }
@@ -562,7 +575,7 @@ for (const c of WCOMPS) {
   const nx = list[0], base = 'Live football you can watch in the UK without a subscription, on TV or free streaming.';
   extraPages.push({ slug: FREEPG, crumb: 'Free football on TV', h1: 'Free football on TV', list, showComp: true, cardFn,
     title: 'Free football on TV & online: BBC, ITV and STV | Couch Kick-Off',
-    desc: nx ? `${base} Next: ${nx.h} v ${nx.a}, ${longDate(nx.d)}${nx.t === 'TBC' ? '' : ' ' + nx.t} on ${freeConf(nx)[0]}. Confirmed games only, checked daily.` : `${base} Confirmed games only, checked daily.`,
+    desc: `Live football you can watch in the UK without a subscription, on the BBC, ITV, STV, Channel 4 and free official streams. Confirmed games only, updated daily.`,
     lead: list.length ? `Live games you can watch without a subscription over the next eight weeks, on TV or free streaming. ${list.length} confirmed ${list.length === 1 ? 'game' : 'games'}.`
       : 'Live games you can watch without a subscription, on TV or free streaming.',
     empty: '<p class="empty">No free live games are confirmed for the next eight weeks yet. Free channels often announce their picks only a week or two ahead, so check back soon.</p>',
@@ -592,7 +605,7 @@ const TVTABLE = 'premier-league-tv-table';
   const top = rows[0], bot = rows[rows.length - 1];
   if (rows.length) extraPages.push({ slug: TVTABLE, crumb: 'Premier League TV table', h1: 'Premier League TV\u00a0table', h1c: 'Premier League', list: [], showComp: false,
     title: `Most televised Premier League teams 2026/27: the TV table | Couch Kick-Off`,
-    desc: `Which Premier League clubs are on UK TV most this season? ${SHORTP(top.t)} lead with ${top.tv} of ${top.g} games live; ${SHORTP(bot.t)} have ${bot.tv}. Sky and TNT picks for every club, updated daily.`,
+    desc: `Which Premier League clubs are on UK TV most this season? Every club's Sky Sports and TNT Sports picks, ranked. Updated daily.`,
     lead: `Which clubs are on UK TV most this season: ${same ? `${rows[0].g} games each` : 'every game'}, from ${fmt(first)} to ${fmt(last)}, with every TV pick announced.`,
     empty: `<table class="pt"><thead><tr><th></th><th>Club</th><th>On TV</th><th>Sky</th><th>TNT</th></tr></thead><tbody>${tr}</tbody></table>
 <p class="fnote">The rest are Saturday 3pm kick-offs, which can't be shown live in the UK. Built from the Premier League's official TV selections and our daily-checked listings, so it grows as new picks are announced.</p>
@@ -624,7 +637,7 @@ const PICKSPG = 'premier-league-tv-picks';
   const n = recent.length, latestTxt = latest ? shortDay(latest) : '';
   extraPages.push({ slug: PICKSPG, crumb: 'Premier League TV picks', h1: 'Premier League TV\u00a0picks', h1c: 'Premier League', list: [], showComp: false,
     title: 'Premier League TV picks: latest Sky Sports and TNT Sports selections | Couch Kick-Off',
-    desc: `The newest Premier League games picked for live UK TV on Sky Sports and TNT Sports${latest ? `, latest added ${latestTxt}` : ''}. Checked every morning.`,
+    desc: `The newest Premier League games picked for live UK TV on Sky Sports and TNT Sports. Checked every morning.`,
     lead: `${n ? `${n} upcoming ${n === 1 ? 'game' : 'games'} recently picked for live UK TV, newest first.` : 'The newest Premier League games picked for live UK TV.'}${lastSet ? ` TV picks are set for every game up to ${esc(shortDay(lastSet))}; games from ${esc(shortDay(undecided))} haven't been picked yet.` : ''}`,
     empty: body + `<p class="fnote tvt"><a href="/premier-league-on-tv/">See every Premier League game on TV →</a><br><a href="/premier-league-tv-table/">Which clubs are on TV most? The TV table →</a></p>
 ` });
