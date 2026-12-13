@@ -262,12 +262,28 @@ function leadText(team, list) {
     return `No ${T} games are confirmed for UK TV yet. Their upcoming fixtures are below, and we add each TV pick as soon as the broadcaster announces it.`;
   }
   const poss = /s$/.test(team) ? `${T}'` : `${T}'s`;
+  if (LEAD2.has(team)) return lead2(team, list, m);
   return `${poss} next confirmed TV game is ${vs(m)} on ${when(m)}, live on ${esc(main(realConf(m)))}.`;
 }
-// The intro names the next game, so it must move on when that game finishes, without waiting for tomorrow's build.
-// One version per point where it would change (each listed game's finish time from endAt, no limit); the page shows the
-// version whose time hasn't passed, on load, every 5 minutes and when the page comes back into view. The last version
-// (time 0) covers everything after the last listed game finishes.
+// Preview only (West Ham): fuller wording for the next confirmed TV game, free options first.
+// "West Ham visit Birmingham City on Saturday 19 December at 12:30. Watch free on ITV1 or ITVX, or on Sky Sports."
+// Free channels are named exactly; paid ones by broadcaster (the cards keep the exact channels).
+const LEAD2 = new Set(['West Ham United']);
+function lead2(team, list, m) {
+  const who = esc(teamWho(team)), opp = esc(m.h === team ? m.a : m.h);
+  const verb = VENUES[`${m.d}|${m.h}|${m.a}`] ? 'play' : m.h === team ? 'host' : 'visit';
+  const day = new Date(m.d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const when = m.t === 'TBC' ? `on ${day} (kick-off time to be confirmed)` : `on ${day} at ${m.t}`;
+  const fam = c => /^Sky Sports/.test(c) ? 'Sky Sports' : /^TNT Sports/.test(c) ? 'TNT Sports' : /^Premier Sports/.test(c) ? 'Premier Sports' : /^Prime Video/.test(c) ? 'Prime Video' : c;
+  const free = freeConfShared(m), paid = [...new Set(realConf(m).filter(c => !free.includes(c) && c !== 'NOW').map(fam))];
+  const or = l => l.map(esc).join(' or ');
+  const watch = free.length ? `Watch free on ${or(free)}${paid.length ? `, or on ${or(paid)}` : ''}.` : `Watch live on ${or(paid)}.`;
+  const earlier = list.indexOf(m) > 0 ? 'Next confirmed on TV: ' : '';
+  return `${earlier}${who} ${verb} ${opp} ${when}. ${watch}`;
+}
+// The lead names the next game, so it must move on when that game finishes, without waiting for tomorrow's build.
+// Build one version per point where it would change (each game's finish time from endAt), newest last; the page shows the
+// version whose time hasn't passed, on load, every 5 minutes and when the page comes back into view.
 function leadHTML(team, list) {
   const ends = [...new Set(list.map(endAt).filter(Boolean))].sort((x, y) => x - y);
   const v = []; let prev = -Infinity;
@@ -293,7 +309,7 @@ function plTv() {
   const seen = new Set(hist.map(m => m.h + '|' + m.a));
   const live = pl.filter(m => m.d < undecided && !seen.has(m.h + '|' + m.a)).map(m => { const c = conf(m); return { d: m.d, h: m.h, a: m.a, f: !c.length ? null : c.some(x => /Sky/.test(x)) ? 'Sky' : c.some(x => /TNT/.test(x)) ? 'TNT' : 'Other' }; });
   const games = [...hist, ...live], T = {};
-  for (const m of games) for (const t of [m.h, m.a]) { const o = T[t] = T[t] || { t, g: 0, tv: 0, Sky: 0, TNT: 0 }; o.g++; if (m.f) { o.tv++; if (o[m.f] !== undefined) o[m.f]++; } }
+  for (const m of games) for (const t of [m.h, m.a]) { const o = T[t] = T[t] || { t, g: 0, tv: 0, Sky: 0, TNT: 0, hg: 0, htv: 0, ag: 0, atv: 0 }; const home = t === m.h; o.g++; o[home ? 'hg' : 'ag']++; if (m.f) { o.tv++; o[home ? 'htv' : 'atv']++; if (o[m.f] !== undefined) o[m.f]++; } }
   const rows = Object.values(T).sort((x, y) => y.tv / y.g - x.tv / x.g || y.tv - x.tv || SHORTP(x.t).localeCompare(SHORTP(y.t)));
   return (PLTV = { rows, games });
 }
@@ -310,6 +326,15 @@ const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd',
 // Women's club page heading: scaled by name length (30px down to 25px) so "Arsenal Women on TV" stays on one line
 // on phones, and the club name stays together where there's room (natural wrapping below 340px, so nothing overflows).
 // Men's pages keep the plain heading above.
+// Men's club page heading: 30px wherever "<Club> on TV" fits on one line; on narrower screens it shrinks just enough to fit,
+// down to 26px. Longer names then wrap, but "on TV" always stays together (never "TV" alone on a line).
+// The width comes from Outfit ExtraBold's own character widths (em, from fonts/outfit-latin-800-normal.woff2; -0.015em
+// letter-spacing), so the size only shrinks where it really has to. 28px = the page side padding. Kerning makes real text about 1% narrower than this sum, which is the safety margin.
+const OUTFIT800 = {" ":0.185,"!":0.297,"\"":0.471,"#":0.673,"$":0.613,"%":0.698,"&":0.701,"'":0.254,"(":0.315,")":0.315,"*":0.489,"+":0.571,",":0.287,"-":0.463,".":0.304,"/":0.376,"0":0.671,"1":0.39,"2":0.576,"3":0.569,"4":0.613,"5":0.568,"6":0.579,"7":0.53,"8":0.569,"9":0.579,":":0.3,";":0.286,"<":0.571,"=":0.571,">":0.571,"?":0.496,"@":0.766,"A":0.742,"B":0.65,"C":0.692,"D":0.761,"E":0.627,"F":0.602,"G":0.791,"H":0.739,"I":0.305,"J":0.55,"K":0.721,"L":0.567,"M":0.866,"N":0.748,"O":0.812,"P":0.64,"Q":0.819,"R":0.663,"S":0.596,"T":0.649,"U":0.708,"V":0.722,"W":1.012,"X":0.724,"Y":0.694,"Z":0.617,"[":0.352,"\\":0.376,"]":0.352,"^":0.474,"_":0.517,"`":0.338,"a":0.603,"b":0.603,"c":0.501,"d":0.603,"e":0.554,"f":0.452,"g":0.588,"h":0.583,"i":0.275,"j":0.288,"k":0.563,"l":0.276,"m":0.879,"n":0.583,"o":0.582,"p":0.603,"q":0.603,"r":0.453,"s":0.471,"t":0.41,"u":0.55,"v":0.55,"w":0.8,"x":0.55,"y":0.541,"z":0.495,"{":0.349,"|":0.308,"}":0.349,"~":0.571};
+function menH1(team) {
+  const t = team + ' on TV', em = [...t].reduce((s, ch) => s + (OUTFIT800[ch] ?? 0.62) - 0.015, 0);
+  return `<h1 class="th1" style="font-size:clamp(26px,calc((100vw - 28px) / ${em.toFixed(3)}),30px)"><span${tStyle(team)}>${esc(team)}</span> <span style="white-space:nowrap">on TV</span></h1>`;
+}
 function womenH1(team) {
   const k = ((team + ' on TV').length * 0.53).toFixed(2);
   return `<style>.th1.tw{clear:both}@media (min-width:340px){.th1.tw .tn{white-space:nowrap}}</style>
@@ -384,7 +409,7 @@ ${style}
 <main class="tp">
 <a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"><script>if(Date.now()<Date.parse('2027-01-03T00:00:00Z')){var i=document.currentScript.previousElementSibling;i.src='/logo-xmas.webp';i.height=372;i.classList.add('xmas')}</script></a>
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(team)}${tsh.btn}</nav>
-${/ Women$/.test(team) || LEAGUE_OF[team] === "Women's Super League" ? womenH1(team) : `<h1 class="th1"><span${tStyle(team)}>${esc(team)}</span> on TV</h1>`}
+${/ Women$/.test(team) || LEAGUE_OF[team] === "Women's Super League" ? womenH1(team) : menH1(team)}
 <p class="lead">${leadHTML(team, list)}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
 ${LEAGUE_OF[team] === 'Premier League' ? tvLine(team) : ''}${next ? '' : whereBox(team)}
 <div class="calwrap"><button type="button" class="calbtn-h" id="calOpen" aria-expanded="false" data-sl="${slug}" data-t="${esc(team)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Add ${esc(team)} games to your calendar</button><div class="calmenu" id="calMenu" hidden></div></div>${tsh.js}
@@ -730,13 +755,37 @@ const TVTABLE = 'premier-league-tv-table';
   const tr = rows.map((o, i) => { const c = tColour(o.t) || '#334155', pc = Math.round(o.tv / o.g * 100);
     return `<tr><td class="n">${i + 1}</td><td>${SLUG_OF[o.t] ? `<a class="tl" href="/${SLUG_OF[o.t]}/" style="color:${c};font-weight:800">` : `<span style="color:${c};font-weight:800">`}${esc(SHORTP(o.t))}${SLUG_OF[o.t] ? '</a>' : '</span>'}<div class="bar"><i style="width:${pc}%;background:${c}"></i></div></td><td class="v"><b>${o.tv}</b><span>/${o.g}</span></td><td class="v">${o.Sky}</td><td class="v">${o.TNT}</td></tr>`; }).join('');
   const top = rows[0], bot = rows[rows.length - 1];
+  // Home and away: televised games as a share of each club's home and away fixtures in the same window. Sortable in the browser.
+  const pct = (a, n) => n ? Math.round(a / n * 100) : 0, nm = o => esc(SHORTP(o.t));
+  // Biggest gap in percentage points between home and away coverage (exact fractions, so ties are real ties).
+  const gap = o => Math.abs(o.htv * o.ag - o.atv * o.hg) / (o.hg * o.ag);
+  const big = Math.max(...rows.map(gap)), gapC = rows.filter(o => Math.abs(gap(o) - big) < 1e-9);
+  const allAway = rows.filter(o => o.ag && o.atv === o.ag), allHome = rows.filter(o => o.hg && o.htv === o.hg);
+  const list2 = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1];
+  const ha = o => `${o.htv} of ${o.hg} home games on TV but ${o.atv} of ${o.ag} away`;
+  const pp = `${Math.round(big * 100)} percentage points`;
+  let finding = !gapC.length || !big ? '' : gapC.length === 1 ? `${nm(gapC[0])} have the biggest home and away gap: ${ha(gapC[0])} (${pp}).`
+    : `${list2(gapC.map(nm))} share the biggest home and away gap, ${pp}: ${list2(gapC.map(o => `${nm(o)} (${o.htv} of ${o.hg} at home, ${o.atv} of ${o.ag} away)`))}.`;
+  if (allAway.length) finding += ` Every away game has been picked for ${list2(allAway.map(o => `${nm(o)} (${o.atv} of ${o.ag})`))}.`;
+  if (allHome.length) finding += ` Every home game has been picked for ${list2(allHome.map(o => `${nm(o)} (${o.htv} of ${o.hg})`))}.`;
+  const haRows = rows.slice().sort((x, y) => y.atv / y.ag - x.atv / x.ag || y.htv / y.hg - x.htv / x.hg || SHORTP(x.t).localeCompare(SHORTP(y.t)))
+    .map(o => { const c = tColour(o.t) || '#334155';
+      return `<tr data-h="${(o.htv / o.hg).toFixed(4)}" data-a="${(o.atv / o.ag).toFixed(4)}"><td>${SLUG_OF[o.t] ? `<a class="tl" href="/${SLUG_OF[o.t]}/" style="color:${c};font-weight:800">${nm(o)}</a>` : `<span style="color:${c};font-weight:800">${nm(o)}</span>`}</td><td class="v">${o.htv}/${o.hg} <small>${pct(o.htv, o.hg)}%</small></td><td class="v">${o.atv}/${o.ag} <small>${pct(o.atv, o.ag)}%</small></td></tr>`; }).join('');
+  const homeAway = `<h2 class="hah" id="home-away">Home and away TV coverage</h2>
+<p class="fnote haf">${finding}</p>
+<div class="hasort" role="group" aria-label="Sort by"><span>Sort by</span><button type="button" data-s="a" class="on" aria-pressed="true">Away %</button><button type="button" data-s="h" aria-pressed="false">Home %</button></div>
+<table class="pt ha"><thead><tr><th>Club</th><th>Home on TV</th><th>Away on TV</th></tr></thead><tbody>${haRows}</tbody></table>
+<p class="fnote">Live UK TV games as a share of each club's home and away Premier League fixtures from ${fmt(first)} to ${fmt(last)}, including future games already confirmed for TV.</p>
+<style>.hah{font:800 19px/1.2 Outfit,'Outfit FbR','Outfit FbA',Inter,sans-serif;margin:22px 0 6px}.haf{margin:0 0 10px}.hasort{display:flex;gap:6px;align-items:center;margin:0 0 8px;font-size:13px;color:var(--muted)}.hasort button{font:600 13px/1 Inter,'Inter FbR','Inter FbA',sans-serif;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--text);cursor:pointer}.hasort button.on{background:var(--green);border-color:var(--green);color:#fff}.pt.ha td.v{white-space:nowrap;font-weight:700}.pt.ha td.v small{font-weight:500;color:var(--muted)}.pt.ha th:first-child{text-align:left}.pt.ha th:nth-child(n+2),.pt.ha td.v{text-align:right}</style>
+<script>(function(){var tb=document.querySelector('.pt.ha tbody'),bs=document.querySelectorAll('.hasort button');bs.forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.s,o=k==='a'?'h':'a';[].slice.call(tb.rows).sort(function(x,y){return y.dataset[k]-x.dataset[k]||y.dataset[o]-x.dataset[o]||x.textContent.localeCompare(y.textContent)}).forEach(function(r){tb.appendChild(r)});bs.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})})})})();</script>
+`;
   if (rows.length) extraPages.push({ slug: TVTABLE, crumb: 'Premier League TV table', h1: 'Premier League TV\u00a0table', h1c: 'Premier League', list: [], showComp: false,
     title: `Most televised Premier League teams 2026/27: the TV table | Couch Kick-Off`,
     desc: `Which Premier League clubs are on UK TV most this season? Every club's Sky Sports and TNT Sports picks, ranked. Updated daily.`,
     lead: `Which clubs are on UK TV most this season: ${same ? `${rows[0].g} games each` : 'every game'}, from ${fmt(first)} to ${fmt(last)}, with every TV pick announced.`,
     empty: `<table class="pt"><thead><tr><th></th><th>Club</th><th>On TV</th><th>Sky</th><th>TNT</th></tr></thead><tbody>${tr}</tbody></table>
 <p class="fnote">The rest are Saturday 3pm kick-offs, which can't be shown live in the UK. Built from the Premier League's official TV selections and our daily-checked listings, so it grows as new picks are announced.</p>
-` });
+${homeAway}` });
 }
 // ---- Latest Premier League TV picks (/premier-league-tv-picks/) ----
 // data/pl-picks.json records the UK date each PL game was first listed with a confirmed broadcaster ("-" = before our history).
