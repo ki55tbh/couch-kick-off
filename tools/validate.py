@@ -72,8 +72,16 @@ def main():
         _today = _dt.now(_Z('Europe/London')).strftime('%Y-%m-%d')
     except Exception:
         _today = _dt.now().strftime('%Y-%m-%d')
-    ROUTES = {'NOW': r'^Sky ', 'ITVX': r'^ITV', 'STV Player': r'^STV$', 'BBC iPlayer': r'^BBC (?!iPlayer)', 'Premier Sports Player': r'^Premier Sports(?! Player)'}
     _page = open('index.html', encoding='utf-8').read()
+    # The free rule and the dependent-route map live only in index.html; read them from there.
+    _rd = _re2.search(r"const ROUTE_DEP=\{(.*?)\};", _page)
+    ROUTES = dict(_re2.findall(r"'([^']+)':/(.*?)/", _rd.group(1))) if _rd else {}
+    if not ROUTES: errors.append('ROUTE_DEP not found in index.html')
+    if not _re2.search(r"const freeConf=m=>", _page): errors.append('freeConf not found in index.html')
+    # Single source: tools/build_pages.mjs must read FREE and ROUTE_DEP from index.html, never define its own copy.
+    _bp = open('tools/build_pages.mjs', encoding='utf-8').read()
+    if _re2.search(r"const\s+FREE\s*=\s*/|ROUTE_DEP\s*=\s*\{\s*'NOW'|ROUTE\s*=\s*\{\s*'NOW'", _bp) or "cut('const FREE = '" not in _bp:
+        errors.append('tools/build_pages.mjs has its own copy of the free rule; it must read FREE and ROUTE_DEP from index.html')
     _rm = _re2.search(r'const RAW = `(.*?)`;', _page, _re2.S)
     for l in (_rm.group(1).split('\n') if _rm else []):
         p = l.split('|')

@@ -106,7 +106,9 @@ for (const [lg, clubs] of Object.entries(SCOTTISH)) for (const t of clubs) LEAGU
 const TEAMS = Object.keys(LEAGUE_OF).sort((a, b) => a.localeCompare(b)).map(t => [t, slugify(t)]);
 const SLUG_OF = Object.fromEntries(TEAMS);
 const style = cut('<style>', '</style>') + '</style>';
-const FREE = /BBC|ITV|STV|S4C|YouTube|England App|Channel 4|Channel 5/;
+// The free rule lives only in index.html (FREE, ROUTE_DEP and freeConf): read it from there, never copy it here.
+// validate.py fails if a copy appears in this file.
+const { FREE, ROUTE_DEP, freeConf: freeConfShared } = new Function(cut('const FREE = ', '\nconst BRAND=[') + '\n; return { FREE, ROUTE_DEP, freeConf };')();
 const COMPS = ['Premier League', 'Champions League', 'Europa League', 'Conference League', 'Championship', 'League One', 'League Two',
   'Scottish Premiership', 'FA Cup', 'Carabao Cup', 'LaLiga', 'Serie A', 'Bundesliga'];
 // Permanent competition descriptions (no fixture dates, so Google's saved snippet never goes stale).
@@ -169,7 +171,7 @@ const swrap = t => esc(t).replace(/^(Sky )?Sports (?=\S)/, '$1<span class="sw">S
 const badges = m => m.ch.map(c => (c === 'Not on UK TV' || c === 'TV pick TBC') ? `<span class="b ${c === 'Not on UK TV' ? 'notv' : 'tbc'}">${esc(c)}</span>` :
   (/^Sky (Sports|Mix)/.test(c) ? bWrap(c, `<span class="b skyb"><span class="s1">${esc(c.split(' ')[0])}</span><span class="s2">${swrap(c.split(' ').slice(1).join(' '))}${ext(c)}</span></span>`) :
   (m.exp.includes(c) ? bWrap(c, `<span class="b exp" style="${expStyle(c)}" title="${esc(c)} holds the rights but hasn't confirmed this match yet">${swrap(c)}${ext(c)}</span>`) + '<button type="button" class="exptag" aria-expanded="false" title="What does Expected mean?">Expected</button>' :
-  bWrap(c, `<span class="b" style="${brandStyle(c)}">${swrap(c)}${ext(c)}</span>`)))).join('') + (realConf(m).some(c => FREE.test(c)) ? '<span class="freetag">FREE</span>' : '');
+  bWrap(c, `<span class="b" style="${brandStyle(c)}">${swrap(c)}${ext(c)}</span>`)))).join('') + (freeConfShared(m).length ? '<span class="freetag">FREE</span>' : '');
 const isTV = m => !m.ch.includes('Not on UK TV') && !m.ch.includes('TV pick TBC');
 const chanText = (m, all) => { const c = m.ch.filter(x => x !== 'NOW' && x !== 'HBO Max'); const l = c.length ? c : m.ch; return all ? l.join(', ') : l[0]; };
 
@@ -243,7 +245,6 @@ const shortDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { w
 const confChans = m => m.ch.filter(c => c !== 'TV pick TBC' && c !== 'Not on UK TV' && !m.exp.includes(c));
 // A dependent streaming route (NOW for Sky, ITVX for ITV, STV Player for STV, BBC iPlayer for a BBC channel, Premier Sports Player)
 // never counts as confirmed while its broadcaster is Expected on the same line ("Sky Sports+?,NOW" = unconfirmed).
-const ROUTE_DEP = { 'NOW': /^Sky /, 'ITVX': /^ITV/, 'STV Player': /^STV$/, 'BBC iPlayer': /^BBC (?!iPlayer)/, 'Premier Sports Player': /^Premier Sports(?! Player)/ };
 const realConf = m => confChans(m).filter(c => !(ROUTE_DEP[c] && m.exp.some(e => ROUTE_DEP[c].test(e))));
 function leadText(team, list) {
   const T = esc(team);
@@ -420,7 +421,7 @@ function card2(m, showComp) {
 function shareBlock(list, o = {}) {
   const BIG = new Function(src.match(/const BIG = \[.*?\];/)[0] + ' return BIG;')();
   const id = o.id || 'shareWk', HEAD = o.head || 'Football on TV this weekend', URL = o.url || `${SITE}/${WEEKEND}/`, MAXN = o.max || 15;
-  const FREE_RX = new Function(src.match(/const FREE = \/.*?\/;/)[0] + ' return FREE;')();
+  const FREE_RX = FREE;
   // Short team names, as on the cards (Newcastle, Man City, Nott'm Forest), so each game fits on one line
   const SHORT = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
   const items = list.filter(m => m.ch.some(c => c !== 'TV pick TBC' && c !== 'Not on UK TV')).map(m => ({ d: m.d, t: m.t, h: SHORT(m.h), a: SHORT(m.a), b: BIG.includes(m.c) ? 1 : 0,
@@ -568,8 +569,8 @@ for (const c of WCOMPS) {
 // stream (ITVX, STV Player, BBC iPlayer) never counts while its broadcaster is Expected (realConf).
 // Each game is sorted by how it can be watched, without guessing: "tv" = a confirmed free TV channel; "online" = only confirmed free
 // streams; "unknown" = a confirmed free broadcaster named without a channel or stream (e.g. just "BBC").
-const FREE_RX = new Function(src.match(/const FREE = \/.*?\/;/)[0] + ' return FREE;')();
-const freeConf = m => realConf(m).filter(c => FREE_RX.test(c));
+const FREE_RX = FREE;
+const freeConf = freeConfShared; // the same function the home page uses
 const FREE_TV = /^(BBC (One|Two|Three|Four)( (Wales|NI|Scotland))?|BBC Scotland|BBC (ALBA|Alba)|ITV[1-4]|STV|Channel [45]|S4C)$/;
 const FREE_ONLINE = /YouTube|iPlayer|ITVX|STV Player|BBC Sport (online|website)|England App|S4C Clic/;
 const freeRoute = m => { const f = freeConf(m); return f.some(c => FREE_TV.test(c)) ? 'tv' : f.some(c => FREE_ONLINE.test(c)) ? 'online' : 'unknown'; };
