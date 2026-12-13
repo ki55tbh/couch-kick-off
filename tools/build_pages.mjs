@@ -671,6 +671,98 @@ const A = '<!-- TEAMPAGES -->', B = '<!-- /TEAMPAGES -->';
 const i = src.indexOf(A), j = src.indexOf(B);
 if (i < 0 || j < 0) throw new Error('TEAMPAGES markers missing from index.html');
 const compLinks = `<p class="teamlinks"><a href="/${WEEKEND}/">Football on TV this weekend</a> · <a href="/${FREEPG}/">Free football on TV</a> · <a href="/${WOMENPG}/">Women's football on TV</a> · ` + COMPS.map(c => `<a href="/${compSlug(c)}/">${esc(c)} on TV</a>`).join(' · ') + ' · <a href="/premier-league-tv-table/">Premier League TV table</a> · <a href="/premier-league-tv-picks/">Latest Premier League TV picks</a></p>';
+
+// ---- "Confirmed TV picks so far" (About section), written from the fixture data on every build ----
+// Status of each fixture: confirmed (at least one channel without "?"), resolved but not televised ("Not on UK TV"),
+// or unresolved (Expected only, or "TV pick TBC"). A fixture counts once however many broadcasters it has.
+// Only rights notes are written by hand (no dates or counts), so the block can't go stale. Review the notes each summer.
+const PICK_ORDER = ['Premier League', 'Championship', 'League One', 'League Two', 'EFL Trophy', 'FA Cup', 'Carabao Cup',
+  'Scottish Premiership', 'Scottish Cup', 'Champions League', 'Europa League', 'Conference League', 'LaLiga', 'Copa del Rey',
+  'Serie A', 'Bundesliga', "Women's Super League", "Women's Champions League", "Women's FA Cup"];
+const PICK_NOTE = {
+  'Premier League': 'Sky Sports and TNT Sports.',
+  'Championship': 'Sky Sports, with selected games on ITV. Every midweek and Bank Holiday game is live, most on Sky Sports+.',
+  'League One': 'Sky Sports.', 'League Two': 'Sky Sports.', 'EFL Trophy': 'Sky Sports+.',
+  'FA Cup': 'TNT Sports and the BBC.', 'Carabao Cup': 'Sky Sports, with selected games on ITV.',
+  'Scottish Premiership': 'Sky Sports and Premier Sports.', 'Scottish Cup': 'BBC Scotland and Premier Sports.',
+  'Champions League': 'TNT Sports. Prime Video takes one Tuesday game each week.', 'Europa League': 'TNT Sports and HBO Max.',
+  'Conference League': 'HBO Max, some also on TNT Sports.',
+  'LaLiga': "Premier Sports, one game a week on Disney+. Saturday 3:15pm games can't be shown live.", 'Copa del Rey': 'Premier Sports.',
+  'Serie A': "DAZN, a few on TNT Sports and BBC ALBA. Saturday games in the 2:45pm to 5:15pm blackout can't be shown live.",
+  'Bundesliga': 'Fridays free on BBC iPlayer, Saturday 5:30pm on Sky Sports, Sundays on Prime Video pay-per-view. Saturday 2:30pm games have no UK broadcaster.',
+  "Women's Super League": 'Sky Sports, the BBC and the WSL YouTube channel.',
+  "Women's Champions League": 'Disney+, selected matches free on the BBC.', "Women's FA Cup": 'TNT Sports and Channel 4.' };
+const PICK_CUPS = new Set(['FA Cup', 'Carabao Cup', 'EFL Trophy', 'Scottish Cup', 'Copa del Rey', "Women's FA Cup", 'Premier Sports Cup']);
+function picksBlock(data, today) {
+  const dayN = d => Date.parse(d + 'T12:00:00Z') / 864e5;
+  const horizon = addDays(today, 112);
+  const fd = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const rng = (a, b) => a === b ? fd(a) : (a.slice(0, 7) === b.slice(0, 7) ? `${+a.slice(8)} to ${fd(b)}` : `${fd(a)} to ${fd(b)}`);
+  const WORD = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+  const big = n => n < WORD.length ? WORD[n] : String(n);
+  const pl = (n, w) => n === 1 ? w : w + 's';
+  const yr = +today.slice(0, 4), seasonEnd = (+today.slice(5, 7) >= 7 ? yr + 1 : yr) + '-05-01';
+  // A streaming route (NOW for Sky, ITVX for ITV, STV Player, BBC iPlayer, Premier Sports Player) never confirms a game on its own
+  // when its parent broadcaster is only Expected for that game: "Sky Sports+?,NOW" stays unconfirmed.
+  const ROUTE = { 'NOW': /^Sky /, 'ITVX': /^ITV/, 'STV Player': /^STV$/, 'BBC iPlayer': /^BBC (?!iPlayer)/, 'Premier Sports Player': /^Premier Sports(?! Player)/ };
+  const realConf = m => confChans(m).filter(c => !(ROUTE[c] && m.exp.some(e => ROUTE[c].test(e))));
+  const status = m => m.ch.includes('Not on UK TV') ? 'notv' : realConf(m).length ? 'conf' : 'und';
+  const byC = new Map(), allLast = new Map(), seen = new Set();
+  for (const m of data) {
+    if (!m.a || m.d === 'TBC' || m.d < today) continue;
+    const k = m.d + '|' + m.h + '|' + m.a + '|' + m.c; if (seen.has(k)) continue; seen.add(k);
+    if (!allLast.has(m.c) || m.d > allLast.get(m.c)) allLast.set(m.c, m.d);
+    if (m.d > horizon) continue;
+    if (!byC.has(m.c)) byC.set(m.c, []);
+    byC.get(m.c).push({ d: m.d, s: status(m), all: m.ch.includes('Not on UK TV') || m.ch.includes('TV pick TBC') });
+  }
+  const comps = [...byC.keys()].filter(c => PICK_ORDER.includes(c) && byC.get(c).some(x => x.s === 'conf'))
+    .sort((a, b) => ((PICK_ORDER.indexOf(a) + 1) || 99) - ((PICK_ORDER.indexOf(b) + 1) || 99) || a.localeCompare(b));
+  const items = [];
+  for (const c of comps) {
+    const v = byC.get(c).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+    const unit = PICK_CUPS.has(c) ? 'tie' : 'game';
+    const full = allLast.get(c) >= seasonEnd && v.some(x => x.s !== 'conf');
+    // Complete dataset: the competition lists games that aren't televised too (TV pick TBC / Not on UK TV), so a date claim covers every fixture.
+    // Partial dataset: only televised games are listed, so more could still be added.
+    const complete = v.some(x => x.all);
+    // The run of televised or undecided games, ending at a gap of more than four weeks (so a final listed months ahead can't stretch it)
+    const tv = v.filter(x => x.s !== 'notv');
+    let runEnd = tv[0].d; for (const x of tv.slice(1)) { if (dayN(x.d) - dayN(runEnd) > 28) break; runEnd = x.d; }
+    const win = v.filter(x => x.d <= runEnd);
+    const firstUnd = win.find(x => x.s === 'und');
+    const nConf = win.filter(x => x.s === 'conf').length, nUnd = win.filter(x => x.s === 'und').length;
+    if (!nConf) continue; // nothing confirmed in the next run of games (e.g. only a later fixture is confirmed)
+    // Complete through a date only if every fixture on that date and every earlier date is resolved
+    const before = firstUnd ? win.filter(x => x.d < firstUnd.d) : win;
+    const completeEnd = before.some(x => x.s === 'conf') ? before[before.length - 1].d : null;
+    let txt;
+    const upTo = d => complete ? `TV selections confirmed through ${fd(d)}.` : `Confirmed TV games listed up to ${fd(d)}.`;
+    if (!firstUnd) txt = win[0].d === runEnd ? `${nConf} ${pl(nConf, unit)} confirmed for ${fd(runEnd)}.` : upTo(runEnd);
+    else if (completeEnd && (full || !win.some(x => x.s === 'conf' && x.d > firstUnd.d))) txt = upTo(completeEnd);
+    else if (dayN(runEnd) - dayN(win[0].d) <= 7) txt = `${nConf} of ${win.length} ${pl(win.length, unit)} confirmed for ${rng(win[0].d, runEnd)}.`;
+    else txt = `${nConf} confirmed TV ${pl(nConf, unit)} ${complete ? 'through' : 'listed up to'} ${fd(runEnd)}. ${big(nUnd)} awaiting confirmation.`;
+    if (full) txt += ' Full season listed.';
+    if (PICK_NOTE[c]) txt += ' ' + PICK_NOTE[c];
+    items.push({ c, txt, nConf, nUnd });
+  }
+  const html = `  <p>Broadcasters pick games in batches, usually a few weeks ahead. Confirmed TV selections as of ${longDate(today)}, checked every morning. Where the full season is listed, later games show their date and await a TV pick.</p>\n  <ul>\n` +
+    items.map(x => `    <li><b>${esc(x.c)}:</b> ${esc(x.txt)}</li>`).join('\n') +
+    `\n  </ul>\n`;
+  return { html, items };
+}
+// Sanity checks before the block replaces the old one; if any fail, keep the committed block and warn.
+function picksValid({ html, items }) {
+  const bad = [];
+  if (items.length < 5) bad.push(`only ${items.length} competitions`);
+  if (!items.some(x => x.c === 'Premier League')) bad.push('Premier League missing');
+  for (const x of items) {
+    if (!(Number.isInteger(x.nConf) && x.nConf > 0 && Number.isInteger(x.nUnd) && x.nUnd >= 0)) bad.push(`bad counts for ${x.c}`);
+    if (!/^[A-Z0-9][^<>]*\.$/.test(x.txt)) bad.push(`bad wording for ${x.c}`);
+  }
+  if (/undefined|NaN|Invalid Date|null/.test(html)) bad.push('undefined, NaN or invalid date in output');
+  return bad;
+}
 let mainHTML = src.slice(0, i + A.length) + '\n  <h3>This weekend and competitions</h3>\n  ' + compLinks + '\n  <h3>Team pages</h3>\n  ' + links + '\n  ' + src.slice(j);
 // Build fingerprint: a hash of the page with the daily data stripped out. The page's swipe refresh compares it:
 // same fingerprint = only the TV data changed, so it updates in place; different = the design or code changed, so it reloads.
@@ -686,6 +778,13 @@ const codeOnly = mainHTML
 const fp = createHash('sha1').update(codeOnly).digest('hex').slice(0, 12);
 if (!/<meta name="ck-build" content="[^"]*">/.test(mainHTML)) throw new Error('ck-build meta missing from index.html');
 mainHTML = mainHTML.replace(/<meta name="ck-build" content="[^"]*">/, `<meta name="ck-build" content="${fp}">`);
+{
+  const pk = picksBlock(data, ukToday), bad = picksValid(pk);
+  const re = /(<!--picks:start-->\n)[\s\S]*?(  <!--picks:end-->)/;
+  if (!re.test(mainHTML)) throw new Error('picks markers missing from index.html');
+  if (bad.length) console.warn('WARNING: Confirmed TV picks block not updated (kept the previous one): ' + bad.join('; '));
+  else mainHTML = mainHTML.replace(re, (_, s, e) => s + pk.html + e);
+}
 // Page not found: GitHub Pages serves /404.html for any missing address. Same look as the other pages, not in the sitemap, not indexed.
 {
   let html = listPage({ slug: '404', crumb: 'Page not found', h1: 'Page not found', list: [], showComp: false,

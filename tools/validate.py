@@ -60,6 +60,21 @@ def main():
     r = subprocess.run(['python3', 'tools/shadow_check.py', '--leak-only'], capture_output=True, text=True)
     if r.returncode == 2:
         errors.append('shadow data leak: ' + r.stdout.strip()[:800])
+    # "Confirmed TV picks so far" block in the About section (written by build_pages.mjs from the data)
+    import re as _re
+    page = open('index.html', encoding='utf-8').read()
+    mk = _re.search(r'<!--picks:start-->(.*?)<!--picks:end-->', page, _re.S)
+    if not mk:
+        errors.append('Confirmed TV picks block: markers missing')
+    else:
+        blk = mk.group(1); lis = _re.findall(r'<li>(.*?)</li>', blk)
+        if len(lis) < 5: errors.append(f'Confirmed TV picks block: only {len(lis)} items')
+        if 'Premier League:' not in blk: errors.append('Confirmed TV picks block: Premier League missing')
+        if _re.search(r'undefined|NaN|Invalid Date|null', blk): errors.append('Confirmed TV picks block: undefined, NaN or invalid date')
+        for li in lis:
+            if not _re.fullmatch(r"<b>[^<]+:</b> [A-Z0-9][^<]*\.", li): errors.append('Confirmed TV picks block: badly formed item: ' + li[:80])
+            for n in _re.findall(r'(\d+) of (\d+)', li):
+                if int(n[0]) > int(n[1]) or int(n[1]) == 0: errors.append('Confirmed TV picks block: bad count: ' + li[:80])
     if errors:
         print('VALIDATION FAILED:\n- ' + '\n- '.join(errors))
         sys.exit(1)
