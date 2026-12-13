@@ -53,6 +53,25 @@ Record the missing list BEFORE adding anything, then add each confirmed missing 
 
 Also check the past week's official fixture-change announcements (SPFL, EFL, Premier League, FA, UEFA and club news, including games moved for cup finals, cup ties or European fixtures) for any listed game on ANY date, not just the next 7 days. Fix a moved or postponed game from the official announcement, and report each one as a fixture error.
 
+## Step 3c: cross-check against Live Football On TV (next 14 days)
+
+Open https://www.live-footballontv.com/ (the full UK listing for each of the next 14 days, today to today+13) and compare it with RAW, men's and women's games, in every competition Couch Kick-Off covers. Record which dates you actually managed to compare. If any date could not be opened or read, this check is PARTIAL and the report must name the missing dates.
+
+Match games by competition and both teams first, then compare date and kick-off, so a moved fixture shows as "date or time differs", not as one missing game plus one extra one. For each game where the two disagree, record one line:
+- **Not listed by us**: a live UK game on their list, in a competition we cover, with no RAW line for that competition and those teams.
+- **Channel differs**: a broadcaster on their list that our line doesn't have (e.g. ITV1 alongside Sky), or the other way round.
+- **Date or time differs**: same competition and teams, different date or kick-off.
+- **Competition not covered**: a live UK game in a competition Couch Kick-Off doesn't list at all (no COMP code). Never add these. List them separately for Gareth to consider.
+
+Then investigate each difference (not the "competition not covered" ones) against an independent official source (broadcaster, competition, club, or an official blanket statement, as in Step 2). Their listing is never enough on its own:
+- **Officially confirmed:** treat it like any other Step 2 or Step 3 finding. Fix it in Step 4 and count it there.
+- **Their listing only, no official source found:** change nothing. Do not add the game, do not add an Expected channel, do not remove anything. Report it as UNRESOLVED.
+- **Official source contradicts their listing:** change nothing and note it as their error.
+
+For every confirmed gap, give the likely reason the daily update missed it, using one of these: competition not in the daily checklist; broadcaster not checked for that competition (e.g. ITV's Championship picks); source page unreadable or geoblocked; announced after the last daily run; a slip (the instruction existed but wasn't followed); unknown (when the reason can't be established).
+
+Never quote their listing as the source for a change. If the site can't be opened at all, say so in the report and skip this step (completeness stays as Step 3 found it).
+
 ## Step 4: fix confirmed errors only
 
 - Correct each INCORRECT fixture or broadcast from the official source (keep team spellings and formats). Promote Expected lines an official source now confirms. Never change UNVERIFIED items and never remove a "?" without official confirmation. Never guess.
@@ -110,6 +129,17 @@ Trend: method 2 weeks from AUDITS, oldest first. List method 1 weeks separately,
 If either coverage figure is below 75%, say plainly that that accuracy figure is weak evidence this week.
 
 Then short lines for each error found (say whether it was a fixture or broadcast error), each missing game added, and each unverified item, with sources.
+
+Then a section headed "Live Football On TV cross-check":
+```
+Dates compared: <list of dates> (FULL / PARTIAL: could not compare <dates>)
+Differences found: N
+- Fixed (official source): N  <one line each: game, what changed, official source, likely reason>
+- Unresolved (their listing only): N  <one line each, for Gareth to decide>
+- Their error (official source contradicts them): N
+Competitions not covered by Couch Kick-Off: <competition: example games>, or None. Not added; for Gareth to consider.
+Repeated reasons: <any reason seen 2 or more times, so Gareth can decide whether the daily checklist needs a new line>, or None
+```
 
 Then a section headed "Prime Video PPV exceptions" listing each one, or "None".
 
