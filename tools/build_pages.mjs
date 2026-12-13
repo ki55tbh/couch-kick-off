@@ -252,7 +252,7 @@ const realConf = m => confChans(m).filter(c => !(ROUTE_DEP[c] && m.exp.some(e =>
 function leadText(team, list) {
   const T = esc(team);
   if (!list.length) return `No ${T} games are listed for UK TV right now. We add televised games as soon as they're announced.`;
-  const m = list.find(x => confChans(x).length);
+  const m = list.find(x => realConf(x).length);
   const when = g => g.t === 'TBC' ? `${shortDay(g.d)} (kick-off time to be confirmed)` : `${shortDay(g.d)} at ${g.t}`;
   const vs = g => { const opp = esc(g.h === team ? g.a : g.h); return VENUES[`${g.d}|${g.h}|${g.a}`] ? `against ${opp}` : g.h === team ? `at home to ${opp}` : `away to ${opp}`; };
   const main = l => (l.filter(x => x !== 'NOW' && x !== 'HBO Max').length ? l.filter(x => x !== 'NOW' && x !== 'HBO Max') : l)[0];
@@ -262,7 +262,22 @@ function leadText(team, list) {
     return `No ${T} games are confirmed for UK TV yet. Their upcoming fixtures are below, and we add each TV pick as soon as the broadcaster announces it.`;
   }
   const poss = /s$/.test(team) ? `${T}'` : `${T}'s`;
-  return `${poss} next confirmed TV game is ${vs(m)} on ${when(m)}, live on ${esc(main(confChans(m)))}.`;
+  return `${poss} next confirmed TV game is ${vs(m)} on ${when(m)}, live on ${esc(main(realConf(m)))}.`;
+}
+// The intro names the next game, so it must move on when that game finishes, without waiting for tomorrow's build.
+// One version per point where it would change (each listed game's finish time from endAt, no limit); the page shows the
+// version whose time hasn't passed, on load, every 5 minutes and when the page comes back into view. The last version
+// (time 0) covers everything after the last listed game finishes.
+function leadHTML(team, list) {
+  const ends = [...new Set(list.map(endAt).filter(Boolean))].sort((x, y) => x - y);
+  const v = []; let prev = -Infinity;
+  for (const e of [...ends, 0]) {
+    const txt = leadText(team, list.filter(m => { const x = endAt(m); return !x || x > prev; }));
+    if (v.length && v[v.length - 1][1] === txt) v[v.length - 1][0] = e; else v.push([e, txt]);
+    prev = e;
+  }
+  const now = Date.now(), cur = (v.find(x => x[0] === 0 || x[0] > now) || v[v.length - 1])[1];
+  return `<span class="lt"${v.length > 1 ? ` data-v="${esc(JSON.stringify(v))}"` : ''}>${cur}</span>`;
 }
 // Premier League TV table numbers, worked out once and shared by the table page and the 20 PL team pages.
 let PLTV = null;
@@ -370,7 +385,7 @@ ${style}
 <a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"><script>if(Date.now()<Date.parse('2027-01-03T00:00:00Z')){var i=document.currentScript.previousElementSibling;i.src='/logo-xmas.webp';i.height=372;i.classList.add('xmas')}</script></a>
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(team)}${tsh.btn}</nav>
 ${/ Women$/.test(team) || LEAGUE_OF[team] === "Women's Super League" ? womenH1(team) : `<h1 class="th1"><span${tStyle(team)}>${esc(team)}</span> on TV</h1>`}
-<p class="lead">${leadText(team, list)}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
+<p class="lead">${leadHTML(team, list)}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
 ${LEAGUE_OF[team] === 'Premier League' ? tvLine(team) : ''}${next ? '' : whereBox(team)}
 <div class="calwrap"><button type="button" class="calbtn-h" id="calOpen" aria-expanded="false" data-sl="${slug}" data-t="${esc(team)}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Add ${esc(team)} games to your calendar</button><div class="calmenu" id="calMenu" hidden></div></div>${tsh.js}
 ${months}
@@ -378,7 +393,7 @@ ${months}
 ${navLinks()}
 <p class="tfoot">A solid badge means the broadcaster has confirmed the match. An outlined badge marked Expected means it holds the rights but hasn't confirmed this game yet. Saturday 3pm games generally aren't shown live in the UK, except on a few dates each season. Spotted a mistake? Email <a href="mailto:hello@couchkickoff.co.uk">hello@couchkickoff.co.uk</a>.<br><br>Couch Kick-Off is independent and not connected to ${esc(team)}, any league or any broadcaster. <a href="/#about">About</a><br><br>© 2026 Couch Kick-Off. All rights reserved.</p>
 </main>
-<script>(function(){function f(){var n=Date.now();document.querySelectorAll('.m[data-end]').forEach(function(e){if(+e.dataset.end<n)e.remove()});document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()})}f();setInterval(f,3e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)f()})})();</script>
+<script>(function(){function f(){var n=Date.now();document.querySelectorAll('.m[data-end]').forEach(function(e){if(+e.dataset.end<n)e.remove()});document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()});var L=document.querySelector('.lead .lt[data-v]');if(L){var v=JSON.parse(L.dataset.v);for(var i=0;i<v.length;i++){if(v[i][0]===0||v[i][0]>n){if(L.innerHTML!==v[i][1])L.innerHTML=v[i][1];break}}}}f();setInterval(f,3e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)f()})})();</script>
 <script>(function(){var b=document.getElementById('calOpen'),m=document.getElementById('calMenu');if(!b)return;var u=navigator.userAgent,dev=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'apple':/Android/i.test(u)?'google':'';if(/Android/i.test(u)){b.parentNode.hidden=true;return}var sl=b.dataset.sl,t=b.dataset.t,web='webcal://couchkickoff.co.uk/'+sl+'/calendar.ics',L={apple:web,google:'https://calendar.google.com/calendar/render?cid='+encodeURIComponent(web),outlook:'https://outlook.live.com/calendar/0/addfromweb?url='+encodeURIComponent('https://couchkickoff.co.uk/'+sl+'/calendar.ics')+'&name='+encodeURIComponent(t+' on TV')};
 b.addEventListener('click',function(e){e.stopPropagation();if(dev==='apple'){location.href=L.apple;return}if(dev==='google'){window.open(L.google,'_blank','noopener');return}if(m.hidden){m.innerHTML='<a href="'+L.apple+'">Apple</a><a href="'+L.google+'" target="_blank" rel="noopener">Google</a><a href="'+L.outlook.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener">Outlook</a><small>Every TV game, with a reminder an hour before. Updates itself as new games are picked. In Google Calendar, turn on notifications for it to get reminders.</small>'}m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))});document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}})})();</script>
 <!-- Cloudflare Web Analytics -->
