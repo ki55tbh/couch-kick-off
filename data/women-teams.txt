@@ -30,3 +30,7 @@ Roma|Roma Women|Roma|no
 Servette|Servette Women|-|no
 Tottenham Hotspur|Tottenham Hotspur Women|Tottenham Hotspur|no
 West Ham United|West Ham United Women|West Ham United|no
+Nottingham Forest|Nottingham Forest Women|Nottingham Forest|no
+Sunderland|Sunderland Women|Sunderland|no
+Ipswich Town|Ipswich Town Women|Ipswich Town|no
+Southampton|Southampton Women|Southampton|no

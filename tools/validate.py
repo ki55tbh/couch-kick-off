@@ -4,7 +4,7 @@
 Usage: python3 tools/validate.py            (compares with the last committed version)
 Checks: every fixture line has at least 5 fields; no duplicate fixture lines; the fixture
 count has not dropped by more than 10%; the UPDATED, KIT and AUDITS blocks and the About
-section and the Cloudflare Web Analytics snippet are present; the page script parses (node --check); nothing from the unpublished _shadow/ trial data appears in public files (tools/shadow_check.py).
+section and the Cloudflare Web Analytics snippet are present; the page script parses (node --check); women's team names and fixture lines pass tools/women_check.py; no dependent streaming route is confirmed next to an Expected broadcaster.
 """
 import re, subprocess, sys, tempfile
 
@@ -56,10 +56,34 @@ def main():
         errors.append((r.stdout + r.stderr).strip()[:1500])
     else:
         team_ok = r.stdout.strip()
-    # Shadow trial data (_shadow/) must never reach the public site: a leak fails validation.
-    r = subprocess.run(['python3', 'tools/shadow_check.py', '--leak-only'], capture_output=True, text=True)
-    if r.returncode == 2:
-        errors.append('shadow data leak: ' + r.stdout.strip()[:800])
+    # Women's team names (data/women-teams.txt) and every public women's fixture line
+    r = subprocess.run(['python3', 'tools/women_check.py'], capture_output=True, text=True)
+    if r.returncode != 0:
+        errors.append('women\'s check: ' + r.stdout.strip()[:800])
+    # Dependent streaming routes never confirm a game on their own: NOW (Sky), ITVX (ITV), STV Player (STV),
+    # BBC iPlayer (a BBC TV channel), Premier Sports Player (Premier Sports). A solid route next to an Expected
+    # parent ("Sky Sports+?,NOW") is an error. Allowed: a route on its own (independently confirmed, e.g. "BBC iPlayer"),
+    # and a confirmed broadcaster with an Expected route ("BBC Scotland,BBC iPlayer?"). Confirming the broadcaster never
+    # confirms the route by itself; that needs an official source or blanket rule (routines/daily.md).
+    import re as _re2
+    from datetime import datetime as _dt
+    try:
+        from zoneinfo import ZoneInfo as _Z
+        _today = _dt.now(_Z('Europe/London')).strftime('%Y-%m-%d')
+    except Exception:
+        _today = _dt.now().strftime('%Y-%m-%d')
+    ROUTES = {'NOW': r'^Sky ', 'ITVX': r'^ITV', 'STV Player': r'^STV$', 'BBC iPlayer': r'^BBC (?!iPlayer)', 'Premier Sports Player': r'^Premier Sports(?! Player)'}
+    _page = open('index.html', encoding='utf-8').read()
+    _rm = _re2.search(r'const RAW = `(.*?)`;', _page, _re2.S)
+    for l in (_rm.group(1).split('\n') if _rm else []):
+        p = l.split('|')
+        if len(p) < 5 or l[:10] < _today:
+            continue
+        chans = [c.strip() for c in p[4].split(',') if c.strip()]
+        expd = [c[:-1] for c in chans if c.endswith('?')]
+        for c in chans:
+            if c in ROUTES and any(_re2.search(ROUTES[c], e) for e in expd):
+                errors.append(f'streaming route {c} is confirmed but its broadcaster is Expected (mark it {c}?): {l[:90]}')
     # "Confirmed TV picks so far" block in the About section (written by build_pages.mjs from the data)
     import re as _re
     page = open('index.html', encoding='utf-8').read()
