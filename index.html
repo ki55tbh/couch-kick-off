@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="80fc8122cffe">
+<meta name="ck-build" content="ee2199daa07e">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2484,6 +2484,10 @@ const DATA_ALL=data.slice();
 
 // ---------- State ----------
 const FREE = /BBC|ITV|STV|S4C|YouTube|England App|Channel 4|Channel 5/;
+// Confirmed free channels only (same rule as the free football page): never an Expected channel, and never a dependent stream
+// (NOW, ITVX, STV Player, BBC iPlayer, Premier Sports Player) while its broadcaster is Expected on the same line.
+const ROUTE_DEP={'NOW':/^Sky /,'ITVX':/^ITV/,'STV Player':/^STV$/,'BBC iPlayer':/^BBC (?!iPlayer)/,'Premier Sports Player':/^Premier Sports(?! Player)/};
+const freeConf=m=>m.ch.filter(c=>FREE.test(c)&&!m.exp.includes(c)&&!(ROUTE_DEP[c]&&m.exp.some(e=>ROUTE_DEP[c].test(e))));
 // Broadcaster brand colours: [background, text, border]
 const BRAND=[
   [/Main Event/,'linear-gradient(90deg,#d6001c 0 50%,#00338d 50% 100%)','#fff','#00338d'],
@@ -2525,7 +2529,7 @@ function cls(c){
 const GROUPS = [
   ['All',()=>true],
   ['★ My favourites',m=>isFav(m)||isFavComp(m.c)],
-  ['Free',m=>m.ch.some(c=>FREE.test(c))],
+  ['Free',m=>freeConf(m).length>0],
   ['Sky Sports',m=>m.ch.some(c=>/Sky|NOW/.test(c))],
   ['TNT Sports',m=>m.ch.some(c=>/TNT|HBO/.test(c))],
   ['BBC',m=>m.ch.some(c=>/BBC/.test(c))],
@@ -2771,7 +2775,7 @@ function repLink(m){const who=m.a?`${m.h} v ${m.a}`:m.h;const chans=m.ch.map(c=>
   return `<a class="rep" href="mailto:${REPORT_TO}?subject=${encodeURIComponent('Couch Kick-Off: mistake in '+who)}&body=${encodeURIComponent(body)}" title="Report a mistake in this listing">Report</a>`}
 function card(m,showDate){
   const swrap=t=>esc(t).replace(/^(Sky )?Sports (?=\S)/,'$1<span class="sw">Sports </span>');
-  const badges=m.ch.map(c=>(c==='Not on UK TV'||c==='TV pick TBC')?`<span class="b ${c==='Not on UK TV'?'notv':'tbc'}">${esc(c)}</span>`:(/^Sky (Sports|Mix)/.test(c)?bWrap(c,`<span class="b skyb"><span class="s1">${esc(c.split(' ')[0])}</span><span class="s2">${swrap(c.split(' ').slice(1).join(' '))}${ext(c)}</span></span>`):(m.exp.includes(c)?bWrap(c,`<span class="b exp" style="${expStyle(c)}" title="${esc(c)} holds the rights but hasn't confirmed this match yet">${swrap(c)}${ext(c)}</span>`)+(c===m.ch.filter(x=>m.exp.includes(x)).pop()?`<button type="button" class="exptag" aria-expanded="false" title="What does Expected mean?">Expected</button>`:''):bWrap(c,`<span class="b" style="${brandStyle(c)}">${swrap(c)}${ext(c)}</span>`)))).join('')+(m.ch.some(c=>FREE.test(c))?'<span class="freetag">FREE</span>':'');
+  const badges=m.ch.map(c=>(c==='Not on UK TV'||c==='TV pick TBC')?`<span class="b ${c==='Not on UK TV'?'notv':'tbc'}">${esc(c)}</span>`:(/^Sky (Sports|Mix)/.test(c)?bWrap(c,`<span class="b skyb"><span class="s1">${esc(c.split(' ')[0])}</span><span class="s2">${swrap(c.split(' ').slice(1).join(' '))}${ext(c)}</span></span>`):(m.exp.includes(c)?bWrap(c,`<span class="b exp" style="${expStyle(c)}" title="${esc(c)} holds the rights but hasn't confirmed this match yet">${swrap(c)}${ext(c)}</span>`)+(c===m.ch.filter(x=>m.exp.includes(x)).pop()?`<button type="button" class="exptag" aria-expanded="false" title="What does Expected mean?">Expected</button>`:''):bWrap(c,`<span class="b" style="${brandStyle(c)}">${swrap(c)}${ext(c)}</span>`)))).join('')+(freeConf(m).length?'<span class="freetag">FREE</span>':'');
   const pending=m.ch.includes('TV pick TBC'); const notv=m.ch.includes('Not on UK TV');
   const live=isLive(m)&&!notv&&!pending;
   const tcol=isFav(m)?teamColour(isFavTeam(m.h)?m.h:m.a):null;
@@ -2942,7 +2946,7 @@ function shareText(list){const all=list.filter(m=>shareCh(m).length),MAX=15,url=
   const out=['📺 *'+shareTitle()+'*'];let last='';
   tv.slice(0,MAX).forEach(m=>{if(m.d!==last){out.push('','*'+new Date(m.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}).toUpperCase()+'*');last=m.d}else out.push('');
     const ch=shareCh(m),conf=ch.filter(c=>!m.exp.includes(c)),use=(conf.length?conf:ch).slice(0,2),fav=isFavTeam(m.h)||isFavTeam(m.a);
-    out.push(`${m.t}  *${short(m.h)} v ${short(m.a)}*${fav?' ⭐':''}`,`_${use.join(', ')}${conf.length?'':' (expected)'}_${use.every(c=>FREE.test(c))?' 🆓':''}`)});
+    out.push(`${m.t}  *${short(m.h)} v ${short(m.a)}*${fav?' ⭐':''}`,`_${use.join(', ')}${conf.length?'':' (expected)'}_${conf.length&&use.every(c=>FREE.test(c))?' 🆓':''}`)});
   const left=all.length-Math.min(tv.length,MAX);out.push('');if(left>0)out.push(`+ ${left} more ${left===1?'game':'games'} on TV`);
   out.push(url);return out.join('\n')}
 document.addEventListener('click',async e=>{if(!e.target.closest('#shareWk')||!shareList)return;const text=shareText(shareList);

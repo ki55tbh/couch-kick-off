@@ -169,7 +169,7 @@ const swrap = t => esc(t).replace(/^(Sky )?Sports (?=\S)/, '$1<span class="sw">S
 const badges = m => m.ch.map(c => (c === 'Not on UK TV' || c === 'TV pick TBC') ? `<span class="b ${c === 'Not on UK TV' ? 'notv' : 'tbc'}">${esc(c)}</span>` :
   (/^Sky (Sports|Mix)/.test(c) ? bWrap(c, `<span class="b skyb"><span class="s1">${esc(c.split(' ')[0])}</span><span class="s2">${swrap(c.split(' ').slice(1).join(' '))}${ext(c)}</span></span>`) :
   (m.exp.includes(c) ? bWrap(c, `<span class="b exp" style="${expStyle(c)}" title="${esc(c)} holds the rights but hasn't confirmed this match yet">${swrap(c)}${ext(c)}</span>`) + '<button type="button" class="exptag" aria-expanded="false" title="What does Expected mean?">Expected</button>' :
-  bWrap(c, `<span class="b" style="${brandStyle(c)}">${swrap(c)}${ext(c)}</span>`)))).join('') + (m.ch.some(c => FREE.test(c)) ? '<span class="freetag">FREE</span>' : '');
+  bWrap(c, `<span class="b" style="${brandStyle(c)}">${swrap(c)}${ext(c)}</span>`)))).join('') + (realConf(m).some(c => FREE.test(c)) ? '<span class="freetag">FREE</span>' : '');
 const isTV = m => !m.ch.includes('Not on UK TV') && !m.ch.includes('TV pick TBC');
 const chanText = (m, all) => { const c = m.ch.filter(x => x !== 'NOW' && x !== 'HBO Max'); const l = c.length ? c : m.ch; return all ? l.join(', ') : l[0]; };
 
@@ -430,7 +430,7 @@ function shareBlock(list, o = {}) {
   const js = `<script>(function(){var G=${JSON.stringify(items).replace(/</g, '\\u003c')},U=${JSON.stringify(URL)};
 function txt(){var n=Date.now(),all=G.filter(function(m){return !m.ko||m.ko+150*60000>n}),MAX=${MAXN},tv=all;if(all.length>MAX&&${o.max ? 'false' : 'true'}){var b=all.filter(function(m){return m.b});if(b.length)tv=b}
 var F=${FREE_RX},o=['\\u{1F4FA} *'+${JSON.stringify(HEAD).replace(/</g, '\\u003c')}+'*'],last='';tv.slice(0,MAX).forEach(function(m){if(m.d!==last){o.push('','*'+new Date(m.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}).toUpperCase()+'*');last=m.d}else o.push('');
-var c=m.ch.filter(function(x){return m.x.indexOf(x)<0}),u=(c.length?c:m.ch).slice(0,2);o.push(m.t+'  *'+m.h+' v '+m.a+'*','_'+u.join(', ')+(c.length?'':' (expected)')+'_'+(u.every(function(x){return F.test(x)})?' \\u{1F193}':''))});
+var c=m.ch.filter(function(x){return m.x.indexOf(x)<0}),u=(c.length?c:m.ch).slice(0,2);o.push(m.t+'  *'+m.h+' v '+m.a+'*','_'+u.join(', ')+(c.length?'':' (expected)')+'_'+(c.length&&u.every(function(x){return F.test(x)})?' \\u{1F193}':''))});
 var left=all.length-Math.min(tv.length,MAX);o.push('');if(left>0)o.push('+ '+left+' more '+(left===1?'game':'games')+' on TV');o.push(U);return o.join('\\n')}
 document.getElementById('${id}').addEventListener('click',function(){var t=txt();if(navigator.share){navigator.share({text:t}).catch(function(e){if(!e||e.name!=='AbortError')window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')})})();</script>`;
   return { btn, js };
