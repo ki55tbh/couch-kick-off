@@ -1,0 +1,3 @@
+# Verified "not on live UK TV" Saturdays for West Ham United and Rangers (team page intro only).
+# Written only by the daily run on Fridays and Saturdays, rewritten from scratch each time (see routines/daily.md, step 0b).
+# date|time|home|away|competition|basis|source URL|checked

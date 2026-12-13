@@ -262,18 +262,18 @@ function leadText(team, list, sn) {
     return `No ${T} games are confirmed for UK TV yet. Their upcoming fixtures are below, and we add each TV pick as soon as the broadcaster announces it.`;
   }
   const poss = /s$/.test(N(team)) ? `${T}'` : `${T}'s`;
-  if (LEAD2.has(team)) return lead2(team, list, m);
+  if (LEAD2.has(team)) return lead2(team, list, m, sn);
   return `${poss} next confirmed TV game is ${vs(m)} on ${when(m)}, live on ${esc(main(realConf(m)))}.`;
 }
 // Preview only (West Ham): fuller wording for the next confirmed TV game, free options first.
 // "West Ham visit Birmingham City on Saturday 19 December at 12:30. Watch free on ITV1 or ITVX, or on Sky Sports."
 // Free channels are named exactly; paid ones by broadcaster (the cards keep the exact channels).
 const LEAD2 = new Set(['West Ham United']);
-function lead2(team, list, m) {
-  const who = esc(teamWho(team)), opp = esc(m.h === team ? m.a : m.h);
+function lead2(team, list, m, sn) {
+  const who = esc(teamWho(team)), opp = esc(sn ? TSHORT(m.h === team ? m.a : m.h) : m.h === team ? m.a : m.h);
   const verb = VENUES[`${m.d}|${m.h}|${m.a}`] ? 'play' : m.h === team ? 'host' : 'visit';
   const day = new Date(m.d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-  const when = m.t === 'TBC' ? `on ${day} (kick-off time to be confirmed)` : `on ${day} at ${m.t}`;
+  const dd = sn ? shortDay(m.d) : day, when = m.t === 'TBC' ? `on ${dd} (kick-off time to be confirmed)` : `on ${dd} at ${m.t}`;
   const fam = c => /^Sky Sports/.test(c) ? 'Sky Sports' : /^TNT Sports/.test(c) ? 'TNT Sports' : /^Premier Sports/.test(c) ? 'Premier Sports' : /^Prime Video/.test(c) ? 'Prime Video' : c;
   const free = freeConfShared(m), paid = [...new Set(realConf(m).filter(c => !free.includes(c) && c !== 'NOW').map(fam))];
   const or = l => l.map(esc).join(' or ');
@@ -281,18 +281,21 @@ function lead2(team, list, m) {
   const earlier = list.indexOf(m) > 0 ? 'Next confirmed on TV: ' : '';
   return `${earlier}${who} ${verb} ${opp} ${when}. ${watch}`;
 }
-// UEFA Saturday blackout 2026/27 (uefa.com "Blocked broadcasting hours defined"): Saturdays from SEASON_FROM to SEASON_TO,
-// kick-offs from 14:45 to 17:15 UK. Exempt dates either side of the border. Update every summer.
-const BLACKOUT = { from: '2026-08-22', to: '2027-04-24', start: '14:45', end: '17:15',
-  exemptBoth: ['2026-12-26', '2027-03-27'], exemptEngland: ['2027-01-02', '2027-01-09', '2027-02-13', '2027-03-06', '2027-04-03'], exemptScotland: ['2027-02-06'] };
-// True only where the blackout applies in England AND Scotland: a Saturday in the season, kick-off inside the window,
-// and no exemption on either side. Partly exempt dates return false, so no reason is given there.
+// UEFA Saturday blackout 2026/27 (uefa.com "Blocked broadcasting hours defined", Article 48): every Saturday from `from` to
+// `to`, kick-offs 14:45 to 17:15 UK (15:45 to 18:15 CET). England (FA), Scotland (SFA) and Northern Ireland (IFA) each have
+// the same window and dates but their own excluded Saturdays; Wales has no blocked hours listed. Update every summer.
+const BLACKOUT = { from: '2026-08-22', to: '2027-04-24', start: '14:45', end: '17:15', exempt: {
+  england: ['2026-09-12', '2026-09-26', '2026-10-03', '2026-11-14', '2026-12-26', '2027-01-02', '2027-01-09', '2027-02-13', '2027-03-06', '2027-03-27', '2027-04-03'],
+  scotland: ['2026-09-12', '2026-09-26', '2026-10-03', '2026-11-14', '2026-12-26', '2027-02-06', '2027-03-27'],
+  northernIreland: ['2026-09-12', '2026-09-26', '2026-10-03', '2026-11-14', '2026-12-26', '2027-03-27', '2027-04-03'] } };
+// True only where the blackout applies in England, Scotland AND Northern Ireland: a Saturday in the season, kick-off inside
+// the window, and not excluded by any of the three. Any partly exempt date returns false, so no reason is given there.
 function inBlackout(m) {
   const B = BLACKOUT;
   if (m.d === 'TBC' || m.t === 'TBC' || m.d < B.from || m.d > B.to) return false;
   if (new Date(m.d + 'T12:00:00Z').getUTCDay() !== 6) return false;
   if (m.t < B.start || m.t > B.end) return false;
-  return ![...B.exemptBoth, ...B.exemptEngland, ...B.exemptScotland].includes(m.d);
+  return !Object.values(B.exempt).some(l => l.includes(m.d));
 }
 // Matchday sentence (Premier League clubs only, where every fixture is stored). From 00:00 UK the day before a game until
 // the game's finish time (endAt): "Today (Sat 19 Dec), Man City v Hull at 15:00 isn't on live UK TV because of the 3pm
@@ -303,11 +306,51 @@ function inBlackout(m) {
 const ukMidnight = d => ukToUtc(d, '00:00').getTime();
 const addDay = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const longDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-function matchdayGame(team, list, t) {
-  if (LEAGUE_OF[team] !== 'Premier League') return null;
-  for (const m of list) {
+// node tools/build_pages.mjs --blackout YYYY-MM-DD: prints "blackout" if a 15:00 kick-off that Saturday is inside the
+// blackout in England, Scotland and Northern Ireland (no exemption anywhere), otherwise "no". Builds nothing. Used by the
+// daily run on Fridays and Saturdays to decide whether to run the West Ham and Rangers checks at all.
+{ const i = process.argv.indexOf('--blackout');
+  if (i > -1) { console.log(inBlackout({ d: process.argv[i + 1], t: '15:00' }) ? 'blackout' : 'no'); process.exit(0); } }
+// Verified matchday negatives for clubs whose untelevised games aren't in RAW (MATCHDAY_CLUBS: West Ham, Rangers).
+// data/matchday-checks.txt, written only by the daily run on Fridays and Saturdays (rewritten from scratch each time, so a
+// failed check drops the entry): date|time|home|away|competition|basis|source URL|checked. basis "club" = an official
+// match-specific statement that it isn't live in the UK; "blackout" = the fixture's date and time confirmed by an official
+// source, inside the Saturday blackout. Used only for the team page intro: never cards, homepage, shares, calendars,
+// free counts or the log. An entry counts only if checkProblem() finds nothing wrong.
+const MATCHDAY_CLUBS = ['West Ham United', 'Rangers'];
+const CHECKS = (() => {
+  const f = 'data/matchday-checks.txt';
+  if (!fs.existsSync(f)) return [];
+  return fs.readFileSync(f, 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#')).map(l => {
+    const [d, t, h, a, c, basis, src, chk] = l.split('|');
+    return { line: l, d, t, h, a, c, basis, src, chk, ch: ['Not on UK TV'], exp: [], n: '' };
+  });
+})();
+function checkProblem(m) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(m.d || '') || !/^\d{2}:\d{2}$/.test(m.t || '') || !/^\d{4}-\d{2}-\d{2}$/.test(m.chk || '')) return 'bad date, time or checked date';
+  if (!MATCHDAY_CLUBS.includes(m.h) && !MATCHDAY_CLUBS.includes(m.a)) return 'not a matchday-check club';
+  if (!['club', 'blackout'].includes(m.basis)) return 'basis must be club or blackout';
+  if (!/^https:\/\//.test(m.src || '')) return 'no https source';
+  if (!inBlackout(m)) return 'not inside the Saturday blackout on a date with no exemption';
+  if (m.chk < addDay(m.d, -1) || m.chk > m.d) return 'not checked on the day before or the day';
+  // Same date: any RAW line for either club that day (a TV pick, a cup tie, a moved game) wins.
+  const same = data.find(x => x.d === m.d && [x.h, x.a].some(y => y === m.h || y === m.a));
+  if (same) return `RAW has ${same.h} v ${same.a} (${same.c}) on the same date`;
+  // Rearranged: the same home and away teams in the same competition on another date within 60 days.
+  const moved = data.find(x => x.h === m.h && x.a === m.a && x.c === m.c && x.d !== 'TBC' && x.d !== m.d && Math.abs(Date.parse(x.d) - Date.parse(m.d)) <= 60 * 864e5);
+  if (moved) return `RAW has the same fixture on ${moved.d}`;
+  return '';
+}
+// A Friday (day-before) check is good until 10:30 UK on the Saturday; after that only Saturday's own check counts. The cut-off
+// is a version switch in the page, so the sentence goes at 10:30 even if Saturday's run fails and nothing is deployed.
+const CHECK_CUTOFF = '10:30';
+const checkUntil = m => m.chk === m.d ? endAt(m) : Math.min(endAt(m), ukToUtc(m.d, CHECK_CUTOFF).getTime());
+const checkGames = team => MATCHDAY_CLUBS.includes(team) ? CHECKS.filter(m => (m.h === team || m.a === team) && !checkProblem(m)).map(m => Object.assign(m, { until: checkUntil(m) })) : [];
+function matchdayGame(team, list, t, extra = []) {
+  const pool = [...(LEAGUE_OF[team] === 'Premier League' ? list : []), ...extra.filter(m => m.until > t)];
+  for (const m of pool) {
     if (m.d === 'TBC' || m.t === 'TBC') continue;
-    const e = endAt(m); if (!e) continue;
+    const e = m.until ?? endAt(m); if (!e) continue;
     if (t >= ukMidnight(addDay(m.d, -1)) && t < e) return { m, today: t >= ukMidnight(m.d) };
   }
   return null;
@@ -326,9 +369,9 @@ function matchdayText(team, g) {
 // Build one version per point where it would change (each game's finish time from endAt, and for Premier League clubs
 // midnight UK the day before and on the day of each game), newest last; the page shows the version whose time hasn't
 // passed, on load, every 5 minutes, at the next change and when the page comes back into view.
-function leadAt(team, list, t) {
+function leadAt(team, list, t, extra = []) {
   const left = list.filter(m => { const x = endAt(m); return !x || x > t; });
-  const g = matchdayGame(team, left, t), md = g && matchdayText(team, g);
+  const g = matchdayGame(team, left, t, extra), md = g && matchdayText(team, g);
   if (!md) return leadText(team, left);
   // Televised: the matchday sentence alone (the cards show what comes next). Not televised: followed by the next
   // confirmed TV game, with short club names to match.
@@ -336,11 +379,13 @@ function leadAt(team, list, t) {
 }
 function leadHTML(team, list) {
   const pts = new Set(list.map(endAt).filter(Boolean));
-  if (LEAGUE_OF[team] === 'Premier League') for (const m of list) if (m.d !== 'TBC' && m.t !== 'TBC') { pts.add(ukMidnight(addDay(m.d, -1))); pts.add(ukMidnight(m.d)); }
+  const extra = checkGames(team);
+  for (const m of extra) pts.add(m.until);
+  if (LEAGUE_OF[team] === 'Premier League' || extra.length) for (const m of [...(LEAGUE_OF[team] === 'Premier League' ? list : []), ...extra]) if (m.d !== 'TBC' && m.t !== 'TBC') { pts.add(ukMidnight(addDay(m.d, -1))); pts.add(ukMidnight(m.d)); }
   const bps = [...pts].sort((x, y) => x - y);
   const v = []; let prev = -Infinity;
   for (const e of [...bps, 0]) {
-    const txt = leadAt(team, list, prev);
+    const txt = leadAt(team, list, prev, extra);
     if (v.length && v[v.length - 1][1] === txt) v[v.length - 1][0] = e; else v.push([e, txt]);
     prev = e;
   }
@@ -877,6 +922,9 @@ for (const pg of extraPages) {
   out(`${pg.slug}/index.html`, html);
   urls.push(`${SITE}/${pg.slug}/`);
 }
+// data/matchday-checks.txt: an entry for today or later that breaks a rule fails the build check (the daily run then
+// removes it). It is never shown either way.
+for (const m of CHECKS) if (!(m.d < ukToday)) { const p = checkProblem(m); if (p) problems.push(`data/matchday-checks.txt: ${m.line}: ${p}`); }
 if (TEAMS.length < 40) problems.push(`only ${TEAMS.length} team pages (expected about 55); the fixture data may be damaged`);
 // Plain-text "On UK TV today" summary on the main page (between the TODAYTV markers), so search engines
 // and AI answers can read today's televised games without running the page's script.
