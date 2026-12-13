@@ -14,16 +14,17 @@ UID:birmingham-city-west-ham-united-championship@couchkickoff.co.uk
 DTSTAMP:20261213T094100Z
 DTSTART:20261219T123000Z
 DTEND:20261219T143000Z
-SUMMARY:Birmingham City v West Ham United · Sky Sports Main Event
-LOCATION:Sky Sports Main Event\, Sky Sports Football\, Sky Sports Ultra HDR
-DESCRIPTION:EFL Championship\nOn TV: Sky Sports Main Event\, Sky Sports Foo
- tball\, Sky Sports Ultra HDR\nhttps://couchkickoff.co.uk/west-ham-united/
+SUMMARY:Birmingham City v West Ham United · ITV1
+LOCATION:ITV1\, ITVX\, Sky Sports Main Event\, Sky Sports Football\, Sky Sp
+ orts Ultra HDR
+DESCRIPTION:EFL Championship\nOn TV: ITV1\, ITVX\, Sky Sports Main Event\, 
+ Sky Sports Football\, Sky Sports Ultra HDR\nhttps://couchkickoff.co.uk/wes
+ t-ham-united/
 URL:https://couchkickoff.co.uk/west-ham-united/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Birmingham City v West Ham United on Sky Sports Main Event in 1
-  hour
+DESCRIPTION:Birmingham City v West Ham United on ITV1 in 1 hour
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT

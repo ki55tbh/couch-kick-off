@@ -46,7 +46,7 @@
 2026-09-19 12:30|Tottenham Hotspur|Aston Villa|TNT
 2026-09-19 15:00|Brighton|Arsenal|-
 2026-09-19 15:00|Everton|Ipswich Town|-
-2026-09-19 15:00|Manchester City|Sunderland|-
+2026-09-20 14:00|Manchester City|Sunderland|Sky
 2026-09-19 15:00|Newcastle United|Hull City|-
 2026-09-19 17:30|Nottingham Forest|Coventry City|Sky
 2026-09-20 14:00|Leeds United|Crystal Palace|Sky

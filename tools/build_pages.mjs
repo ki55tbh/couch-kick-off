@@ -559,7 +559,7 @@ for (const c of WCOMPS) {
   // One short note per card, only where a channel name alone could mislead (regional channels). Nothing that repeats the badges.
   const NOTE = { 'STV': 'STV is the ITV channel in Scotland.', 'BBC Scotland': 'BBC Scotland is a Scottish channel.',
     'BBC ALBA': 'BBC ALBA is a Scottish channel.', 'BBC Alba': 'BBC ALBA is a Scottish channel.', 'S4C': 'S4C is a Welsh channel.' };
-  const list = data.filter(m => m.a && m.d !== 'TBC' && m.d >= ukToday && m.d <= HORIZON && !isWomen(m) && freeConf(m).length).sort(byTime);
+  const list = data.filter(m => m.a && m.d !== 'TBC' && m.d >= ukToday && m.d <= HORIZON && !/\(W\)/.test(m.h + ' ' + m.a) && freeConf(m).length).sort(byTime);
   const cardFn = m => {
     const f = freeConf(m), notes = [...new Set(f.map(c => NOTE[c]).filter(Boolean))];
     const html = card2({ ...m, ch: f, exp: [], n: isRound(m.n) ? m.n : '' }, true);
@@ -580,7 +580,8 @@ for (const c of WCOMPS) {
 <li>Friday night Bundesliga on BBC iPlayer.</li>
 <li>Scottish league games on BBC Scotland and BBC ALBA.</li>
 <li>Selected Carabao Cup, FA Cup and EFL games on ITV and the BBC.</li>
-<li>England on ITV, Wales on BBC and S4C, in qualifiers and the Nations League.</li></ul></section>
+<li>England on ITV, Wales on BBC and S4C, in qualifiers and the Nations League.</li>
+<li>Women's Super League games on the BBC and the WSL YouTube channel, and Women's FA Cup ties on Channel 4.</li></ul></section>
 ` });
 }
 // ---- Premier League TV table (/premier-league-tv-table/): clubs ranked by games live on UK TV this season ----
