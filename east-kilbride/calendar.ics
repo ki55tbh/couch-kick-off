@@ -9,21 +9,4 @@ X-WR-CALDESC:East Kilbride games on UK TV\, from couchkickoff.co.uk. Update
 X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
-BEGIN:VEVENT
-UID:east-kilbride-east-fife-scottish-league-one@couchkickoff.co.uk
-DTSTAMP:20261212T094200Z
-DTSTART:20261212T173000Z
-DTEND:20261212T193000Z
-SUMMARY:East Kilbride v East Fife · BBC ALBA
-LOCATION:BBC ALBA\, BBC iPlayer
-DESCRIPTION:Scottish League One\nOn TV: BBC ALBA\, BBC iPlayer\nhttps://cou
- chkickoff.co.uk/east-kilbride/
-URL:https://couchkickoff.co.uk/east-kilbride/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:East Kilbride v East Fife on BBC ALBA in 1 hour
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
 END:VCALENDAR
