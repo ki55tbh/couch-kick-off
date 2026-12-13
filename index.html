@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="ee2199daa07e">
+<meta name="ck-build" content="6d1ccd08daf6">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -2715,12 +2715,17 @@ function ukToUtc(d,t){const [y,mo,da]=d.split('-').map(Number),[h,mi]=t.split(':
   if(LDN){try{const off=x=>{const p=ldnParts(x);return Date.UTC(+p.year,p.month-1,+p.day,+p.hour%24,+p.minute)-x};let r=g-off(g);r=g-off(r);return new Date(r)}catch(_){}}
   const bst=g>=lastSunUTC(y,2)&&g<lastSunUTC(y,9);return new Date(g-(bst?36e5:0))}
 const CUPS=['FA Cup','Copa del Rey',"Women's FA Cup",'Carabao Cup','EFL Trophy','Scottish Cup','Scottish League Cup'];
-const isKnockout=m=>CUPS.includes(m.c)||/final|knockout|play-off|round of 16|quarter|semi/i.test(m.n||'')||(['Champions League','Europa League','Conference League','UEFA Nations League'].includes(m.c)&&m.d>='2027-02-01');
+// European competitions switch from league phase to knockouts on this date. The fixture data can't tell league-phase games from
+// knockout ties on its own (most have no round note), so this is set by hand: update it every summer for the new season.
+const EURO_KO_FROM='2027-02-01';
+const isKnockout=m=>CUPS.includes(m.c)||/final|knockout|play-off|round of 16|quarter|semi/i.test(m.n||'')||(['Champions League','Europa League','Conference League','UEFA Nations League'].includes(m.c)&&m.d>=EURO_KO_FROM);
 const koDate=m=>(m.d==='TBC'||m.t==='TBC')?null:ukToUtc(m.d,m.t);
 // Finished = 2h15 after kick-off (3h for cup ties that can go to extra time and penalties).
 // A game with no confirmed kick-off time only counts as finished once its day is over (3am UK the next morning).
-const isPast=m=>{if(m.d==='TBC')return false;if(m.t==='TBC'){const nd=new Date(m.d+'T12:00:00Z');nd.setUTCDate(nd.getUTCDate()+1);return ukToUtc(nd.toISOString().slice(0,10),'03:00').getTime()<Date.now()}
-  return ukToUtc(m.d,m.t).getTime()+(isKnockout(m)?3:2.25)*36e5<Date.now()};
+// endAt = when a game counts as finished (ms), or null for no date. The build uses this same function for every other page.
+const endAt=m=>{if(m.d==='TBC')return null;if(m.t==='TBC'){const nd=new Date(m.d+'T12:00:00Z');nd.setUTCDate(nd.getUTCDate()+1);return ukToUtc(nd.toISOString().slice(0,10),'03:00').getTime()}
+  return ukToUtc(m.d,m.t).getTime()+(isKnockout(m)?3:2.25)*36e5};
+const isPast=m=>{const e=endAt(m);return e!==null&&e<Date.now()};
 // Today's date in the UK (not UTC), so just after midnight in summer it's already the new day
 const todayStr=()=>{if(LDN){try{const p=ldnParts(Date.now());return `${p.year}-${p.month}-${p.day}`}catch(_){}}const n=new Date();return ukToUtc(n.toISOString().slice(0,10),'00:00')<=n?n.toISOString().slice(0,10):new Date(n-864e5).toISOString().slice(0,10)};
 const isLive=m=>m.d!=='TBC'&&m.t!=='TBC'&&!isPast(m)&&ukToUtc(m.d,m.t).getTime()<=Date.now();

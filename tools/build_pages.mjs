@@ -106,6 +106,9 @@ for (const [lg, clubs] of Object.entries(SCOTTISH)) for (const t of clubs) LEAGU
 const TEAMS = Object.keys(LEAGUE_OF).sort((a, b) => a.localeCompare(b)).map(t => [t, slugify(t)]);
 const SLUG_OF = Object.fromEntries(TEAMS);
 const style = cut('<style>', '</style>') + '</style>';
+// When a game counts as finished lives only in index.html (endAt: 2h15 after kick-off, 3h for knockout ties, 3am the next day
+// when the kick-off time is TBC, using UK clock rules). Read it from there; validate.py fails if a separate timing appears here.
+const { endAt } = new Function(cut('function lastSunUTC', 'const isPast=') + '\n; return { endAt };')();
 // The free rule lives only in index.html (FREE, ROUTE_DEP and freeConf): read it from there, never copy it here.
 // validate.py fails if a copy appears in this file.
 const { FREE, ROUTE_DEP, freeConf: freeConfShared } = new Function(cut('const FREE = ', '\nconst BRAND=[') + '\n; return { FREE, ROUTE_DEP, freeConf };')();
@@ -186,7 +189,7 @@ const venueLine = m => venueOf(m) ? `<div class="venue">${PIN}${esc(venueOf(m))}
 function card(m, team) {
   const notv = m.ch.includes('Not on UK TV'), pending = m.ch.includes('TV pick TBC');
   const opp = m.h === team ? m.a : m.h, ha = m.h === team ? 'H' : 'A';
-  const ko = m.t === 'TBC' ? '' : ` data-ko="${m.d}T${m.t}:00${ukOffset(m.d, m.t)}"`;
+  const e = endAt(m), ko = (m.t === 'TBC' ? '' : ` data-ko="${m.d}T${m.t}:00${ukOffset(m.d, m.t)}"`) + (e ? ` data-end="${e}"` : '');
   return `<div class="m${pending ? ' tbcm' : ''}${notv ? ' notvm' : ''}"${ko}><div class="ko"><span class="dt">${m.d === 'TBC' ? 'TBC' : longDate(m.d).replace(/^(\S+) /, '<span>$1</span> ')}</span>${m.t}${m.t === 'TBC' ? '' : '<small>UK</small>'}</div><div>
     <div class="teams">${m.h === team ? teamPlain(m.h) : teamLink(m.h)} <span class="vaw"><span class="v">v</span>${m.a === team ? teamPlain(m.a) : teamLink(m.a)}</span></div>${venueLine(m)}
     <div class="comp">${cardCompLink(m.c)}${isRound(m.n) ? ` · ${esc(m.n)}` : ''}${notv ? `<span class="notvtag"> · ${m.c === 'Premier League' ? '3pm, not on UK TV' : 'Not on UK TV'}</span>` : ''}</div>${notv ? '' : `<div class="ch">${badges(m)}</div>`}
@@ -375,7 +378,7 @@ ${months}
 ${navLinks()}
 <p class="tfoot">A solid badge means the broadcaster has confirmed the match. An outlined badge marked Expected means it holds the rights but hasn't confirmed this game yet. Saturday 3pm games generally aren't shown live in the UK, except on a few dates each season. Spotted a mistake? Email <a href="mailto:hello@couchkickoff.co.uk">hello@couchkickoff.co.uk</a>.<br><br>Couch Kick-Off is independent and not connected to ${esc(team)}, any league or any broadcaster. <a href="/#about">About</a><br><br>© 2026 Couch Kick-Off. All rights reserved.</p>
 </main>
-<script>(function(){var n=Date.now();document.querySelectorAll('.m[data-ko]').forEach(function(e){if(Date.parse(e.dataset.ko)+150*60000<n)e.remove()});document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()})})();</script>
+<script>(function(){function f(){var n=Date.now();document.querySelectorAll('.m[data-end]').forEach(function(e){if(+e.dataset.end<n)e.remove()});document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()})}f();setInterval(f,3e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)f()})})();</script>
 <script>(function(){var b=document.getElementById('calOpen'),m=document.getElementById('calMenu');if(!b)return;var u=navigator.userAgent,dev=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'apple':/Android/i.test(u)?'google':'';if(/Android/i.test(u)){b.parentNode.hidden=true;return}var sl=b.dataset.sl,t=b.dataset.t,web='webcal://couchkickoff.co.uk/'+sl+'/calendar.ics',L={apple:web,google:'https://calendar.google.com/calendar/render?cid='+encodeURIComponent(web),outlook:'https://outlook.live.com/calendar/0/addfromweb?url='+encodeURIComponent('https://couchkickoff.co.uk/'+sl+'/calendar.ics')+'&name='+encodeURIComponent(t+' on TV')};
 b.addEventListener('click',function(e){e.stopPropagation();if(dev==='apple'){location.href=L.apple;return}if(dev==='google'){window.open(L.google,'_blank','noopener');return}if(m.hidden){m.innerHTML='<a href="'+L.apple+'">Apple</a><a href="'+L.google+'" target="_blank" rel="noopener">Google</a><a href="'+L.outlook.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener">Outlook</a><small>Every TV game, with a reminder an hour before. Updates itself as new games are picked. In Google Calendar, turn on notifications for it to get reminders.</small>'}m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))});document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}})})();</script>
 <!-- Cloudflare Web Analytics -->
@@ -411,7 +414,7 @@ const dayName = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { we
 const addDays = (d, n) => new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 const HORIZON = addDays(ukToday, 56);
 function card2(m, showComp) {
-  const ko = m.t === 'TBC' ? '' : ` data-ko="${m.d}T${m.t}:00${ukOffset(m.d, m.t)}"`;
+  const e = endAt(m), ko = (m.t === 'TBC' ? '' : ` data-ko="${m.d}T${m.t}:00${ukOffset(m.d, m.t)}"`) + (e ? ` data-end="${e}"` : '');
   return `<div class="m"${ko}><div class="ko">${m.t}${m.t === 'TBC' ? '' : '<small>UK</small>'}</div><div>
     <div class="teams">${teamLink(m.h)} <span class="vaw"><span class="v">v</span>${teamLink(m.a)}</span></div>${venueLine(m)}
     <div class="comp">${showComp ? cardCompLink(m.c) : `<span${cBold(m.c)}>${esc(CARD_COMP[m.c] || m.c)}</span>`}${isRound(m.n) ? ` · ${esc(m.n)}` : ''}</div><div class="ch">${badges(m)}</div>
@@ -425,11 +428,11 @@ function shareBlock(list, o = {}) {
   // Short team names, as on the cards (Newcastle, Man City, Nott'm Forest), so each game fits on one line
   const SHORT = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
   const items = list.filter(m => m.ch.some(c => c !== 'TV pick TBC' && c !== 'Not on UK TV')).map(m => ({ d: m.d, t: m.t, h: SHORT(m.h), a: SHORT(m.a), b: BIG.includes(m.c) ? 1 : 0,
-    ch: m.ch.filter(c => c !== 'TV pick TBC' && c !== 'Not on UK TV'), x: m.exp.filter(c => m.ch.includes(c)), ko: m.t === 'TBC' ? 0 : Date.parse(`${m.d}T${m.t}:00${ukOffset(m.d, m.t)}`) }));
+    ch: m.ch.filter(c => c !== 'TV pick TBC' && c !== 'Not on UK TV'), x: m.exp.filter(c => m.ch.includes(c)), e: endAt(m) || 0 }));
   if (!items.length) return { btn: '', js: '' };
   const btn = ` <button type="button" class="shl" id="${id}"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5"/><circle cx="5" cy="10" r="2.5"/><circle cx="15" cy="15.5" r="2.5"/><path d="M7.2 8.8l5.6-3M7.2 11.2l5.6 3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Share</button>`;
   const js = `<script>(function(){var G=${JSON.stringify(items).replace(/</g, '\\u003c')},U=${JSON.stringify(URL)};
-function txt(){var n=Date.now(),all=G.filter(function(m){return !m.ko||m.ko+150*60000>n}),MAX=${MAXN},tv=all;if(all.length>MAX&&${o.max ? 'false' : 'true'}){var b=all.filter(function(m){return m.b});if(b.length)tv=b}
+function txt(){var n=Date.now(),all=G.filter(function(m){return !m.e||m.e>n}),MAX=${MAXN},tv=all;if(all.length>MAX&&${o.max ? 'false' : 'true'}){var b=all.filter(function(m){return m.b});if(b.length)tv=b}
 var F=${FREE_RX},o=['\\u{1F4FA} *'+${JSON.stringify(HEAD).replace(/</g, '\\u003c')}+'*'],last='';tv.slice(0,MAX).forEach(function(m){if(m.d!==last){o.push('','*'+new Date(m.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}).toUpperCase()+'*');last=m.d}else o.push('');
 var c=m.ch.filter(function(x){return m.x.indexOf(x)<0}),u=(c.length?c:m.ch).slice(0,2);o.push(m.t+'  *'+m.h+' v '+m.a+'*','_'+u.join(', ')+(c.length?'':' (expected)')+'_'+(c.length&&u.every(function(x){return F.test(x)})?' \\u{1F193}':''))});
 var left=all.length-Math.min(tv.length,MAX);o.push('');if(left>0)o.push('+ '+left+' more '+(left===1?'game':'games')+' on TV');o.push(U);return o.join('\\n')}
@@ -502,7 +505,7 @@ ${navLinks()}
 ${sh.js}
 <p class="tfoot">A solid badge means the broadcaster has confirmed the match. An outlined badge marked Expected means it holds the rights but hasn't confirmed this game yet. Spotted a mistake? Email <a href="mailto:hello@couchkickoff.co.uk">hello@couchkickoff.co.uk</a>.<br><br>Couch Kick-Off is independent and not connected to any league, club or broadcaster. <a href="/#about">About</a><br><br>© 2026 Couch Kick-Off. All rights reserved.</p>
 </main>
-<script>(function(){var n=Date.now();document.querySelectorAll('.m[data-ko]').forEach(function(e){if(Date.parse(e.dataset.ko)+150*60000<n)e.remove()});document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()})})();</script>
+<script>(function(){function f(){var n=Date.now();document.querySelectorAll('.m[data-end]').forEach(function(e){if(+e.dataset.end<n)e.remove()});document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()})}f();setInterval(f,3e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)f()})})();</script>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1c6cd6949d724fe697ffd4b014f24d91"}'></script>
 <!-- GoatCounter: privacy-friendly counts of page views and taps on a few features (no cookies, no personal data) -->
@@ -651,7 +654,8 @@ body.tvonly .m[data-r]:not([data-r="tv"]){display:none}.ffnone{margin:0 2px 12px
 <p class="fnote2">Confirmed games we list. A game counts once, and once for each broadcaster showing it free.${logged ? ` We've recorded ${num(logged, 'free game')} since ${esc(fullDate(logFrom))}.` : ''}</p>
 </details>
 <script>(function(){
-var now=Date.now();document.querySelectorAll('.m[data-ko]').forEach(function(e){if(Date.parse(e.dataset.ko)+150*60000<now)e.remove()});
+function rc(){
+var now=Date.now();document.querySelectorAll('.m[data-end]').forEach(function(e){if(+e.dataset.end<now)e.remove()});
 document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()});
 var today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());
 function add(d,n){return new Date(Date.parse(d+'T12:00:00Z')+n*864e5).toISOString().slice(0,10)}
@@ -672,9 +676,12 @@ function tally(f){var o={};M.forEach(function(m){f(m).forEach(function(k){o[k]=(
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function rows(id,t2){var e=document.getElementById(id);if(e)e.innerHTML=t2.map(function(r){return '<li><span>'+esc(r[0])+'</span><b>'+r[1]+'</b></li>'}).join('')}
 rows('ffComp',tally(function(m){return[m.dataset.c]}));rows('ffB',tally(function(m){return m.dataset.b.split('|')}));
+if(document.body.classList.contains('tvonly'))set('tv');
+}
 var sw=document.querySelectorAll('.ffsw button'),none=document.querySelector('.ffnone');
 function set(f){document.body.classList.toggle('tvonly',f==='tv');sw.forEach(function(x){var o=x.dataset.f===f;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});document.querySelectorAll('section.day').forEach(function(s){s.hidden=f==='tv'&&!s.querySelector('.m[data-r="tv"]')});if(none)none.hidden=f!=='tv';try{localStorage.setItem('ck-free',f)}catch(e){}}
 sw.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.f)})});var s0='all';try{s0=localStorage.getItem('ck-free')||'all'}catch(e){}if(s0==='tv')set('tv');
+rc();setInterval(rc,3e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)rc()});
 var vs=document.querySelector('.ffstats');function fit(){if(!vs)return;vs.hidden=false;var r=document.querySelector('.ffsw');if(vs.getBoundingClientRect().top>=r.firstElementChild.getBoundingClientRect().bottom)vs.hidden=true}fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);if(vs)vs.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById('ffstats');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})});
 })();</script>
 ` : '';

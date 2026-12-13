@@ -82,6 +82,9 @@ def main():
     _bp = open('tools/build_pages.mjs', encoding='utf-8').read()
     if _re2.search(r"const\s+FREE\s*=\s*/|ROUTE_DEP\s*=\s*\{\s*'NOW'|ROUTE\s*=\s*\{\s*'NOW'", _bp) or "cut('const FREE = '" not in _bp:
         errors.append('tools/build_pages.mjs has its own copy of the free rule; it must read FREE and ROUTE_DEP from index.html')
+    # Finished-game timing comes only from index.html (endAt); no separate timing in the build or its page scripts.
+    if _re2.search(r"150\s*\*\s*60000|data-ko\]'\)\.forEach", _bp) or "cut('function lastSunUTC'" not in _bp or 'const endAt=m=>' not in _page:
+        errors.append('finished-game timing must come from endAt in index.html (no separate timing in tools/build_pages.mjs)')
     _rm = _re2.search(r'const RAW = `(.*?)`;', _page, _re2.S)
     for l in (_rm.group(1).split('\n') if _rm else []):
         p = l.split('|')
