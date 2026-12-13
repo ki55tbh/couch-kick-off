@@ -241,6 +241,10 @@ function teamDesc(team, list) {
 // Only confirmed broadcasters count: expected (amber) and TV pick TBC games never appear here as confirmed.
 const shortDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
 const confChans = m => m.ch.filter(c => c !== 'TV pick TBC' && c !== 'Not on UK TV' && !m.exp.includes(c));
+// A dependent streaming route (NOW for Sky, ITVX for ITV, STV Player for STV, BBC iPlayer for a BBC channel, Premier Sports Player)
+// never counts as confirmed while its broadcaster is Expected on the same line ("Sky Sports+?,NOW" = unconfirmed).
+const ROUTE_DEP = { 'NOW': /^Sky /, 'ITVX': /^ITV/, 'STV Player': /^STV$/, 'BBC iPlayer': /^BBC (?!iPlayer)/, 'Premier Sports Player': /^Premier Sports(?! Player)/ };
+const realConf = m => confChans(m).filter(c => !(ROUTE_DEP[c] && m.exp.some(e => ROUTE_DEP[c].test(e))));
 function leadText(team, list) {
   const T = esc(team);
   if (!list.length) return `No ${T} games are listed for UK TV right now. We add televised games as soon as they're announced.`;
@@ -431,7 +435,7 @@ var left=all.length-Math.min(tv.length,MAX);o.push('');if(left>0)o.push('+ '+lef
 document.getElementById('${id}').addEventListener('click',function(){var t=txt();if(navigator.share){navigator.share({text:t}).catch(function(e){if(!e||e.name!=='AbortError')window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')});return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')})})();</script>`;
   return { btn, js };
 }
-function listPage({ slug, title, h1, h1c, desc, lead, crumb, list, showComp, share, extra = '', cardFn = null, empty = '' }) {
+function listPage({ slug, title, h1, h1c, desc, lead, crumb, list, showComp, share, extra = '', cardFn = null, empty = '', pre = '', stampExtra = '' }) {
   const sh = share ? shareBlock(list) : { btn: '', js: '' };
   const upd = UPDATED.last_ok ? new Date(UPDATED.last_ok + 'Z').toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '';
   let days = '', cur = '';
@@ -490,8 +494,8 @@ ${style}
 <a class="tlogo" href="/" aria-label="Couch Kick-Off home"><img src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"><script>if(Date.now()<Date.parse('2027-01-03T00:00:00Z')){var i=document.currentScript.previousElementSibling;i.src='/logo-xmas.webp';i.height=372;i.classList.add('xmas')}</script></a>
 <nav class="crumb"><a href="/">Couch Kick-Off</a> › ${esc(crumb)}${sh.btn}</nav>
 <h1 class="th1">${h1c ? `<span${cStyle(h1c)}>${esc(h1c)}</span>${esc(h1.slice(h1c.length))}` : esc(h1)}</h1>
-<p class="lead">${lead}<small>Checked every morning. Last updated ${esc(upd)}.</small></p>
-${days || (empty || '<p class="empty">No televised games are listed right now. Broadcasters announce their picks a few weeks ahead, so check back soon.</p>')}
+<p class="lead">${lead}<small>Checked every morning. Last updated ${esc(upd)}.${stampExtra}</small></p>
+${pre}${days || (empty || '<p class="empty">No televised games are listed right now. Broadcasters announce their picks a few weeks ahead, so check back soon.</p>')}
 ${extra}<a class="cta" href="/">See all football on UK TV today</a>
 ${navLinks()}
 ${sh.js}
@@ -502,7 +506,7 @@ ${sh.js}
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "1c6cd6949d724fe697ffd4b014f24d91"}'></script>
 <!-- GoatCounter: privacy-friendly counts of page views and taps on a few features (no cookies, no personal data) -->
 <script data-goatcounter="https://couchkickoff.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>(function(){var T=[['#updInfo','update-panel'],['#shareWk,.sharebtn','share'],['#shareTeam','share-team'],['.tm','team-name'],['[data-cv]','competition-name'],['#teamPill [data-fav]','banner-favourite'],['#chips [data-g="1"]','favourites-filter'],['#addToggle,#compToggle','add-favourite'],['.exptag','expected-info'],['.instlnk','install-app'],['.aboutlnk','about'],['#calOpen,.calrow a,.calwrap a','calendar'],['.bl','channel-link'],['.rep','report-mistake']];
+<script>(function(){var T=[['#updInfo','update-panel'],['#shareWk,.sharebtn','share'],['#shareTeam','share-team'],['.tm','team-name'],['[data-cv]','competition-name'],['#teamPill [data-fav]','banner-favourite'],['#chips [data-g="1"]','favourites-filter'],['#addToggle,#compToggle','add-favourite'],['.exptag','expected-info'],['.instlnk','install-app'],['.aboutlnk','about'],['#calOpen,.calrow a,.calwrap a','calendar'],['.bl','channel-link'],['.rep','report-mistake'],['.ffn summary','free-stats-open'],['.ffstats','free-view-stats'],['.ffsw [data-f="tv"]','free-tv-only']];
 function c(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'tap-'+n,title:n,event:true})}catch(_){}}
 document.addEventListener('click',function(e){if(!e.isTrusted)return;for(var i=0;i<T.length;i++){if(e.target.closest&&e.target.closest(T[i][0])){c(T[i][1]);return}}},true);
 try{if((matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!sessionStorage.getItem('gcApp')){sessionStorage.setItem('gcApp','1');addEventListener('load',function(){setTimeout(function(){try{window.goatcounter.count({path:'opened-in-app',title:'opened in app',event:true})}catch(_){}},1500)})}}catch(_){}})()</script>
@@ -560,26 +564,126 @@ for (const c of WCOMPS) {
       : `Every televised game from ${esc(range)}, with the UK channel and kick-off time. ${list.length} ${list.length === 1 ? 'game' : 'games'} on TV.` });
 }
 // ---- Free football page (/free-football-on-tv/): confirmed free-to-watch games only, from the same data and FREE rule as the badges ----
+// Only confirmed free coverage counts: an Expected free channel never qualifies (even next to a confirmed paid one), and a dependent
+// stream (ITVX, STV Player, BBC iPlayer) never counts while its broadcaster is Expected (realConf).
+// Each game is sorted by how it can be watched, without guessing: "tv" = a confirmed free TV channel; "online" = only confirmed free
+// streams; "unknown" = a confirmed free broadcaster named without a channel or stream (e.g. just "BBC").
+const FREE_RX = new Function(src.match(/const FREE = \/.*?\/;/)[0] + ' return FREE;')();
+const freeConf = m => realConf(m).filter(c => FREE_RX.test(c));
+const FREE_TV = /^(BBC (One|Two|Three|Four)( (Wales|NI|Scotland))?|BBC Scotland|BBC (ALBA|Alba)|ITV[1-4]|STV|Channel [45]|S4C)$/;
+const FREE_ONLINE = /YouTube|iPlayer|ITVX|STV Player|BBC Sport (online|website)|England App|S4C Clic/;
+const freeRoute = m => { const f = freeConf(m); return f.some(c => FREE_TV.test(c)) ? 'tv' : f.some(c => FREE_ONLINE.test(c)) ? 'online' : 'unknown'; };
+const FREE_FAMILY = c => /^BBC/.test(c) ? 'BBC' : /^ITV/.test(c) ? 'ITV' : /^STV/.test(c) ? 'STV' : /^S4C/.test(c) ? 'S4C' : /YouTube/.test(c) ? 'YouTube' : c;
+const isFreeGame = m => m.a && m.d !== 'TBC' && !/\(W\)/.test(m.h + ' ' + m.a) && freeConf(m).length > 0;
+// ---- Free football log (data/free-log.txt): one line per free game once it has been played, for season statistics ----
+// date|time|home|away|competition|women y/n|free channels|route tv/online/unknown|other confirmed channels|source
+// The build only appends (never in --check mode); it never rewrites a line. A line can be corrected by hand: change it and set the
+// source to "corrected YYYY-MM-DD: reason" (or "void YYYY-MM-DD: reason" to exclude it). validate.py checks the format and duplicates.
+const FREE_LOG = 'data/free-log.txt';
+const freeLogKey = (d, h, a, c) => [d, h, a, c].join('|');
+const freeLog = (() => {
+  let txt = ''; try { txt = fs.readFileSync(FREE_LOG, 'utf8'); } catch { problems.push(FREE_LOG + ' is missing'); }
+  const head = [], recs = [];
+  for (const l of txt.split('\n')) { if (!l.trim()) continue; if (l.startsWith('#')) { head.push(l); continue; } recs.push(l.split('|')); }
+  const keys = new Set(recs.map(r => freeLogKey(r[0], r[2], r[3], r[4])));
+  const add = [];
+  for (const m of data) {
+    if (!isFreeGame(m) || m.d >= ukToday) continue;
+    const k = freeLogKey(m.d, m.h, m.a, m.c); if (keys.has(k)) continue; keys.add(k);
+    const f = freeConf(m), other = realConf(m).filter(c => !f.includes(c));
+    add.push([m.d, m.t, m.h, m.a, m.c, m.w ? 'y' : 'n', f.join(','), freeRoute(m), other.join(','), 'auto ' + ukToday]);
+  }
+  if (add.length) {
+    if (CHECK) problems.push(`${FREE_LOG} is missing ${add.length} played free game(s)`);
+    else fs.writeFileSync(FREE_LOG, head.concat(recs.concat(add).sort((x, y) => (x[0] + x[1]).localeCompare(y[0] + y[1])).map(r => r.join('|'))).join('\n') + '\n');
+  }
+  return recs.concat(add).filter(r => !/^void/.test(r[9] || ''));
+})();
 {
-  const FREE_RX = new Function(src.match(/const FREE = \/.*?\/;/)[0] + ' return FREE;')();
-  const freeConf = m => m.ch.filter(c => FREE_RX.test(c) && !m.exp.includes(c));
   // One short note per card, only where a channel name alone could mislead (regional channels). Nothing that repeats the badges.
   const NOTE = { 'STV': 'STV is the ITV channel in Scotland.', 'BBC Scotland': 'BBC Scotland is a Scottish channel.',
     'BBC ALBA': 'BBC ALBA is a Scottish channel.', 'BBC Alba': 'BBC ALBA is a Scottish channel.', 'S4C': 'S4C is a Welsh channel.' };
-  const list = data.filter(m => m.a && m.d !== 'TBC' && m.d >= ukToday && m.d <= HORIZON && !/\(W\)/.test(m.h + ' ' + m.a) && freeConf(m).length).sort(byTime);
+  const list = data.filter(m => isFreeGame(m) && m.d >= ukToday && m.d <= HORIZON).sort(byTime);
   const cardFn = m => {
     const f = freeConf(m), notes = [...new Set(f.map(c => NOTE[c]).filter(Boolean))];
-    const html = card2({ ...m, ch: f, exp: [], n: isRound(m.n) ? m.n : '' }, true);
+    let html = card2({ ...m, ch: f, exp: [], n: isRound(m.n) ? m.n : '' }, true);
+    html = html.replace(/^<div class="m"/, `<div class="m" data-r="${freeRoute(m)}" data-d="${m.d}" data-c="${esc(m.c)}" data-b="${esc([...new Set(freeConf(m).map(FREE_FAMILY))].join('|'))}"`);
     return notes.length ? html.replace(/<\/div><\/div>$/, `<div class="fw">${notes.join(' ')}</div></div></div>`) : html;
   };
-  const nx = list[0], base = 'Live football you can watch in the UK without a subscription, on TV or free streaming.';
-  extraPages.push({ slug: FREEPG, crumb: 'Free football on TV', h1: 'Free football on TV', list, showComp: true, cardFn,
+  // Next 7 days (today and the six days after), counted once per game
+  const wk = list.filter(m => m.d <= addDays(ukToday, 6));
+  const cnt = a => ({ tv: a.filter(m => freeRoute(m) === 'tv').length, online: a.filter(m => freeRoute(m) === 'online').length, unknown: a.filter(m => freeRoute(m) === 'unknown').length });
+  const wc = cnt(wk), num = (n, w) => `${n} ${n === 1 ? w : w + 's'}`;
+  const parts = [wc.tv && `${wc.tv} on TV channels`, wc.online && `${wc.online} online only`, wc.unknown && `${wc.unknown} with the channel still to be confirmed`].filter(Boolean);
+  const wkTxt = wk.length ? `${wk.length} of them in the next 7 days${parts.length ? ` (${parts.join(', ')})` : ''}` : 'none in the next 7 days';
+  const FFCSS = `<style>
+.ffsw{display:flex;gap:6px;margin:-4px 2px 12px}.ffsw button{font:600 13px/1 Inter,'Inter FbR','Inter FbA',sans-serif;padding:7px 12px;border-radius:999px;border:1px solid var(--line2);background:#fff;color:var(--text);cursor:pointer}.ffsw button.on{background:var(--green);border-color:var(--green);color:#fff}
+body.tvonly .m[data-r]:not([data-r="tv"]){display:none}.ffnone{margin:0 2px 12px;color:var(--muted);font-size:14px}
+.ffn{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:22px 0 0;font-size:14px}.ffn summary{cursor:pointer;font:800 16px/1.2 Outfit,'Outfit FbR','Outfit FbA',Inter,sans-serif;padding:13px 0}.ffn[open]{padding-bottom:12px}
+.ffn h3{font:700 14px/1.3 Inter,'Inter FbR','Inter FbA',sans-serif;margin:8px 0 8px}.ffn h4{font:700 13px/1.3 Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--muted);margin:4px 0}
+.fbr{display:flex;align-items:center;gap:8px;margin:4px 0}.fbd{width:58px;flex:none;font-size:13px;color:var(--muted)}.fbt{flex:1;display:flex;height:12px;background:#eef2ec;border-radius:6px;overflow:hidden}.fbn{width:18px;text-align:right;font-weight:700}
+.fbt i,.fkey i{display:inline-block;height:100%}.fkey i{width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px}.fkey i:first-child{margin-left:0}.tv{background:#15803d}i.on{background:#86c99b}.un{background:#b8c2bb}
+.fkey{font-size:12.5px;color:var(--muted);margin:8px 0 4px}.fcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fl{list-style:none;margin:0;padding:0}.fl li{display:flex;justify-content:space-between;gap:6px;padding:3px 0;border-bottom:1px solid var(--line)}.fl b{font-weight:700}
+.fnote2{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.ffstats{margin-left:auto;align-self:center;color:var(--green);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}.ffsw{flex-wrap:wrap}
+</style>
+`;
+  const nTV = list.filter(m => freeRoute(m) === 'tv').length;
+  const pre = list.length ? FFCSS + `<div class="ffsw" role="group" aria-label="Show"><button type="button" class="on" data-f="all" aria-pressed="true">All (<span class="ffc" data-k="all">${list.length}</span>)</button><button type="button" data-f="tv" aria-pressed="false">TV channels only (<span class="ffc" data-k="tv">${nTV}</span>)</button><a class="ffstats" href="#ffstats">View stats ↓</a></div>
+<p class="ffnone" hidden>Showing games on free TV channels only. Online-only games, and any whose channel isn't confirmed yet, are hidden.</p>
+` : '';
+  // Free football in numbers (collapsed): 7-day bars, then competitions and broadcasters over the next eight weeks
+  const days7 = [...Array(7)].map((_, i) => addDays(ukToday, i)).map(d => ({ d, ...cnt(list.filter(m => m.d === d)) }));
+  const mx = Math.max(1, ...days7.map(x => x.tv + x.online + x.unknown));
+  const bar = x => { const t = x.tv + x.online + x.unknown, w = v => (v / mx * 100).toFixed(1) + '%';
+    return `<div class="fbr"><span class="fbd">${esc(longDate(x.d).replace(/ \w+$/, ''))}</span><span class="fbt">${x.tv ? `<i class="tv" style="width:${w(x.tv)}"></i>` : ''}${x.online ? `<i class="on" style="width:${w(x.online)}"></i>` : ''}${x.unknown ? `<i class="un" style="width:${w(x.unknown)}"></i>` : ''}</span><span class="fbn">${t}</span></div>`; };
+  const tally = (arr, keyFn) => { const o = new Map(); for (const m of arr) for (const k of new Set(keyFn(m))) o.set(k, (o.get(k) || 0) + 1); return [...o].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
+  const byComp = tally(list, m => [m.c]), byB = tally(list, m => freeConf(m).map(FREE_FAMILY));
+  const rows = t => t.map(([k, n]) => `<li><span>${esc(k)}</span><b>${n}</b></li>`).join('');
+  const logged = freeLog.length, logFrom = freeLog.map(r => r[0]).sort()[0];
+  const fullDate = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const numbers = list.length ? `<details class="ffn" id="ffstats"><summary>Free football in numbers</summary>
+<h3>Next 7 days</h3><div class="fbars" id="ffBars">${days7.map(bar).join('')}</div>
+<p class="fkey"><i class="tv"></i>TV channel <i class="on"></i>Online only<span id="ffKeyUn"${days7.some(x => x.unknown) ? '' : ' hidden'}> <i class="un"></i>Channel to be confirmed</span></p>
+<h3 id="ff8h">Next eight weeks: ${num(list.length, 'free game')}</h3>
+<div class="fcols"><div><h4>By competition</h4><ul class="fl" id="ffComp">${rows(byComp)}</ul></div><div><h4>By broadcaster</h4><ul class="fl" id="ffB">${rows(byB)}</ul></div></div>
+<p class="fnote2">Confirmed games we list. A game counts once, and once for each broadcaster showing it free.${logged ? ` We've recorded ${num(logged, 'free game')} since ${esc(fullDate(logFrom))}.` : ''}</p>
+</details>
+<script>(function(){
+var now=Date.now();document.querySelectorAll('.m[data-ko]').forEach(function(e){if(Date.parse(e.dataset.ko)+150*60000<now)e.remove()});
+document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()});
+var today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London'}).format(new Date());
+function add(d,n){return new Date(Date.parse(d+'T12:00:00Z')+n*864e5).toISOString().slice(0,10)}
+function num(n,w){return n+' '+(n===1?w:w+'s')}
+var M=[].slice.call(document.querySelectorAll('.m[data-r]')),end=add(today,6);
+function c(a,r){return a.filter(function(m){return m.dataset.r===r}).length}
+var wk=M.filter(function(m){return m.dataset.d<=end}),tv=c(wk,'tv'),on=c(wk,'online'),un=c(wk,'unknown');
+var parts=[tv&&tv+' on TV channels',on&&on+' online only',un&&un+' with the channel still to be confirmed'].filter(Boolean);
+var t=function(id,s){var e=document.getElementById(id);if(e)e.textContent=s};
+t('ffAll',num(M.length,'confirmed game'));t('ffWk',wk.length?wk.length+' of them in the next 7 days'+(parts.length?' ('+parts.join(', ')+')':''):'none in the next 7 days');
+document.querySelectorAll('.ffc').forEach(function(e){e.textContent=e.dataset.k==='tv'?c(M,'tv'):M.length});
+t('ff8h','Next eight weeks: '+num(M.length,'free game'));
+var days=[],mx=1;for(var i=0;i<7;i++){var d=add(today,i),a=M.filter(function(m){return m.dataset.d===d}),x={d:d,tv:c(a,'tv'),on:c(a,'online'),un:c(a,'unknown')};x.n=x.tv+x.on+x.un;mx=Math.max(mx,x.n);days.push(x)}
+var w=function(v){return (v/mx*100).toFixed(1)+'%'},B=document.getElementById('ffBars');
+if(B)B.innerHTML=days.map(function(x){var l=new Date(x.d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',timeZone:'UTC'});return '<div class="fbr"><span class="fbd">'+l+'</span><span class="fbt">'+(x.tv?'<i class="tv" style="width:'+w(x.tv)+'"></i>':'')+(x.on?'<i class="on" style="width:'+w(x.on)+'"></i>':'')+(x.un?'<i class="un" style="width:'+w(x.un)+'"></i>':'')+'</span><span class="fbn">'+x.n+'</span></div>'}).join('');
+var K=document.getElementById('ffKeyUn');if(K)K.hidden=!days.some(function(x){return x.un});
+function tally(f){var o={};M.forEach(function(m){f(m).forEach(function(k){o[k]=(o[k]||0)+1})});return Object.keys(o).map(function(k){return[k,o[k]]}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0])})}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rows(id,t2){var e=document.getElementById(id);if(e)e.innerHTML=t2.map(function(r){return '<li><span>'+esc(r[0])+'</span><b>'+r[1]+'</b></li>'}).join('')}
+rows('ffComp',tally(function(m){return[m.dataset.c]}));rows('ffB',tally(function(m){return m.dataset.b.split('|')}));
+var sw=document.querySelectorAll('.ffsw button'),none=document.querySelector('.ffnone');
+function set(f){document.body.classList.toggle('tvonly',f==='tv');sw.forEach(function(x){var o=x.dataset.f===f;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});document.querySelectorAll('section.day').forEach(function(s){s.hidden=f==='tv'&&!s.querySelector('.m[data-r="tv"]')});if(none)none.hidden=f!=='tv';try{localStorage.setItem('ck-free',f)}catch(e){}}
+sw.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.f)})});var s0='all';try{s0=localStorage.getItem('ck-free')||'all'}catch(e){}if(s0==='tv')set('tv');
+var vs=document.querySelector('.ffstats');function fit(){if(!vs)return;vs.hidden=false;var r=document.querySelector('.ffsw');if(vs.getBoundingClientRect().top>=r.firstElementChild.getBoundingClientRect().bottom)vs.hidden=true}fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);if(vs)vs.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById('ffstats');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})});
+})();</script>
+` : '';
+  extraPages.push({ slug: FREEPG, crumb: 'Free football on TV', h1: 'Free football on TV', list, showComp: true, cardFn, pre,
     title: 'Free football on TV & online: BBC, ITV and STV | Couch Kick-Off',
     desc: `Live football you can watch in the UK without a subscription, on the BBC, ITV, STV, Channel 4 and free official streams. Confirmed games only, updated daily.`,
-    lead: list.length ? `Live games you can watch without a subscription over the next eight weeks, on TV or free streaming. ${list.length} confirmed ${list.length === 1 ? 'game' : 'games'}.`
+    lead: list.length ? `Live games you can watch without a subscription over the next eight weeks, on TV or free streaming. <span id="ffAll">${num(list.length, 'confirmed game')}</span>, <span id="ffWk">${wkTxt}</span>.`
       : 'Live games you can watch without a subscription, on TV or free streaming.',
     empty: '<p class="empty">No free live games are confirmed for the next eight weeks yet. Free channels often announce their picks only a week or two ahead, so check back soon.</p>',
-    extra: `<section class="fx"><h2>What counts as free</h2><ul>
+    extra: numbers + `<section class="fx"><h2>What counts as free</h2><ul>
 <li><b>No subscription:</b> BBC, ITV, STV, S4C, Channel 4 and Channel 5, plus their free apps (BBC iPlayer, ITVX, STV Player) and official YouTube streams.</li>
 <li><b>TV Licence:</b> in the UK you need one to watch any live TV, including live streams on any app or website, and to use BBC iPlayer.</li>
 <li><b>Confirmed only:</b> games a free channel is expected to show, but hasn't confirmed, appear on the main list and team pages with an Expected tag.</li></ul>
@@ -704,8 +808,6 @@ function picksBlock(data, today) {
   const yr = +today.slice(0, 4), seasonEnd = (+today.slice(5, 7) >= 7 ? yr + 1 : yr) + '-05-01';
   // A streaming route (NOW for Sky, ITVX for ITV, STV Player, BBC iPlayer, Premier Sports Player) never confirms a game on its own
   // when its parent broadcaster is only Expected for that game: "Sky Sports+?,NOW" stays unconfirmed.
-  const ROUTE = { 'NOW': /^Sky /, 'ITVX': /^ITV/, 'STV Player': /^STV$/, 'BBC iPlayer': /^BBC (?!iPlayer)/, 'Premier Sports Player': /^Premier Sports(?! Player)/ };
-  const realConf = m => confChans(m).filter(c => !(ROUTE[c] && m.exp.some(e => ROUTE[c].test(e))));
   const status = m => m.ch.includes('Not on UK TV') ? 'notv' : realConf(m).length ? 'conf' : 'und';
   const byC = new Map(), allLast = new Map(), seen = new Set();
   for (const m of data) {

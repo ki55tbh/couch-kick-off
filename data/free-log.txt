@@ -1,0 +1,37 @@
+# Couch Kick-Off free football log: one line per confirmed free game once it has been played (UK dates and times).
+# date|time|home|away|competition|women y/n|free channels|route (tv, online or unknown)|other confirmed channels|source
+# Written by tools/build_pages.mjs, which only adds lines and never rewrites one. Routines never edit this file.
+# Corrections by hand only: fix the line and set the source to "corrected YYYY-MM-DD: reason", or "void YYYY-MM-DD: reason" to exclude it.
+# Backfill (13 Dec 2026): games from 13 Nov to 12 Dec taken from the fixture data and compared with the last committed data before kick-off.
+2026-11-13|19:30|England U21|Portugal U21|U21 Friendly|n|England App|online||backfill 2026-12-13: before repo history, from fixture data
+2026-11-13|19:45|Scotland|North Macedonia|UEFA Nations League|n|BBC Two,BBC Scotland,BBC Two Wales,BBC Two NI,BBC iPlayer,BBC Sport online|tv||backfill 2026-12-13: before repo history, from fixture data
+2026-11-14|17:00|Norway|Wales|UEFA Nations League|n|BBC Two,BBC Two Wales,BBC Two NI,S4C,S4C Clic,BBC iPlayer,BBC Sport online|tv||backfill 2026-12-13: before repo history, from fixture data
+2026-11-14|17:30|Hamilton Academical|Ross County|Scottish League One|n|BBC Alba,BBC iPlayer,BBC Sport online|tv||backfill 2026-12-13: before repo history, from fixture data
+2026-11-14|19:45|Northern Ireland|Ukraine|UEFA Nations League|n|BBC Two,BBC Two NI,BBC Two Wales,BBC iPlayer,BBC Sport online|tv||backfill 2026-12-13: before repo history, from fixture data
+2026-11-14|21:30|Haiti|USA|CONCACAF Nations League|n|YouTube (CONCACAF)|online||backfill 2026-12-13: before repo history, from fixture data
+2026-11-15|01:00|Jamaica|Mexico|CONCACAF Nations League|n|YouTube (CONCACAF)|online||backfill 2026-12-13: matched data before kick-off
+2026-11-15|16:30|Ravenna|Forlì|Serie C|n|YouTube|online||backfill 2026-12-13: matched data before kick-off
+2026-11-15|19:45|Spain|England|UEFA Nations League|n|ITV1,ITVX,STV,STV Player|tv||backfill 2026-12-13: matched data before kick-off
+2026-11-15|23:00|Panama|Curaçao|CONCACAF Nations League|n|YouTube (CONCACAF)|online||backfill 2026-12-13: matched data before kick-off
+2026-11-16|19:30|England U21|France U21|U21 Friendly|n|England App|online||backfill 2026-12-13: matched data before kick-off
+2026-11-16|19:45|Switzerland|Scotland|UEFA Nations League|n|BBC Two,BBC Scotland,BBC Two Wales,BBC Two NI,BBC iPlayer,BBC Sport online|tv||backfill 2026-12-13: matched data before kick-off
+2026-11-17|01:00|Canada|Guatemala|CONCACAF Nations League|n|YouTube (CONCACAF)|online||backfill 2026-12-13: matched data before kick-off
+2026-11-17|19:45|Wales|Portugal|UEFA Nations League|n|BBC One Wales,BBC Two,S4C,S4C Clic,BBC iPlayer,BBC Sport online|tv||backfill 2026-12-13: matched data before kick-off
+2026-11-17|19:45|Hungary|Northern Ireland|UEFA Nations League|n|BBC One NI,BBC Three,BBC iPlayer,BBC Sport online|tv||backfill 2026-12-13: matched data before kick-off
+2026-11-18|00:00|USA|Haiti|CONCACAF Nations League|n|YouTube (CONCACAF)|online||backfill 2026-12-13: matched data before kick-off
+2026-11-18|02:30|Mexico|Jamaica|CONCACAF Nations League|n|YouTube (CONCACAF)|online||backfill 2026-12-13: matched data before kick-off
+2026-11-20|19:30|Bayern Munich|Cologne|Bundesliga|n|BBC iPlayer,YouTube (Jamie Vardy)|online||backfill 2026-12-13: matched data before kick-off
+2026-11-20|19:30|Inverness CT|Ayr United|Scottish Championship|n|BBC Scotland,BBC iPlayer|tv||backfill 2026-12-13: matched data before kick-off
+2026-11-21|17:30|Montrose|Alloa Athletic|Scottish League One|n|BBC Alba,BBC iPlayer,BBC Sport online|tv||backfill 2026-12-13: matched data before kick-off
+2026-11-22|12:00|Burnley|Blackburn Rovers|Championship|n|ITV1,ITVX,STV,STV Player|tv|Sky Sports Football,NOW|backfill 2026-12-13: matched data before kick-off
+2026-11-27|19:30|Werder Bremen|Borussia Mönchengladbach|Bundesliga|n|BBC iPlayer,YouTube (Bundesliga)|online||backfill 2026-12-13: matched data before kick-off
+2026-11-27|19:30|Largs Thistle|Ayr United|Scottish Cup|n|BBC Scotland,BBC iPlayer|tv||backfill 2026-12-13: matched data before kick-off
+2026-11-29|14:00|Sassuolo|Napoli|Serie A|n|BBC ALBA,BBC iPlayer|tv|DAZN|backfill 2026-12-13: matched data before kick-off
+2026-12-04|19:30|Bayern Munich|Paderborn|Bundesliga|n|BBC iPlayer|online||backfill 2026-12-13: matched data before kick-off
+2026-12-04|19:30|Livingston|Raith Rovers|Scottish Championship|n|BBC Scotland,BBC iPlayer|tv||backfill 2026-12-13: matched data before kick-off
+2026-12-05|17:15|Dover Athletic|Leicester City|FA Cup|n|BBC Two,BBC iPlayer|tv|TNT Sports 2,HBO Max|backfill 2026-12-13: matched data before kick-off
+2026-12-06|12:15|Salisbury|Blackpool|FA Cup|n|BBC Two,BBC iPlayer|tv|TNT Sports 2,HBO Max|backfill 2026-12-13: matched data before kick-off
+2026-12-11|19:30|Hamburg|Schalke 04|Bundesliga|n|BBC iPlayer,YouTube (Bundesliga)|online||backfill 2026-12-13: matched data before kick-off
+2026-12-11|19:30|Arbroath|Partick Thistle|Scottish Championship|n|BBC Scotland,BBC iPlayer|tv||backfill 2026-12-13: matched data before kick-off
+2026-12-12|12:45|Chelsea Women|London City Lionesses|Women's Super League|y|BBC|unknown||backfill 2026-12-13: matched data before kick-off
+2026-12-12|17:30|East Kilbride|East Fife|Scottish League One|n|BBC ALBA,BBC iPlayer|tv||backfill 2026-12-13: matched data before kick-off

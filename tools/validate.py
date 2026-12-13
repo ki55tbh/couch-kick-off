@@ -99,6 +99,29 @@ def main():
             if not _re.fullmatch(r"<b>[^<]+:</b> [A-Z0-9][^<]*\.", li): errors.append('Confirmed TV picks block: badly formed item: ' + li[:80])
             for n in _re.findall(r'(\d+) of (\d+)', li):
                 if int(n[0]) > int(n[1]) or int(n[1]) == 0: errors.append('Confirmed TV picks block: bad count: ' + li[:80])
+    # Free football log (data/free-log.txt): format, no duplicates, played games only, men's and women's kept apart
+    try:
+        _fl = [l.rstrip('\n') for l in open('data/free-log.txt', encoding='utf-8') if l.strip() and not l.startswith('#')]
+    except FileNotFoundError:
+        _fl = None; errors.append('data/free-log.txt missing')
+    if _fl is not None:
+        _fr = _re2.search(r'const FREE = /(.*?)/;', _page); _free = _re2.compile(_fr.group(1)) if _fr else None
+        _wn = set()
+        for l in open('data/women-teams.txt', encoding='utf-8'):
+            if l.strip() and not l.startswith('#') and len(l.split('|')) == 4: _wn.add(l.split('|')[1])
+        _seen = set()
+        for l in _fl:
+            r = l.split('|')
+            if len(r) != 10: errors.append('free log: needs 10 fields: ' + l[:90]); continue
+            d, t, h, a, c, w, f, route, other, srcf = r
+            if not _re2.fullmatch(r'\d{4}-\d\d-\d\d', d) or d >= _today: errors.append('free log: bad or future date: ' + l[:90])
+            k = (d, h, a, c)
+            if k in _seen: errors.append('free log: duplicate game: ' + l[:90])
+            _seen.add(k)
+            if w not in ('y', 'n') or (w == 'y') != (h in _wn or a in _wn): errors.append("free log: women's flag doesn't match the team names: " + l[:90])
+            if route not in ('tv', 'online', 'unknown'): errors.append('free log: route must be tv, online or unknown: ' + l[:90])
+            if not f or (_free and not all(_free.search(x) for x in f.split(','))): errors.append('free log: free channels missing or not free: ' + l[:90])
+            if not _re2.match(r'(auto \d{4}-\d\d-\d\d$|backfill \d{4}-\d\d-\d\d: .+|corrected \d{4}-\d\d-\d\d: .+|void \d{4}-\d\d-\d\d: .+)', srcf): errors.append('free log: source must be auto, backfill, corrected or void with a date (and a reason for corrections): ' + l[:90])
     if errors:
         print('VALIDATION FAILED:\n- ' + '\n- '.join(errors))
         sys.exit(1)
