@@ -108,7 +108,7 @@ const SLUG_OF = Object.fromEntries(TEAMS);
 const style = cut('<style>', '</style>') + '</style>';
 // When a game counts as finished lives only in index.html (endAt: 2h15 after kick-off, 3h for knockout ties, 3am the next day
 // when the kick-off time is TBC, using UK clock rules). Read it from there; validate.py fails if a separate timing appears here.
-const { endAt } = new Function(cut('function lastSunUTC', 'const isPast=') + '\n; return { endAt };')();
+const { endAt, ukToUtc } = new Function(cut('function lastSunUTC', 'const isPast=') + '\n; return { endAt, ukToUtc };')();
 // The free rule lives only in index.html (FREE, ROUTE_DEP and freeConf): read it from there, never copy it here.
 // validate.py fails if a copy appears in this file.
 const { FREE, ROUTE_DEP, freeConf: freeConfShared } = new Function(cut('const FREE = ', '\nconst BRAND=[') + '\n; return { FREE, ROUTE_DEP, freeConf };')();
@@ -249,19 +249,19 @@ const confChans = m => m.ch.filter(c => c !== 'TV pick TBC' && c !== 'Not on UK 
 // A dependent streaming route (NOW for Sky, ITVX for ITV, STV Player for STV, BBC iPlayer for a BBC channel, Premier Sports Player)
 // never counts as confirmed while its broadcaster is Expected on the same line ("Sky Sports+?,NOW" = unconfirmed).
 const realConf = m => confChans(m).filter(c => !(ROUTE_DEP[c] && m.exp.some(e => ROUTE_DEP[c].test(e))));
-function leadText(team, list) {
-  const T = esc(team);
+function leadText(team, list, sn) {
+  const N = sn ? TSHORT : (x => x), T = esc(N(team));
   if (!list.length) return `No ${T} games are listed for UK TV right now. We add televised games as soon as they're announced.`;
   const m = list.find(x => realConf(x).length);
   const when = g => g.t === 'TBC' ? `${shortDay(g.d)} (kick-off time to be confirmed)` : `${shortDay(g.d)} at ${g.t}`;
-  const vs = g => { const opp = esc(g.h === team ? g.a : g.h); return VENUES[`${g.d}|${g.h}|${g.a}`] ? `against ${opp}` : g.h === team ? `at home to ${opp}` : `away to ${opp}`; };
+  const vs = g => { const opp = esc(N(g.h === team ? g.a : g.h)); return VENUES[`${g.d}|${g.h}|${g.a}`] ? `against ${opp}` : g.h === team ? `at home to ${opp}` : `away to ${opp}`; };
   const main = l => (l.filter(x => x !== 'NOW' && x !== 'HBO Max').length ? l.filter(x => x !== 'NOW' && x !== 'HBO Max') : l)[0];
   if (!m) {
     const e = list.find(x => x.ch.some(c => x.exp.includes(c)));
     if (e) return `No ${T} games are confirmed for UK TV yet. The next one expected is ${vs(e)} on ${when(e)}, likely on ${esc(main(e.ch.filter(c => e.exp.includes(c))))}.`;
     return `No ${T} games are confirmed for UK TV yet. Their upcoming fixtures are below, and we add each TV pick as soon as the broadcaster announces it.`;
   }
-  const poss = /s$/.test(team) ? `${T}'` : `${T}'s`;
+  const poss = /s$/.test(N(team)) ? `${T}'` : `${T}'s`;
   if (LEAD2.has(team)) return lead2(team, list, m);
   return `${poss} next confirmed TV game is ${vs(m)} on ${when(m)}, live on ${esc(main(realConf(m)))}.`;
 }
@@ -281,14 +281,66 @@ function lead2(team, list, m) {
   const earlier = list.indexOf(m) > 0 ? 'Next confirmed on TV: ' : '';
   return `${earlier}${who} ${verb} ${opp} ${when}. ${watch}`;
 }
+// UEFA Saturday blackout 2026/27 (uefa.com "Blocked broadcasting hours defined"): Saturdays from SEASON_FROM to SEASON_TO,
+// kick-offs from 14:45 to 17:15 UK. Exempt dates either side of the border. Update every summer.
+const BLACKOUT = { from: '2026-08-22', to: '2027-04-24', start: '14:45', end: '17:15',
+  exemptBoth: ['2026-12-26', '2027-03-27'], exemptEngland: ['2027-01-02', '2027-01-09', '2027-02-13', '2027-03-06', '2027-04-03'], exemptScotland: ['2027-02-06'] };
+// True only where the blackout applies in England AND Scotland: a Saturday in the season, kick-off inside the window,
+// and no exemption on either side. Partly exempt dates return false, so no reason is given there.
+function inBlackout(m) {
+  const B = BLACKOUT;
+  if (m.d === 'TBC' || m.t === 'TBC' || m.d < B.from || m.d > B.to) return false;
+  if (new Date(m.d + 'T12:00:00Z').getUTCDay() !== 6) return false;
+  if (m.t < B.start || m.t > B.end) return false;
+  return ![...B.exemptBoth, ...B.exemptEngland, ...B.exemptScotland].includes(m.d);
+}
+// Matchday sentence (Premier League clubs only, where every fixture is stored). From 00:00 UK the day before a game until
+// the game's finish time (endAt): "Today (Sat 19 Dec), Man City v Hull at 15:00 isn't on live UK TV because of the 3pm
+// blackout." ("Saturday afternoon blackout" for any other kick-off inside the window.) or "Tomorrow (Sat 19 Dec), Brentford v Newcastle at 12:30 is shown live on TNT Sports 1." The date is always
+// written, so a copy kept by a search engine reads as dated rather than wrong. "Isn't on live UK TV" only for a
+// "Not on UK TV" line; "shown live" only with a confirmed channel; nothing for TBC, Expected, TV pick TBC or a TBC
+// kick-off time. Card-style short names (TSHORT); the H1 keeps the full name.
+const ukMidnight = d => ukToUtc(d, '00:00').getTime();
+const addDay = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const longDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+function matchdayGame(team, list, t) {
+  if (LEAGUE_OF[team] !== 'Premier League') return null;
+  for (const m of list) {
+    if (m.d === 'TBC' || m.t === 'TBC') continue;
+    const e = endAt(m); if (!e) continue;
+    if (t >= ukMidnight(addDay(m.d, -1)) && t < e) return { m, today: t >= ukMidnight(m.d) };
+  }
+  return null;
+}
+function matchdayText(team, g) {
+  const { m, today } = g, when = `${today ? 'Today' : 'Tomorrow'} (${shortDay(m.d)})`, game = `${esc(TSHORT(m.h))} v ${esc(TSHORT(m.a))} at ${m.t}`;
+  if (m.ch.includes('Not on UK TV')) return { txt: `${when}, ${game} isn't on live UK TV${inBlackout(m) ? ` because of the ${m.t === '15:00' ? '3pm' : 'Saturday afternoon'} blackout` : ''}.`, tv: false };
+  const conf = realConf(m);
+  if (conf.length) {
+    const main = conf.filter(x => x !== 'NOW' && x !== 'HBO Max'), ch = (main.length ? main : conf)[0];
+    return { txt: `${when}, ${game} is shown live on ${esc(ch)}.`, tv: true };
+  }
+  return null;
+}
 // The lead names the next game, so it must move on when that game finishes, without waiting for tomorrow's build.
-// Build one version per point where it would change (each game's finish time from endAt), newest last; the page shows the
-// version whose time hasn't passed, on load, every 5 minutes and when the page comes back into view.
+// Build one version per point where it would change (each game's finish time from endAt, and for Premier League clubs
+// midnight UK the day before and on the day of each game), newest last; the page shows the version whose time hasn't
+// passed, on load, every 5 minutes, at the next change and when the page comes back into view.
+function leadAt(team, list, t) {
+  const left = list.filter(m => { const x = endAt(m); return !x || x > t; });
+  const g = matchdayGame(team, left, t), md = g && matchdayText(team, g);
+  if (!md) return leadText(team, left);
+  // Televised: the matchday sentence alone (the cards show what comes next). Not televised: followed by the next
+  // confirmed TV game, with short club names to match.
+  return md.tv ? md.txt : `${md.txt} ${leadText(team, left, true)}`;
+}
 function leadHTML(team, list) {
-  const ends = [...new Set(list.map(endAt).filter(Boolean))].sort((x, y) => x - y);
+  const pts = new Set(list.map(endAt).filter(Boolean));
+  if (LEAGUE_OF[team] === 'Premier League') for (const m of list) if (m.d !== 'TBC' && m.t !== 'TBC') { pts.add(ukMidnight(addDay(m.d, -1))); pts.add(ukMidnight(m.d)); }
+  const bps = [...pts].sort((x, y) => x - y);
   const v = []; let prev = -Infinity;
-  for (const e of [...ends, 0]) {
-    const txt = leadText(team, list.filter(m => { const x = endAt(m); return !x || x > prev; }));
+  for (const e of [...bps, 0]) {
+    const txt = leadAt(team, list, prev);
     if (v.length && v[v.length - 1][1] === txt) v[v.length - 1][0] = e; else v.push([e, txt]);
     prev = e;
   }
@@ -418,7 +470,7 @@ ${months}
 ${navLinks()}
 <p class="tfoot">A solid badge means the broadcaster has confirmed the match. An outlined badge marked Expected means it holds the rights but hasn't confirmed this game yet. Saturday 3pm games generally aren't shown live in the UK, except on a few dates each season. Spotted a mistake? Email <a href="mailto:hello@couchkickoff.co.uk">hello@couchkickoff.co.uk</a>.<br><br>Couch Kick-Off is independent and not connected to ${esc(team)}, any league or any broadcaster. <a href="/#about">About</a><br><br>© 2026 Couch Kick-Off. All rights reserved.</p>
 </main>
-<script>(function(){function f(){var n=Date.now();document.querySelectorAll('.m[data-end]').forEach(function(e){if(+e.dataset.end<n)e.remove()});document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()});var L=document.querySelector('.lead .lt[data-v]');if(L){var v=JSON.parse(L.dataset.v);for(var i=0;i<v.length;i++){if(v[i][0]===0||v[i][0]>n){if(L.innerHTML!==v[i][1])L.innerHTML=v[i][1];break}}}}f();setInterval(f,3e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)f()})})();</script>
+<script>(function(){function f(){var n=Date.now();document.querySelectorAll('.m[data-end]').forEach(function(e){if(+e.dataset.end<n)e.remove()});document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()});var L=document.querySelector('.lead .lt[data-v]');if(L){var v=JSON.parse(L.dataset.v);for(var i=0;i<v.length;i++){if(v[i][0]===0||v[i][0]>n){if(L.innerHTML!==v[i][1])L.innerHTML=v[i][1];if(v[i][0]&&v[i][0]-n<3e5){clearTimeout(f.t);f.t=setTimeout(f,v[i][0]-n+500)}break}}}}f();setInterval(f,3e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)f()})})();</script>
 <script>(function(){var b=document.getElementById('calOpen'),m=document.getElementById('calMenu');if(!b)return;var u=navigator.userAgent,dev=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'apple':/Android/i.test(u)?'google':'';if(/Android/i.test(u)){b.parentNode.hidden=true;return}var sl=b.dataset.sl,t=b.dataset.t,web='webcal://couchkickoff.co.uk/'+sl+'/calendar.ics',L={apple:web,google:'https://calendar.google.com/calendar/render?cid='+encodeURIComponent(web),outlook:'https://outlook.live.com/calendar/0/addfromweb?url='+encodeURIComponent('https://couchkickoff.co.uk/'+sl+'/calendar.ics')+'&name='+encodeURIComponent(t+' on TV')};
 b.addEventListener('click',function(e){e.stopPropagation();if(dev==='apple'){location.href=L.apple;return}if(dev==='google'){window.open(L.google,'_blank','noopener');return}if(m.hidden){m.innerHTML='<a href="'+L.apple+'">Apple</a><a href="'+L.google+'" target="_blank" rel="noopener">Google</a><a href="'+L.outlook.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener">Outlook</a><small>Every TV game, with a reminder an hour before. Updates itself as new games are picked. In Google Calendar, turn on notifications for it to get reminders.</small>'}m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))});document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target)){m.hidden=true;b.setAttribute('aria-expanded','false')}})})();</script>
 <!-- Cloudflare Web Analytics -->
