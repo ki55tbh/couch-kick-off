@@ -517,7 +517,7 @@ ${LEAGUE_OF[team] === 'Premier League' ? tvLine(team) : ''}${next ? '' : whereBo
 ${months}
 <a class="cta" href="/">See all football on UK TV today</a>
 ${navLinks()}
-<p class="tfoot">A solid badge means the broadcaster has confirmed the match. An outlined badge marked Expected means it holds the rights but hasn't confirmed this game yet. Saturday 3pm games generally aren't shown live in the UK, except on a few dates each season. Spotted a mistake? Email <a href="mailto:hello@couchkickoff.co.uk">hello@couchkickoff.co.uk</a>.<br><br>Couch Kick-Off is independent and not connected to ${esc(team)}, any league or any broadcaster. <a href="/#about">About</a><br><br>© 2026 Couch Kick-Off. All rights reserved.</p>
+<p class="tfoot">A solid badge means the broadcaster has confirmed the match. An outlined badge marked Expected means it holds the rights but hasn't confirmed this game yet. Saturday 3pm games generally aren't shown live in the UK, except on a few dates each season. Spotted a mistake? Email <a href="mailto:hello@couchkickoff.co.uk">hello@couchkickoff.co.uk</a>.<br><br>Couch Kick-Off is independent and not connected to ${esc(team)}, any league or any broadcaster. <a href="/about/">About</a><br><br>© 2026 Couch Kick-Off. All rights reserved.</p>
 </main>
 <script>(function(){function f(){var n=Date.now();document.querySelectorAll('.m[data-end]').forEach(function(e){if(+e.dataset.end<n)e.remove()});document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()});var L=document.querySelector('.lead .lt[data-v]');if(L){var v=JSON.parse(L.dataset.v);for(var i=0;i<v.length;i++){if(v[i][0]===0||v[i][0]>n){if(L.innerHTML!==v[i][1])L.innerHTML=v[i][1];if(v[i][0]&&v[i][0]-n<3e5){clearTimeout(f.t);f.t=setTimeout(f,v[i][0]-n+500)}break}}}}f();setInterval(f,3e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)f()})})();</script>
 <script>(function(){var b=document.getElementById('calOpen'),m=document.getElementById('calMenu');if(!b)return;var u=navigator.userAgent,dev=/iPad|iPhone|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'apple':/Android/i.test(u)?'google':'';if(/Android/i.test(u)){b.parentNode.hidden=true;return}var sl=b.dataset.sl,t=b.dataset.t,web='webcal://couchkickoff.co.uk/'+sl+'/calendar.ics',L={apple:web,google:'https://calendar.google.com/calendar/render?cid='+encodeURIComponent(web),outlook:'https://outlook.live.com/calendar/0/addfromweb?url='+encodeURIComponent('https://couchkickoff.co.uk/'+sl+'/calendar.ics')+'&name='+encodeURIComponent(t+' on TV')};
@@ -644,7 +644,7 @@ ${pre}${days || (empty || '<p class="empty">No televised games are listed right 
 ${extra}<a class="cta" href="/">See all football on UK TV today</a>
 ${navLinks()}
 ${sh.js}
-<p class="tfoot">A solid badge means the broadcaster has confirmed the match. An outlined badge marked Expected means it holds the rights but hasn't confirmed this game yet. Spotted a mistake? Email <a href="mailto:hello@couchkickoff.co.uk">hello@couchkickoff.co.uk</a>.<br><br>Couch Kick-Off is independent and not connected to any league, club or broadcaster. <a href="/#about">About</a><br><br>© 2026 Couch Kick-Off. All rights reserved.</p>
+<p class="tfoot">A solid badge means the broadcaster has confirmed the match. An outlined badge marked Expected means it holds the rights but hasn't confirmed this game yet. Spotted a mistake? Email <a href="mailto:hello@couchkickoff.co.uk">hello@couchkickoff.co.uk</a>.<br><br>Couch Kick-Off is independent and not connected to any league, club or broadcaster. <a href="/about/">About</a><br><br>© 2026 Couch Kick-Off. All rights reserved.</p>
 </main>
 <script>(function(){function f(){var n=Date.now();document.querySelectorAll('.m[data-end]').forEach(function(e){if(+e.dataset.end<n)e.remove()});document.querySelectorAll('section.day').forEach(function(s){if(!s.querySelector('.m'))s.remove()})}f();setInterval(f,3e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)f()})})();</script>
 <!-- Cloudflare Web Analytics -->
@@ -1143,6 +1143,120 @@ mainHTML = mainHTML.replace(/<meta name="ck-build" content="[^"]*">/, `<meta nam
   if (!re.test(mainHTML)) throw new Error('picks markers missing from index.html');
   if (bad.length) console.warn('WARNING: Confirmed TV picks block not updated (kept the previous one): ' + bad.join('; '));
   else mainHTML = mainHTML.replace(re, (_, s, e) => s + pk.html + e);
+}
+// ---- /about/: About and features page (template tools/about.html, demo cards tools/aboutdemo.js, page script tools/aboutui.js) ----
+// The "Try the guide" demo is filled each morning from the real listings: a mix of free and subscription games, plus a
+// women's game when there is one. Nothing here needs updating by hand.
+{
+  const ABOUT = 'about';
+  const aboutDemo = new Function(fs.readFileSync('tools/aboutdemo.js', 'utf8') + '; return aboutDemo;')();
+  const GROUPS = new Function('freeConf', 'isFav', 'isFavComp', cut('const GROUPS = [', '\nconst CH_NAMES') + '; return GROUPS;')(freeConf, () => false, () => false);
+  const now = Date.now(), from = addDays(ukToday, 1), until = addDays(ukToday, 14);
+  const PRI = ['Premier League', 'Champions League', 'FA Cup', 'Carabao Cup', 'Championship', 'Scottish Premiership', "Women's Super League",
+    'Europa League', 'Bundesliga', 'LaLiga', 'Serie A', 'Conference League', 'Scottish Cup', "Women's Champions League", "Women's FA Cup"];
+  const pri = m => { const i = PRI.indexOf(m.c); return i < 0 ? 99 : i; };
+  // from tomorrow, so no demo game has finished before the next morning's build
+  const pool = data.filter(m => m.a && m.t !== 'TBC' && m.d !== 'TBC' && m.d >= from && m.d <= until && !/\(W\)/.test(m.h + m.a)
+    && realConf(m).length && !m.exp.length && (endAt(m) || 0) > now)
+    .sort((x, y) => pri(x) - pri(y) || (x.d + x.t).localeCompare(y.d + y.t));
+  const isFreeG = m => freeConf(m).length > 0, pick = [], uses = {};
+  const grpOf = m => GROUPS.filter((g, i) => i > 2 && g[1]({ ...m, ch: realConf(m) })).map(g => g[0]);
+  const add = m => { if (!m || pick.includes(m) || pick.length >= 6 || (uses[m.h] || 0) + (uses[m.a] || 0) > 1) return false; pick.push(m); uses[m.h] = (uses[m.h] || 0) + 1; uses[m.a] = (uses[m.a] || 0) + 1; return true; };
+  // the candidate that brings the most new broadcasters, then a new competition, then the bigger competition and sooner date
+  const best = list => { const seen = new Set(pick.flatMap(grpOf)), comps = new Set(pick.map(m => m.c)); let top = null, ts = -1;
+    for (const m of list) { if (pick.includes(m) || (uses[m.h] || 0) + (uses[m.a] || 0) > 1) continue;
+      const sc = grpOf(m).filter(g => !seen.has(g)).length * 10 + (comps.has(m.c) ? 0 : 5) - pri(m) / 100; if (sc > ts) { ts = sc; top = m; } } return top; };
+  const paid = pool.filter(m => !isFreeG(m)), free = pool.filter(isFreeG);
+  add(paid[0]);
+  // a team with two games in the window makes the Favourites demo worth trying
+  let fav = '';
+  for (const t of pick.length ? [pick[0].h, pick[0].a] : []) { if (pool.some(m => m !== pick[0] && (m.h === t || m.a === t))) { fav = t; break; } }
+  if (fav) add(best(pool.filter(m => m.h === fav || m.a === fav)));
+  add(best(free)); add(best(free));
+  if (!pick.some(m => m.w)) add(best(pool.filter(m => m.w)));
+  while (pick.length < 6 && add(best(pool)));
+  if (!fav && pick.length) fav = pick[0].h;
+  pick.sort((x, y) => (x.d + x.t).localeCompare(y.d + y.t));
+  const chUsed = [], col = t => { const c = tColour(t); return c && tLum(c) < .9 ? c : '#0e1a13'; };
+  const games = pick.map(m => {
+    const conf = realConf(m), grp = [];
+    GROUPS.forEach((g, i) => { if (i > 2 && g[1]({ ...m, ch: conf })) { if (!chUsed.includes(g[0])) chUsed.push(g[0]); grp.push(g[0]); } });
+    // main channels only, so a card stays readable: paid channels by broadcaster (Sky Sports, TNT Sports...), free ones by name,
+    // no NOW / HBO Max / regional STV duplicates; at most four
+    const main = [...new Set(conf.map(c => /^Sky Sports/.test(c) ? 'Sky Sports' : /^TNT Sports/.test(c) ? 'TNT Sports' : /^Premier Sports/.test(c) ? 'Premier Sports' : c)
+      .filter(c => !/^(NOW|HBO Max|STV|STV Player)$/.test(c)))].sort((x, y) => (freeConf({ ...m, ch: [y], exp: [] }).length) - (freeConf({ ...m, ch: [x], exp: [] }).length)).slice(0, 4);
+    const strip = h => h.replace(/<a [^>]*>|<\/a>/g, '').replace(/<span class="ext"[^>]*>[^<]*<\/span>/g, '').replace('<span class="freetag">FREE</span>', '');
+    const freeMain = main.filter(c => freeConf({ ...m, ch: [c], exp: [] }).length);
+    const b = badges({ ...m, ch: main.length ? main : conf.slice(0, 4), exp: [] }).replace(/<a [^>]*>|<\/a>/g, '').replace(/<span class="ext"[^>]*>[^<]*<\/span>/g, '').replace('<span class="freetag">FREE</span>', '');
+    return [new Date(m.d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', timeZone: 'UTC' }), m.t, TSHORT(m.h), TSHORT(m.a), m.h, m.a,
+      CARD_COMP[m.c] || m.c, COMPCOL[m.c] || '#0e1a13', b, isFreeG(m) ? 1 : 0, grp, col(m.h), col(m.a),
+      freeMain.length ? strip(badges({ ...m, ch: freeMain, exp: [] })) : ''];
+  });
+  chUsed.sort((a, b) => GROUPS.findIndex(g => g[0] === a) - GROUPS.findIndex(g => g[0] === b));
+  games.forEach(g => { g[10] = g[10].map(n => chUsed.indexOf(n)); });
+  const tm = [];
+  for (const m of pick) for (const t of [m.h, m.a]) if (!tm.some(x => x[0] === t)) { const k = tKit(t); tm.push([t, TSHORT(t) + (/ Women$/.test(t) ? ' Women' : ''), (k && k[0]) || '#255471']); }
+  tm.sort((a, b) => (b[0] === fav) - (a[0] === fav) || a[1].localeCompare(b[1], 'en-GB'));
+  // six chips in the Favourites box: the demo favourite, then one team from each other game (any team can still be starred)
+  const tc = [fav]; for (const m of pick) { if (tc.length >= 6) break; const t = [m.h, m.a].find(x => !tc.includes(x)); if (t && !(m.h === fav || m.a === fav)) tc.push(t); }
+  for (const m of pick) for (const t of [m.h, m.a]) if (tc.length < 6 && !tc.includes(t)) tc.push(t);
+  const D = { g: games, ch: chUsed, tm, fav, tc };
+  const o = aboutDemo(D, { mode: 'all', favs: [fav], chs: [], page: 0 });
+  const IC = p => `<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+  const I = { MENU: 'M4 6h16M4 12h16M4 18h16', ARROW: 'M5 19 19 5M6 5h13v13', DOWN: 'M12 4v16m-7-7 7 7 7-7', UP: 'M12 20V4m-7 7 7-7 7 7', CHECK: 'm4 12 5.3 5.3L20 6.6',
+    RESET: 'M3 4v6h6M3 10a9 9 0 1 1 1 7', STAR: 'M12 2 15 8.4 22 9.3 17 14.3 18.2 21.5 12 18 5.8 21.5 7 14.3 2 9.3 9 8.4Z',
+    SLIDERS: 'M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 1 4 0 2 2 0 1 1-4 0M13 17a2 2 0 1 1 4 0 2 2 0 1 1-4 0', LEFT: 'm15 5-7 7 7 7', RIGHT: 'm9 5 7 7-7 7',
+    CAL: 'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18m-14 4h1m4 0h1m3 0h1M7 17h1m4 0h1', PHONE: 'M8 2h8q2 0 2 2v16q0 2-2 2H8q-2 0-2-2V4q0-2 2-2ZM11 18.5h2',
+    TV: 'M4 7h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V9q0-2 2-2ZM7 2l5 5 5-5m-7 9 5 3-5 3Z', CHART: 'M3 21h18M4 18v-7h4v7m2 0V3h4v15m2 0V7h4v11',
+    MAIL: 'M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM3 6l9 7 9-7', PLUS: 'M4 12h16M12 4v16', CLOSE: 'M5 5l14 14M5 19 19 5' };
+  const PITCH = '<svg class="pitch" aria-hidden="true" viewBox="0 0 840 640" fill="none" stroke="#c7fbdd" stroke-width="3"><rect x="20" y="14" width="790" height="600"/><path d="M415 14V614M20 140H155V488H20 M20 234H70V394H20 M810 140H675V488H810 M810 234H760V394H810"/><circle cx="415" cy="314" r="111"/><circle cx="415" cy="314" r="6" fill="#c7fbdd"/></svg>';
+  const title = 'About & features | Couch Kick-Off, a free UK football TV guide';
+  const desc = 'See how Couch Kick-Off lets you save teams, filter football by UK TV channel, find free games and add fixtures to your calendar. No adverts or account needed.';
+  const url = `${SITE}/${ABOUT}/`;
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'AboutPage', '@id': url, url, name: 'About Couch Kick-Off', description: desc, inLanguage: 'en-GB', isPartOf: { '@type': 'WebSite', name: 'Couch Kick-Off', url: `${SITE}/` }, about: { '@id': `${SITE}/#app` } },
+    { '@type': 'WebApplication', '@id': `${SITE}/#app`, name: 'Couch Kick-Off', url: `${SITE}/`, applicationCategory: 'SportsApplication', operatingSystem: 'Any (web browser)',
+      browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, inLanguage: 'en-GB', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+      description: 'A free, independent guide to football on UK TV, with saved teams, channel filters, free games and team calendars.',
+      featureList: ['UK TV channel and kick-off time for televised football', 'Saved favourite teams and competitions', 'Filter by broadcaster or free-to-watch games', 'Confirmed and expected TV picks shown separately', 'Calendar subscriptions for team TV games', "Men's and women's football"] },
+    { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Couch Kick-Off', item: `${SITE}/` }, { '@type': 'ListItem', position: 2, name: 'About', item: url }] }] };
+  const head = `<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f3f6f1">
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/outfit-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Couch Kick-Off">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}/og-image-v2.png">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+  // Shared look from the home page: fonts and their stand-ins, colour variables, channel badges and the FREE tag
+  const css = style.replace(/^<style>|<\/style>$/g, '');
+  const keep = (css.match(/@font-face\{[^}]*\}/g) || []).join('\n') + '\n' + (css.match(/:root\{[^}]*\}/) || [''])[0] + '\n'
+    + (css.match(/(^|\n)\.b(\.[a-z]+)?( \.s[12])?\{[^}]*\}/g) || []).map(x => x.trim()).join('\n') + '\n' + (css.match(/\.freetag\{[^}]*\}/) || [''])[0];
+  const sample = page(TEAMS[0][0], TEAMS[0][1]);
+  const tail = sample.slice(sample.indexOf('<!-- Cloudflare Web Analytics -->'), sample.indexOf('</body>'));
+  const logo = '<a href="/" aria-label="Couch Kick-Off home"><img class="wordmark" src="/logo.webp" width="1100" height="355" alt="Couch Kick-Off"><script>if(Date.now()<Date.parse(\'2027-01-03T00:00:00Z\')){var i=document.currentScript.previousElementSibling;i.src=\'/logo-xmas.webp\';i.height=372;i.classList.add(\'xmas\')}</script></a>';
+  const chipT = tm.filter(t => tc.includes(t[0])).map(t => `<button type="button" aria-pressed="${t[0] === fav}" data-team="${esc(t[0])}">${t[1]}</button>`).join('');
+  const chipC = chUsed.map((c, i) => `<button type="button" aria-pressed="false" data-channel="${i}">${esc(c)}</button>`).join('');
+  const script = `<script>${(fs.readFileSync('tools/aboutdemo.js', 'utf8') + '\nvar D=' + JSON.stringify(D) + ';\n' + fs.readFileSync('tools/aboutui.js', 'utf8')).replace(/^\s*\/\/.*\n/gm, '').replace(/<\//g, '<\\/')}</script>`;
+  let html = fs.readFileSync('tools/about.html', 'utf8');
+  const fill = { HEAD: head, SHARED: keep, LOGO: logo, PITCH, CARDS: o.cards, STATUS: o.status, TEAMCHIPS: chipT, CHANCHIPS: chipC, SCRIPT: script, TAIL: tail,
+    LINKS: navLinks().replace(/^<p class="tfoot">|<\/p>$/g, '') };
+  for (const k in I) fill['I_' + k] = IC(I[k]);
+  html = html.replace(/@@([A-Z_]+)@@/g, (_, k) => { if (!(k in fill)) throw new Error('about.html: unknown placeholder ' + k); return fill[k]; });
+  if (games.length < 4) problems.push(`/about/ demo has only ${games.length} games`);
+  fs.mkdirSync(ABOUT, { recursive: true }); out(`${ABOUT}/index.html`, html); urls.push(url);
 }
 // Page not found: GitHub Pages serves /404.html for any missing address. Same look as the other pages, not in the sitemap, not indexed.
 {

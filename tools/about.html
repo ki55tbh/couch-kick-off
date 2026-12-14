@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className='js'</script>
+@@HEAD@@
+<style>
+@@SHARED@@
+[hidden]{display:none!important}
+:root{--deep:#082f25;--glow:#bcf977;--soft:#485f53;--abg:#f4f7f1;--aline:#d8e3d6}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;color:var(--text);background:var(--abg);font:16px/1.52 Inter,'Inter FbR','Inter FbA',sans-serif}
+a,button,summary,select{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:var(--green);text-decoration:none;font-weight:700}a:hover{text-decoration:underline;text-underline-offset:4px}
+button{border:0;padding:0;background:none;font-weight:700}button:disabled{opacity:.4;cursor:default}
+svg{vertical-align:middle;width:1.25em;height:1.25em;flex:none;pointer-events:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #2283e6;outline-offset:3px}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{font-family:Outfit,'Outfit FbR','Outfit FbA',Inter,sans-serif;font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.stage{container-type:inline-size}
+.wrap{width:min(1128px,91%);margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--aline)}
+nav,.row,.flex,.navLinks,.actions,.rail,.pager,.tabs{display:flex;align-items:center}
+nav,.row{justify-content:space-between}
+nav{min-height:86px;gap:20px}
+.wordmark{display:block;width:200px;height:auto}.wordmark.xmas{width:191px}
+.navLinks{gap:33px;font-size:14px}.navLinks a,.navLinks span{color:#30483b;font-weight:700}
+.navLinks .current{color:var(--green);position:relative}.navLinks .current:after{position:absolute;content:'';height:3px;bottom:-10px;left:0;right:0;background:var(--green);border-radius:5px}
+.navLinks a:hover{color:var(--green)}
+#menu{display:none}
+#narrowmenu{padding:0 0 18px;gap:16px;flex-wrap:wrap;font-size:14px}
+.hero{display:grid;grid-template-columns:.94fr 1.06fr;align-items:center;gap:5%;padding:53px 0 54px}
+.eyebrow{font-size:12px;font-weight:700;color:var(--green);letter-spacing:1.75px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow:before{content:'';width:27px;height:3px;background:var(--green);border-radius:3px}
+h1{font-size:clamp(52px,5.7cqw,74px);line-height:1.005;letter-spacing:-.045em;margin:19px 0 22px}
+h1 em{color:var(--green);font-style:normal}
+.lead{color:#334e40;font-size:clamp(16px,1.45cqw,19px);max-width:470px;line-height:1.55}
+.actions{gap:24px;margin-top:27px;flex-wrap:wrap}
+.primary,.link,.toolLink{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:15px;font-weight:700}
+.primary{color:#fff;background:var(--green);border-radius:99px;padding:14px 22px;gap:14px;box-shadow:0 3px 6px #135b351a;transition:background .18s}
+.primary:hover{background:var(--green-d);text-decoration:none}
+.link,.toolLink{color:var(--green)}
+.benefits{display:flex;flex-wrap:wrap;align-items:center;gap:18px;color:#385444;font-weight:700;font-size:13px;margin-top:22px;padding:0;list-style:none}
+.benefits li{display:flex;gap:5px;align-items:center}.benefits svg{color:var(--green);stroke-width:2.7}
+.board{position:relative;isolation:isolate;color:#fff;border-radius:28px;background:radial-gradient(ellipse at 100% 0,#146e48 0,transparent 66%),var(--deep);overflow:hidden;padding:25px 29px 20px;box-shadow:0 18px 38px -20px #0d34294f}
+.pitch{width:130%;height:auto;position:absolute;z-index:-1;left:8%;top:-24%;transform:rotate(27deg);opacity:.115}
+.boardTop{margin-bottom:18px}.boardTop h2{letter-spacing:-.025em;font-size:25px}.boardTop button{font-size:12px;display:inline-flex;gap:6px;align-items:center;color:#dcf1e5;padding:6px 0}.boardTop button:hover{color:var(--glow)}
+.rail{gap:6px;margin-bottom:14px}.rail button{border-radius:30px;font-size:13px;white-space:nowrap;border:1px solid #ffffff42;color:#fff;flex:1;min-height:38px;display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 9px;background:#0421174d}.rail button:hover{background:#ffffff24}.rail button[aria-pressed=true]{color:var(--deep);background:var(--glow);border-color:var(--glow)}.rail svg{width:15px;height:15px}
+.cards{display:grid;gap:9px;align-content:start;min-height:318px}
+.match{display:grid;grid-template-columns:71px 1fr 34px;align-items:center;gap:15px;background:#fff;color:var(--text);min-height:100px;border-radius:15px;padding:12px 13px 12px 16px;box-shadow:0 2px 6px #051e1a20}
+.when{border-right:1px solid #d9e5db;line-height:1.3;padding:4px 8px 4px 0}
+.when small{font-weight:700;font-size:12px;color:#56715f;display:block;white-space:nowrap}
+.when b{font:700 20px Outfit,'Outfit FbR','Outfit FbA',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.teams{font:700 17px/1.23 Outfit,'Outfit FbR','Outfit FbA',Inter,sans-serif;letter-spacing:-.2px}.vs{font-size:.84em;color:#0f172a;font-weight:600;margin:0 1px}
+.comp{font-size:12px;font-weight:700;margin:3px 0 6px}
+.tags{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.star{height:35px;width:35px;border-radius:50%;display:grid;place-items:center;border:1px solid #dae6d8;color:#62776a}.star svg{width:20px;height:20px}.star:hover{background:#f5faec}.star.on{background:var(--gold-soft);color:var(--gold-d);border-color:#f9e8af}.star.on svg{fill:var(--gold)}
+.base{margin-top:14px;min-height:33px;gap:10px}.base span{font-size:12px}.base>span{color:#d1e9db}.pager{gap:11px}.pager button{width:32px;height:32px;border-radius:50%;border:1px solid #ffffff4d;display:grid;place-items:center}.pager button:enabled:hover{background:#ffffff22}.pager svg{width:17px;height:17px}
+.none{border-radius:15px;background:#ffffff11;border:1px dashed #ffffff52;padding:20px;text-align:center;min-height:318px;display:grid;place-content:center;justify-items:center;gap:12px}
+.none strong{font-size:19px}.none p{font-size:14px;color:#e4f8e5;max-width:280px}.none button{color:var(--glow);padding:10px}
+section.how{background:#fff;border-block:1px solid var(--aline);padding:50px 0 56px}
+h2{font-size:clamp(32px,3.3cqw,44px)}
+.sections{display:flex;gap:24px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.tabs{gap:7px;padding:5px;background:#f1f5ee;border:1px solid #e3ebdf;border-radius:18px}
+.tabs button{display:flex;gap:7px;align-items:center;padding:11px 17px;font-size:14px;color:#46614f;border-radius:13px;justify-content:center}
+.tabs button:hover{color:var(--green)}.tabs button[aria-selected=true]{background:#fff;color:var(--green);box-shadow:0 1px 6px #2848251d}
+.slides{border:1px solid #dbe6d8;border-radius:23px;overflow:hidden}
+.slide{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.nojs .slide+.slide{border-top:1px solid #dbe6d8}
+.explain{padding:37px 42px;align-self:center}
+h3{font-size:30px;line-height:1.17}.explain p,.tool p,.help p{color:var(--soft);font-size:16px;margin-top:12px}
+.explain .link{margin-top:20px}
+.showcase{background:linear-gradient(135deg,#e8f6da,#e2f1e8);padding:30px;display:grid;place-items:center}
+.box{background:#fff;border:1px solid #d6e4d2;border-radius:18px;box-shadow:0 6px 20px #0f432510;padding:20px;width:min(100%,430px)}
+.box strong{font-size:16px}.box .caption{font-size:12px;color:var(--soft);margin-top:13px}
+.box .row button{font-size:13px;color:var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chips button{display:inline-flex;align-items:center;gap:6px;justify-content:center;font-size:13px;border-radius:22px;padding:8px 12px;border:1px solid #d3e0d2;color:#284234;background:#fff;line-height:1.35}
+.chips button[aria-pressed=true]{background:#e9f8df;border-color:#82c578;color:#105c2e}
+.shirt{width:21px;height:21px}
+.choices{display:flex;gap:5px;background:#f0f4ed;border-radius:14px;padding:4px}
+.choices button{flex:1;font-size:13px;color:#4b5f53;padding:8px 3px;border-radius:11px}
+.choices button[aria-pressed=true]{background:#fff;box-shadow:var(--shadow);color:var(--green)}
+.optname{font-weight:700;font-size:14px;margin-top:14px}.js .optname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.steps{font-size:14px;color:#304f3c;padding-left:22px;margin:13px 0 0}
+.steps li{padding-left:4px;margin-top:6px}.steps li::marker{color:var(--green);font-weight:700}
+.note{font-size:12.5px;color:var(--soft);margin-top:12px}
+.tools{padding:56px 0}.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}
+.tool{border-radius:23px;position:relative;overflow:hidden;isolation:isolate;padding:32px 34px;display:flex;flex-direction:column;align-items:flex-start}
+.tool.green{background:var(--deep);color:#fff}.tool.light{background:#def2ca;border:1px solid #d1e8b7}
+.tool h3{font-size:28px}.tool p{margin:11px 0 25px}.tool.green p{color:#d9ecdf}
+.toolLink{margin-top:auto;color:#105a2c}.tool.green a{color:var(--glow)}
+.toolIcon{height:52px;width:52px;display:grid;place-items:center;border-radius:16px;background:var(--glow);color:var(--deep);margin-bottom:25px}
+.toolIcon svg{width:28px;height:28px}.light .toolIcon{color:var(--glow);background:var(--deep)}
+.tool .pitch{left:41%;top:-75%;opacity:.08}
+.more{margin-top:22px;font-size:14px;color:var(--soft)}.more a{white-space:nowrap}
+.help{background:#fff;padding:54px 0;border-top:1px solid var(--aline)}
+.hgrid{display:grid;grid-template-columns:.83fr 1.5fr;gap:7%}
+.hgrid .link{margin-top:19px}.hgrid h2{margin-top:10px}
+.faq details{border-bottom:1px solid var(--aline)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:15px;list-style:none;padding:19px 0}
+.faq summary h3{font:700 17px/1.3 Inter,'Inter FbR','Inter FbA',sans-serif;letter-spacing:0}
+.faq summary::-webkit-details-marker{display:none}.faq summary svg{color:var(--green);transition:transform .15s}.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{font-size:15px;margin:0 0 20px;max-width:95%;color:var(--soft)}
+.faq .freetag{display:inline-block;line-height:1.2}
+footer{background:#fff}footer .wrap{padding:24px 0 30px;border-top:1px solid var(--aline);gap:12px;flex-wrap:wrap}
+footer span,footer a{font-size:13px}footer span{color:var(--soft)}footer .flex{gap:20px}
+footer .wrap.links{border-top:0;padding-top:0}.links{font-size:12.5px;color:var(--soft);line-height:1.9;padding:0 0 26px}.links a{font-weight:600}
+dialog{background:#fff;color:var(--text);border:0;border-radius:24px;padding:25px;width:min(420px,92vw);max-height:85svh;box-shadow:0 24px 90px #00151040}
+dialog::backdrop{background:#06261bb0}dialog h2{font-size:25px}dialog p{font-size:14px;color:var(--soft);margin:10px 0 15px}
+dialog .primary{width:100%;margin-top:24px;padding:11px;border:0}
+.close{display:grid;place-items:center;background:var(--abg);border-radius:50%;width:34px;height:34px}
+.opt{display:flex;gap:10px;align-items:center;padding:12px 3px;font-size:15px;font-weight:700;cursor:pointer;border-bottom:1px solid var(--aline)}
+.opt input{margin-left:auto;width:20px;height:20px;accent-color:var(--green)}
+.nojs .rail,.nojs #reset,.nojs .pager button,.nojs .star,.nojs .tabs,.nojs .demobox,.nojs .choices,.nojs [data-show],.nojs #menu{display:none!important}
+.nojs .cards{min-height:0}
+@container (max-width:1070px){.hero{gap:3%;grid-template-columns:.88fr 1.12fr}.board{padding:21px 20px 17px}.match{gap:11px;grid-template-columns:65px 1fr 33px;padding-inline:13px}.teams{font-size:16px}.rail{gap:4px}.rail button{padding-inline:8px;font-size:12px}.actions{gap:17px}.actions a{font-size:14px}.primary{padding:13px 18px}.tabs button{padding:10px 11px}.sections h2{font-size:35px}.explain{padding:28px}.navLinks{gap:21px}.wordmark{width:180px}.wordmark.xmas{width:172px}}
+@container (max-width:900px){.hero{grid-template-columns:1fr;gap:30px;padding:35px 0 40px}.wrap{max-width:680px}.hero h1{font-size:clamp(40px,7.4cqw,54px);margin:12px 0 17px}.hero h1 br:first-of-type{display:none}.lead{max-width:590px;font-size:17px}.actions{margin-top:20px}.benefits{margin-top:17px}.navLinks{gap:18px;font-size:13px}.wordmark{width:160px}.wordmark.xmas{width:153px}.sections{display:block}.tabs{margin-top:19px}.tabs button{flex:1}.slide{grid-template-columns:1fr}.showcase{padding:25px}.box{width:100%;max-width:470px}.toolgrid{grid-template-columns:1fr}.hgrid{grid-template-columns:1fr;gap:20px}.tool{padding:28px}.tools,.help,section.how{padding:37px 0}.rail button{font-size:14px}.board{padding:24px}.teams{font-size:17px}}
+@container (max-width:750px){#menu{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--aline);border-radius:50%}.navLinks{display:none}nav{min-height:68px}#menu svg{width:21px;height:21px}.nojs .navLinks{display:flex;gap:14px;font-size:13px}}
+@container (max-width:580px){.wrap{width:calc(100% - 34px)}.hero{padding-top:28px;gap:25px}.hero h1 br:first-of-type{display:initial}.hero h1{font-size:clamp(39px,11.65cqw,56px);line-height:1.01}.eyebrow{font-size:10.5px;gap:8px;letter-spacing:1.35px}.eyebrow:before{width:21px}.lead{font-size:15px;line-height:1.5}.actions{gap:17px;margin-top:18px}.primary{padding:12px 16px;gap:9px}.actions a{font-size:14px}.benefits{font-size:12px;gap:12px}.benefits svg{width:14px}.board{padding:17px 13px 13px;border-radius:21px}.boardTop{margin:0 3px 13px}.boardTop h2{font-size:21px}.rail button{font-size:12px;padding-inline:6px;min-height:36px;gap:4px}.rail{gap:5px;margin-bottom:11px}.rail svg{width:13px}.cards{gap:7px;min-height:290px}.match{padding:10px 9px;grid-template-columns:55px 1fr 29px;gap:8px;border-radius:13px;min-height:92px}.when{padding-right:5px}.when b{font-size:17px}.when small{font-size:10.5px}.teams{font-size:15px;line-height:1.25}.comp{font-size:11px}.tags .b{font-size:10.5px}.tags .b:not(.skyb){padding:2px 6px}.tags .skyb .s1{padding:3px 4px 3px 6px}.tags .skyb .s2{padding:3px 6px 3px 4px}.tags{gap:4px}.star{width:29px;height:29px}.star svg{width:17px}.base{margin:11px 2px 0}.base>span{font-size:11px}.pager{gap:8px}.pager button{width:31px;height:31px}.none{min-height:290px}.sections h2,h2{font-size:31px}.sections{margin-bottom:17px}.tabs{gap:4px;padding:4px}.tabs button{padding:9px 3px;gap:5px;flex-direction:column;font-size:12px}.tabs svg{width:19px;height:19px}.explain,.tool{padding:22px}.explain p,.help p,.tool p{font-size:15px}.explain h3,.tool h3{font-size:24px}.showcase{padding:15px}.box{padding:15px;border-radius:14px}.box strong{font-size:15px}.choices button{font-size:12px}.tools,.help,section.how{padding:31px 0}.faq summary h3{font-size:16px}.toolgrid{gap:14px;margin-top:18px}.toolIcon{margin-bottom:19px}footer .row{flex-direction:column;align-items:flex-start}.tool .pitch{top:-25%}.wordmark{width:140px}.wordmark.xmas{width:134px}}
+@container (max-width:395px){.rail button{font-size:11.5px;padding-inline:6px}.rail svg{display:none}.benefits{gap:10px;font-size:11px}.teams{font-size:14px}.match{gap:7px}.benefits li{gap:3px}.actions{gap:15px}.base>span{font-size:10.5px}.chips button{font-size:12px}}
+@container (max-width:359px){.wrap{width:calc(100% - 26px)}.board{padding-inline:9px}.rail{gap:3px}.rail button{font-size:11px;padding-inline:4px}.match{grid-template-columns:49px 1fr 28px;gap:6px;padding-inline:7px}.actions a{font-size:13px}.primary{padding:12px}.benefits{font-size:10.5px;gap:7px}.tabs button{font-size:10.5px}.tabs{gap:1px}.explain{padding:17px}.base>span{font-size:10px}.pager{gap:6px}.star{width:27px;height:27px}.showcase{padding:10px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body><div class="stage">
+<header><nav class="wrap" aria-label="About page">
+@@LOGO@@
+<div class="navLinks"><span class="current" aria-current="page">About</span><a href="#features">How it works</a><a href="#tools">Tools</a><a href="#faq">FAQs</a></div>
+<button type="button" id="menu" aria-label="Page menu" aria-controls="narrowmenu" aria-expanded="false">@@I_MENU@@</button>
+</nav>
+<div class="wrap flex" id="narrowmenu" hidden><a href="#features">How it works</a><a href="#tools">Tools</a><a href="#faq">FAQs</a><a href="/">TV guide</a></div>
+</header>
+<main id="top">
+<div class="wrap hero">
+<div class="intro"><p class="eyebrow">About Couch Kick-Off</p>
+<h1>Your teams. <br>Your channels.<br><em>One TV guide.</em></h1>
+<p class="lead">Couch Kick-Off is a free, independent guide to football on UK TV. Save your teams, filter by channel, find free games and add fixtures to your calendar.</p>
+<div class="actions"><a href="/" class="primary">Open TV guide @@I_ARROW@@</a><a href="#features" class="link">How it works @@I_DOWN@@</a></div>
+<ul class="benefits"><li>@@I_CHECK@@ Free to use</li><li>@@I_CHECK@@ No adverts</li><li>@@I_CHECK@@ No account</li></ul></div>
+<section id="demo" class="board" aria-labelledby="tryTitle">@@PITCH@@
+<div class="row boardTop"><h2 id="tryTitle">Try the guide</h2><button type="button" id="reset">@@I_RESET@@ Reset demo</button></div>
+<div class="rail" role="group" aria-label="Filter the sample games"><button type="button" data-mode="all" aria-pressed="true">All games</button><button type="button" data-mode="favs" aria-pressed="false">@@I_STAR@@ Favourites</button><button type="button" data-mode="free" aria-pressed="false">Free</button><button type="button" data-mode="channels" aria-haspopup="dialog" aria-pressed="false">@@I_SLIDERS@@ Channels</button></div>
+<div id="fixtures" class="cards"><!--skip-->@@CARDS@@<!--/skip--></div>
+<div class="row base"><span id="caption">From our listings · UK time</span><div class="pager"><button type="button" id="prev" aria-label="Previous sample games" disabled>@@I_LEFT@@</button><span id="status" aria-live="polite"><!--skip-->@@STATUS@@<!--/skip--></span><button type="button" id="next" aria-label="Next sample games">@@I_RIGHT@@</button></div></div>
+</section></div>
+
+<section id="features" class="how"><div class="wrap">
+<div class="sections"><h2>How it works</h2>
+<div class="tabs" role="tablist" aria-label="Guide features">
+<button type="button" role="tab" id="t0" aria-selected="true" aria-controls="pane0">@@I_STAR@@ Favourites</button>
+<button type="button" role="tab" id="t1" aria-selected="false" aria-controls="pane1" tabindex="-1">@@I_SLIDERS@@ Channels</button>
+<button type="button" role="tab" id="t2" aria-selected="false" aria-controls="pane2" tabindex="-1">@@I_CAL@@ Calendar</button>
+<button type="button" role="tab" id="t3" aria-selected="false" aria-controls="pane3" tabindex="-1">@@I_PHONE@@ Install</button>
+</div></div>
+<div class="slides">
+<div class="slide" role="tabpanel" aria-labelledby="t0" id="pane0">
+<div class="explain"><h3>See your teams' games first</h3>
+<p>Save a team and its next three games on TV sit at the top of the guide. Save more than one and you see the next five across all your teams. Save competitions too, then tap <b>Favourites</b> to see only their games. Women's teams and competitions work the same way.</p>
+<p>Favourites are saved in this browser. There's no account to create and no password to remember.</p>
+<button type="button" class="link" data-show="favs">Show my demo favourites @@I_UP@@</button></div>
+<div class="showcase demobox"><div class="box"><div class="row"><strong>My teams</strong><button type="button" id="clearFavs">Clear</button></div><div id="teamChips" class="chips"><!--skip-->@@TEAMCHIPS@@<!--/skip--></div><p class="caption">Choose teams to try in the demo. Your own guide won't change.</p></div></div></div>
+<div class="slide" role="tabpanel" aria-labelledby="t1" id="pane1">
+<div class="explain"><h3>See games you can watch</h3>
+<p>Pick the broadcasters and streaming services you have, such as Sky Sports, TNT Sports, BBC, ITV, Prime Video, Premier Sports or DAZN. On a phone, tick as many as you like in the <b>Channels</b> menu and the guide shows games on any of them. On a computer, tap a channel to see its games. Your choice is remembered in this browser.</p>
+<p>Choose <b>Free</b> for games you can watch without a subscription. Only confirmed free channels count.</p>
+<button type="button" class="link" data-show="channels">Try it in the demo @@I_UP@@</button></div>
+<div class="showcase demobox"><div class="box"><div class="row"><strong>My channels</strong><button type="button" id="clearChannels">Clear</button></div><div class="chips" id="channelChips"><!--skip-->@@CHANCHIPS@@<!--/skip--></div><p class="caption">Pick one or more. Leave them all clear to see every sample game.</p></div></div></div>
+<div class="slide" role="tabpanel" aria-labelledby="t2" id="pane2">
+<div class="explain"><h3>Add games to your calendar</h3>
+<p>Every club with a team page has its own calendar of TV games, confirmed and expected. Subscribe from the team's page, or from your favourites at the top of the guide. Your calendar app downloads changes by itself, so new TV picks and kick-off times appear without you doing anything.</p>
+<p>Each game comes with a reminder an hour before. How often the calendar refreshes depends on your app, so check the guide on matchday.</p>
+<a class="link" href="/liverpool/">See Liverpool's TV guide @@I_ARROW@@</a></div>
+<div class="showcase"><div class="box"><div class="choices" role="group" aria-label="Calendar app"><button type="button" data-cal="0" aria-pressed="true">Apple</button><button type="button" data-cal="1" aria-pressed="false">Google</button><button type="button" data-cal="2" aria-pressed="false">Outlook</button></div>
+<div data-calp="0"><p class="optname">Apple Calendar (iPhone, iPad and Mac)</p><ol class="steps"><li>Open your team's page on Couch Kick-Off.</li><li>Tap <b>Add … games to your calendar</b>. On an iPhone or iPad it opens Calendar straight away. On a Mac, choose <b>Apple</b>.</li><li>Tap <b>Subscribe</b> and check the alert setting if you want reminders.</li></ol></div>
+<div data-calp="1"><p class="optname">Google Calendar</p><ol class="steps"><li>On a computer, open your team's page.</li><li>Choose <b>Add … games to your calendar</b>, then <b>Google</b>, and confirm.</li><li>To see it on an Android phone, open the Google Calendar app's settings, choose the calendar and turn on <b>Sync</b>. Turn on its notifications for reminders.</li></ol><p class="note">The calendar button isn't shown on Android phones, because Google Calendar's app can't add a calendar from a link.</p></div>
+<div data-calp="2"><p class="optname">Outlook</p><ol class="steps"><li>On a computer, open your team's page.</li><li>Choose <b>Add … games to your calendar</b>, then <b>Outlook</b>.</li><li>Confirm in Outlook and check its notification settings.</li></ol></div></div></div></div>
+<div class="slide" role="tabpanel" aria-labelledby="t3" id="pane3">
+<div class="explain"><h3>One tap from your home screen</h3>
+<p>Add Couch Kick-Off to your home screen and it opens full screen, like any other app. There's nothing to download from an app store and nothing to update.</p>
+<p>On an iPhone, the home screen app keeps its own favourites and filters, separate from Safari, so set them up again the first time you open it.</p>
+<a class="link" href="/">Open Couch Kick-Off @@I_ARROW@@</a></div>
+<div class="showcase"><div class="box"><div role="group" aria-label="Phone type" class="choices"><button type="button" data-os="0" aria-pressed="true">iPhone</button><button type="button" data-os="1" aria-pressed="false">Android</button></div>
+<div data-osp="0"><p class="optname">iPhone and iPad</p><ol class="steps"><li>Open <b>couchkickoff.co.uk</b> in Safari.</li><li>Tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The Couch Kick-Off icon appears on your home screen.</li></ol></div>
+<div data-osp="1"><p class="optname">Android</p><ol class="steps"><li>Open <b>couchkickoff.co.uk</b> in Chrome.</li><li>Tap <b>⋮</b>, then <b>Install app</b> (or <b>Add to home screen</b>).</li><li>Confirm, then tap the new icon to open the guide.</li></ol></div></div></div></div>
+</div></div></section>
+
+<section id="tools" class="wrap tools" aria-labelledby="toolsTitle"><h2 id="toolsTitle">Explore the TV picks</h2>
+<div class="toolgrid">
+<article class="tool green">@@PITCH@@<div class="toolIcon">@@I_TV@@</div><h3>Free football on TV</h3><p>Every game you can watch without a subscription over the next eight weeks, on free TV channels and official free streams. Switch to TV channels only, see which teams are on free most often in Team rankings, and check the numbers.</p><a href="/free-football-on-tv/" class="toolLink">Find free games @@I_ARROW@@</a></article>
+<article class="tool light"><div class="toolIcon">@@I_CHART@@</div><h3>Premier League TV table</h3><p>Which clubs are on UK TV most this season? See every club's Sky Sports and TNT Sports picks, and how many of their home and away games are televised.</p><a href="/premier-league-tv-table/" class="toolLink">See the TV table @@I_ARROW@@</a></article>
+</div>
+<p class="more">Also: <a href="/football-on-tv-this-weekend/">Football on TV this weekend</a> · <a href="/womens-football-on-tv/">Women's football on TV</a> · <a href="/premier-league-tv-picks/">Premier League TV picks</a> · <a href="/premier-league-on-tv/">Premier League on TV</a></p>
+</section>
+
+<section class="help" id="faq" aria-labelledby="faqTitle"><div class="wrap hgrid"><div><h2 id="faqTitle">Good to know</h2>
+<p>Couch Kick-Off is independent and isn't connected to any club, league or broadcaster. We check the listings every morning and review coverage every week. Every game shows whether its channel is confirmed or only expected.</p>
+<p>Spotted a mistake? Tap <b>Report</b> on the match, or email us.</p>
+<a class="link" href="mailto:hello@couchkickoff.co.uk">@@I_MAIL@@ hello@couchkickoff.co.uk</a></div>
+<div class="faq">
+<details><summary><h3>Is everything free to watch?</h3>@@I_PLUS@@</summary><p>Couch Kick-Off is free and has no adverts, but many matches need a paid subscription. The green <span class="freetag">FREE</span> badge means there's a confirmed way to watch without one: BBC, ITV, STV, S4C, Channel 4 or Channel 5, their free apps, or an official YouTube stream. You need a TV Licence to watch live TV, including streams, and to use BBC iPlayer, and some apps ask you to sign in. Couch Kick-Off links to broadcasters and doesn't host streams.</p></details>
+<details><summary><h3>Which competitions do you cover?</h3>@@I_PLUS@@</summary><p>Men's and women's football on UK TV: every Premier League fixture, the EFL, Scottish football, the FA Cup, Carabao Cup and other cups, the Champions League, Europa League and Conference League, internationals, and LaLiga, Serie A and the Bundesliga. <a href="/football-on-tv-this-weekend/">See this weekend's games</a>.</p></details>
+<details><summary><h3>Where can I find women's football?</h3>@@I_PLUS@@</summary><p>Women's games are hidden from the main list until you pick a women's competition or team, or save one as a favourite. The <a href="/womens-football-on-tv/">women's football guide</a> covers the Women's Super League and Women's Champions League, and each women's club has its own page. Confirmed free women's games, including Women's FA Cup ties, are on the free football page too.</p></details>
+<details><summary><h3>What does "Expected" mean?</h3>@@I_PLUS@@</summary><p>A solid badge means the broadcaster has confirmed that match. An outlined badge marked <b>Expected</b> means it holds the rights to the competition but hasn't confirmed that game yet; tap the badge for an explanation. It turns solid once it's confirmed. TV picks and kick-off times can change at short notice, so check on the day.</p></details>
+<details><summary><h3>How often is it updated?</h3>@@I_PLUS@@</summary><p>Every morning we check broadcaster, league and club announcements and update the guide, and a weekly audit double-checks coverage. Tap ⓘ next to "TV picks updated" on the home page to see what changed that morning. Finished games drop off the list by themselves.</p></details>
+<details><summary><h3>Do I get kick-off alerts?</h3>@@I_PLUS@@</summary><p>Couch Kick-Off doesn't send notifications. Subscribe to your team's calendar instead: each game has a reminder an hour before. Apple Calendar uses it straight away; in Google Calendar, turn on notifications for that calendar.</p></details>
+<details><summary><h3>Do my favourites sync across devices?</h3>@@I_PLUS@@</summary><p>No. Your teams, competitions and channel choice are saved only in the browser you use, so set them up on each device. Clearing your browser's site data removes them. There are no accounts. We count visits with Cloudflare Web Analytics and GoatCounter, which don't use cookies or identify individual visitors.</p></details>
+</div></div></section></main>
+<footer><div class="wrap row"><span>© 2026 Couch Kick-Off · Football on UK TV</span><div class="flex"><a href="/">Open TV guide</a><a href="#top">Back to top ↑</a></div></div>
+<div class="wrap links"><!--skip-->@@LINKS@@<!--/skip--></div></footer></div>
+<dialog id="pick" aria-labelledby="pickerTitle"><div class="row"><h2 id="pickerTitle">Choose your teams</h2><button type="button" class="close" id="close" aria-label="Cancel">@@I_CLOSE@@</button></div><p id="pickText"></p><form id="pickForm"><div id="choices"></div><button class="primary" type="submit">Apply to demo</button></form></dialog>
+@@SCRIPT@@
+@@TAIL@@
+</body>
+</html>

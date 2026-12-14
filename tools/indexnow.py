@@ -37,6 +37,7 @@ def normalise(html):
     keep = re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>|const RAW = `.*?`;|const UPDATED = .*?;\n', html, flags=re.S)
     body = html.split('<body', 1)[-1]
     body = re.sub(r'<(style|script)\b.*?</\1>', '', body, flags=re.S)
+    body = re.sub(r'<!--skip-->.*?<!--/skip-->', '', body, flags=re.S)  # marked as not page content (the About page's daily sample games)
     body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
     body = re.sub(r'<p class="(?:tfoot|teamlinks)">.*?</p>', '', body, flags=re.S)  # site-wide navigation link lists aren't page content
     body = re.sub(r'Last updated \d{1,2} \w{3} \d{4}', '', body)  # the daily "checked" stamp alone isn't new content
