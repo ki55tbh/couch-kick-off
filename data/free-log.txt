@@ -35,3 +35,8 @@
 2026-12-11|19:30|Arbroath|Partick Thistle|Scottish Championship|n|BBC Scotland,BBC iPlayer|tv||backfill 2026-12-13: matched data before kick-off
 2026-12-12|12:45|Chelsea Women|London City Lionesses|Women's Super League|y|BBC|unknown||backfill 2026-12-13: matched data before kick-off
 2026-12-12|17:30|East Kilbride|East Fife|Scottish League One|n|BBC ALBA,BBC iPlayer|tv||backfill 2026-12-13: matched data before kick-off
+2026-12-13|12:00|Manchester United Women|Brighton Women|Women's Super League|y|WSL YouTube|online|Sky Sports Mix,NOW|auto 2026-12-14
+2026-12-13|13:30|Ipswich Town Women|Southampton Women|Women's FA Cup|y|Channel 4|tv|TNT Sports 1,HBO Max|auto 2026-12-14
+2026-12-13|14:00|Inter|Torino|Serie A|n|BBC ALBA,BBC iPlayer|tv|DAZN|auto 2026-12-14
+2026-12-13|14:00|West Ham United Women|Aston Villa Women|Women's Super League|y|WSL YouTube|online|Sky Sports+,NOW|auto 2026-12-14
+2026-12-13|14:00|Birmingham City Women|Liverpool Women|Women's Super League|y|WSL YouTube|online|Sky Sports Mix,NOW|auto 2026-12-14

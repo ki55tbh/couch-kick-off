@@ -10,25 +10,8 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:hibernian-rangers-premier-sports-cup@couchkickoff.co.uk
-DTSTAMP:20261213T094100Z
-DTSTART:20261213T150000Z
-DTEND:20261213T170000Z
-SUMMARY:Hibernian v Rangers · Premier Sports 1
-LOCATION:Premier Sports 1
-DESCRIPTION:Premier Sports Cup · Final · Hampden Park\, Glasgow\nOn TV: P
- remier Sports 1\nhttps://couchkickoff.co.uk/hibernian/
-URL:https://couchkickoff.co.uk/hibernian/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Hibernian v Rangers on Premier Sports 1 in 1 hour
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:hearts-hibernian-scottish-premiership@couchkickoff.co.uk
-DTSTAMP:20261213T094100Z
+DTSTAMP:20261214T094000Z
 DTSTART:20261227T120000Z
 DTEND:20261227T140000Z
 SUMMARY:Hearts v Hibernian · Sky Sports Football
