@@ -119,15 +119,15 @@ UID:inter-liverpool-champions-league@couchkickoff.co.uk
 DTSTAMP:20261214T094000Z
 DTSTART:20270119T200000Z
 DTEND:20270119T220000Z
-SUMMARY:Inter v Liverpool · TNT Sports
-LOCATION:TNT Sports
-DESCRIPTION:UEFA Champions League\nOn TV: TNT Sports\nhttps://couchkickoff.
- co.uk/liverpool/
+SUMMARY:Inter v Liverpool · Prime Video
+LOCATION:Prime Video
+DESCRIPTION:UEFA Champions League\nOn TV: Prime Video\nhttps://couchkickoff
+ .co.uk/liverpool/
 URL:https://couchkickoff.co.uk/liverpool/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Inter v Liverpool on TNT Sports in 1 hour
+DESCRIPTION:Inter v Liverpool on Prime Video in 1 hour
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
