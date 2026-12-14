@@ -139,6 +139,10 @@ const hasCompPage = c => COMPS.includes(c) || !!WCOMP_SLUG[c];
 // Team colours, the same as the home page (KIT, kit, lum and teamColour taken from index.html)
 const { teamColour: tColour, lum: tLum } = new Function(cut('const KIT=', 'const SHORTN') + '; return {teamColour, lum};')();
 const tStyle = t => { const c = tColour(t); return c && tLum(c) < .9 ? ` style="color:${c}"` : ''; };
+const { kit: tKit } = new Function(cut('const KIT=', 'const SHORTN') + '; return {kit};')();
+// Club rankings on the free page: one function (tools/ffrank.js) used here for the static HTML and in the browser.
+const FFRANK_SRC = fs.readFileSync('tools/ffrank.js', 'utf8');
+const ffRank = new Function(FFRANK_SRC + '; return ffRank;')();
 // Short names on cards (Tottenham, West Ham, Man Utd), as on the home page, so fixtures stay on one line; full name kept as a hover title
 const TSHORT = new Function(src.slice(src.indexOf('const SHORTN='), src.indexOf('const teamHTML=')) + ' return short;')();
 const tName = t => TSHORT(t) === t ? esc(t) : `<span title="${esc(t)}">${esc(TSHORT(t))}</span>`;
@@ -744,7 +748,9 @@ const freeLog = (() => {
   // One short note per card, only where a channel name alone could mislead (regional channels). Nothing that repeats the badges.
   const NOTE = { 'STV': 'STV is the ITV channel in Scotland.', 'BBC Scotland': 'BBC Scotland is a Scottish channel.',
     'BBC ALBA': 'BBC ALBA is a Scottish channel.', 'BBC Alba': 'BBC ALBA is a Scottish channel.', 'S4C': 'S4C is a Welsh channel.' };
-  const list = data.filter(m => isFreeGame(m) && m.d >= ukToday && m.d <= HORIZON).sort(byTime);
+  // Eight weeks = 56 days counting today (today + 55), for the free listings, their numbers and the club rankings alike.
+  const FREE_HZ = addDays(ukToday, 55);
+  const list = data.filter(m => isFreeGame(m) && m.d >= ukToday && m.d <= FREE_HZ).sort(byTime);
   const cardFn = m => {
     const f = freeConf(m), notes = [...new Set(f.map(c => NOTE[c]).filter(Boolean))];
     let html = card2({ ...m, ch: f, exp: [], n: isRound(m.n) ? m.n : '' }, true);
@@ -771,7 +777,7 @@ body.tvonly .m[data-r]:not([data-r="tv"]){display:none}.ffnone{margin:0 2px 12px
 `;
   const nTV = list.filter(m => freeRoute(m) === 'tv').length;
   const pre = list.length ? FFCSS + `<div class="ffsw" role="group" aria-label="Show"><button type="button" class="on" data-f="all" aria-pressed="true">All (<span class="ffc" data-k="all">${list.length}</span>)</button><button type="button" data-f="tv" aria-pressed="false">TV channels only (<span class="ffc" data-k="tv">${nTV}</span>)</button><a class="ffstats" href="#ffstats">View stats ↓</a></div>
-<p class="ffnone" hidden>Showing games on free TV channels only. Online-only games, and any whose channel isn't confirmed yet, are hidden.</p>
+@@RANKING@@<p class="ffnone" hidden>Showing games on free TV channels only. Online-only games, and any whose channel isn't confirmed yet, are hidden.</p>
 ` : '';
   // Free football in numbers (collapsed): 7-day bars, then competitions and broadcasters over the next eight weeks
   const days7 = [...Array(7)].map((_, i) => addDays(ukToday, i)).map(d => ({ d, ...cnt(list.filter(m => m.d === d)) }));
@@ -814,15 +820,96 @@ function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&
 function rows(id,t2){var e=document.getElementById(id);if(e)e.innerHTML=t2.map(function(r){return '<li><span>'+esc(r[0])+'</span><b>'+r[1]+'</b></li>'}).join('')}
 rows('ffComp',tally(function(m){return[m.dataset.c]}));rows('ffB',tally(function(m){return m.dataset.b.split('|')}));
 if(document.body.classList.contains('tvonly'))set('tv');
+if(window.ffRankRefresh)window.ffRankRefresh();
 }
 var sw=document.querySelectorAll('.ffsw button'),none=document.querySelector('.ffnone');
-function set(f){document.body.classList.toggle('tvonly',f==='tv');sw.forEach(function(x){var o=x.dataset.f===f;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});document.querySelectorAll('section.day').forEach(function(s){s.hidden=f==='tv'&&!s.querySelector('.m[data-r="tv"]')});if(none)none.hidden=f!=='tv';try{localStorage.setItem('ck-free',f)}catch(e){}}
+function set(f){document.body.classList.toggle('tvonly',f==='tv');sw.forEach(function(x){var o=x.dataset.f===f;x.classList.toggle('on',o);x.setAttribute('aria-pressed',o)});document.querySelectorAll('section.day').forEach(function(s){s.hidden=f==='tv'&&!s.querySelector('.m[data-r="tv"]')});if(none)none.hidden=f!=='tv';try{localStorage.setItem('ck-free',f)}catch(e){}if(window.ffRankRefresh)window.ffRankRefresh()}
 sw.forEach(function(x){x.addEventListener('click',function(){set(x.dataset.f)})});var s0='all';try{s0=localStorage.getItem('ck-free')||'all'}catch(e){}if(s0==='tv')set('tv');
 rc();setInterval(rc,3e5);document.addEventListener('visibilitychange',function(){if(!document.hidden)rc()});
 var vs=document.querySelector('.ffstats');function fit(){if(!vs)return;vs.hidden=false;var r=document.querySelector('.ffsw');if(vs.getBoundingClientRect().top>=r.firstElementChild.getBoundingClientRect().bottom)vs.hidden=true}fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);if(vs)vs.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById('ffstats');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})});
 })();</script>
 ` : '';
-  extraPages.push({ slug: FREEPG, crumb: 'Free football on TV', h1: 'Free football on TV', list, showComp: true, cardFn, pre,
+  // ---- Club rankings (Free Football Index, phase 2): every club with a confirmed free game, from the same list and log ----
+  const RK = (() => {
+    const tm = {}, b = {};
+    const team = n => { if (tm[n]) return; const k = tKit(n) || ['#255471', '#ffffff']; tm[n] = [TSHORT(n), SLUG_OF[n] || '', k[0], k[1]]; };
+    const badgeOf = (c, m) => { if (!b[c]) b[c] = badges({ ...m, ch: [c], exp: [] }).replace('<span class="freetag">FREE</span>', ''); };
+    // Club rankings leave out international games (senior and youth); they stay in the listings, the numbers and the log.
+    const intl = c => INTL_.includes(c) || /International|Nations League|World Cup|\bEuro 20\d\d|\bU\d\d (Friendly|Euro|Championship)/.test(c);
+    const up = list.filter(m => !intl(m.c)).map(m => { team(m.h); team(m.a); const f = freeConf(m); f.forEach(c => badgeOf(c, m));
+      return [m.d, m.t, m.h, m.a, CARD_COMP[m.c] || m.c, m.w ? 1 : 0, f, freeRoute(m), endAt(m) || 0]; });
+    const hist = freeLog.filter(r => !intl(r[4])).map(r => { team(r[2]); team(r[3]); const f = r[6].split(',').filter(Boolean); f.forEach(c => badgeOf(c, { d: r[0], t: r[1], h: r[2], a: r[3], c: r[4] }));
+      return [r[0], r[1], r[2], r[3], CARD_COMP[r[4]] || r[4], r[5] === 'y' ? 1 : 0, f, r[7]]; });
+    return { up, hist, tm, b, from: freeLog.map(r => r[0]).sort()[0] || ukToday, hz: FREE_HZ };
+  })();
+  const rk0 = ffRank(RK, { sex: 'all', per: 'next', tv: false, q: '', all: true }, Date.now());
+  const rkIcon = '<svg class="fri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 21V10h6v11m0 0V4h8v17m0 0v-7h6v7ZM2 21h20"/></svg>';
+  const rkArrow = '<svg class="fra" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>';
+  const fromLabel = new Date(RK.from + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const ranking = !list.length && !freeLog.length ? '' : `<style>
+.ffr{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 16px;overflow:hidden;container-type:inline-size}
+.ffr>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:13px 14px;font:800 18px/1.2 Outfit,'Outfit FbR','Outfit FbA',Inter,sans-serif}.ffr>summary::-webkit-details-marker{display:none}
+.ffr .fri{width:22px;height:22px;color:var(--green);flex:none}.ffr>summary small{font:700 12px/1 Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--green);background:#edf7eb;border-radius:10px;padding:4px 8px}
+.ffr .fra{width:16px;height:16px;color:var(--muted);flex:none;transition:transform .15s}.ffr>summary .fra{margin-left:auto}.ffr[open]>summary .fra,.frow[open]>summary .fra{transform:rotate(180deg)}
+.frsub{font-size:13px;color:var(--muted);margin:-6px 14px 11px}
+.frf{display:flex;align-items:center;gap:8px;margin:0 12px 11px}.frg{display:flex;background:#edf2eb;border-radius:30px;padding:3px;flex:1 1 auto;min-width:0;max-width:300px}.frf2{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.frg button{flex:1;border:0;background:none;border-radius:22px;font:600 13px/1 Inter,'Inter FbR','Inter FbA',sans-serif;color:#465b4d;padding:8px 10px;cursor:pointer}.frg button[aria-pressed=true]{background:#fff;color:var(--green);box-shadow:0 1px 4px #0b412a2b}
+.frsel{position:relative;display:inline-flex}.frsel select{appearance:none;-webkit-appearance:none;background:#fff;border:1px solid var(--line2);border-radius:22px;font:600 13px/1 Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--text);padding:9px 28px 9px 12px;cursor:pointer}.frsel .fra{position:absolute;right:9px;top:50%;transform:translateY(-50%);pointer-events:none;width:13px;height:13px}
+.frq{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--green);padding:0}.frq[aria-expanded=true]{background:#e7f3e6}.frq svg{width:17px;height:17px}
+.frsrch{margin:0 12px 11px}.frsrch input{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:9px;font:16px Inter,'Inter FbR','Inter FbA',sans-serif;padding:8px 11px;color:var(--text)}
+.frh,.frow>summary{display:grid;grid-template-columns:28px minmax(0,1fr) 80px 92px 16px;gap:8px;align-items:center;padding:9px 14px}
+.frh{background:#f5f8f4;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--muted)}.frh>:nth-child(1),.frh>:nth-child(3),.frp,.frn{text-align:center;justify-content:center}.frh>:nth-child(4),.frw{text-align:right}
+.frow{border-top:1px solid var(--line)}.frow>summary{list-style:none;cursor:pointer;min-height:36px;font-size:15px}.frow>summary::-webkit-details-marker{display:none}.frow>summary:hover,.frow[open]>summary{background:#f1f8ee}
+.frp{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.fr1{color:var(--green);font-weight:700}
+.frc{display:flex;align-items:center;gap:9px;min-width:0;font-weight:700}.frc>span{min-width:0;overflow-wrap:anywhere}.frc small,.frw small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:1px}
+.frk{width:22px;height:22px;flex:none;filter:drop-shadow(0 1px 1px #0b25221f)}
+.frn{display:flex;align-items:center;gap:8px;font:800 17px/1 Outfit,'Outfit FbR','Outfit FbA',Inter,sans-serif;color:var(--green)}.frb{height:6px;width:40px;background:#e3eee3;border-radius:6px;overflow:hidden}.frb i{display:block;height:100%;background:#239051;border-radius:6px}
+.frw{font-size:14px;font-variant-numeric:tabular-nums}
+.frd{background:#f6faf4;border-top:1px solid #dbebda;padding:2px 14px 11px 50px;font-size:13px}.fre{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0}.fre+.fre{border-top:1px solid #dce9d9}.fre>div:first-child>span{display:block;color:var(--muted)}.fre>div:first-child{min-width:0;flex:1 1 auto}.fre .ch{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px;flex:0 1 auto;max-width:58%}.fre .b{white-space:nowrap;margin:0}
+.frl{display:inline-block;margin-top:6px;color:var(--green);font-weight:700;text-decoration:none}
+.frmore{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:11px;font:700 14px/1.2 Inter,'Inter FbR','Inter FbA',sans-serif;color:var(--green);cursor:pointer}
+.frft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;border-top:1px solid var(--line);padding:9px 14px;font-size:12px;color:var(--muted)}
+.frhow>summary{cursor:pointer;color:var(--green);font-weight:700;list-style:none}.frhow>summary::-webkit-details-marker{display:none}.frhow[open]{flex-basis:100%}.frhow p{margin:6px 0 2px;font-size:13px;line-height:1.45}
+.frempty{padding:18px 14px;text-align:center;font-size:14px;margin:0;border-top:1px solid var(--line)}.frreset{border:0;background:none;color:var(--green);font-weight:700;cursor:pointer;padding:0;font-size:14px}
+@container (max-width:560px){.frf{gap:6px;margin-inline:10px}.frf2{gap:6px}.frg button{padding:8px 6px}.frsel select{padding-left:10px;padding-right:24px}.frh,.frow>summary{grid-template-columns:22px minmax(0,1fr) 44px 74px 14px;gap:6px;padding-inline:11px}.frb{display:none}.frd{padding-left:39px}.frw{font-size:13px}}
+@container (max-width:340px){.frf{flex-wrap:wrap}.frg{flex-basis:100%;max-width:none}.frf2{margin-left:0;flex:1}.frsel{flex:1}.frsel select{width:100%}}
+@container (max-width:370px){.frh,.frow>summary{grid-template-columns:18px minmax(0,1fr) 34px 66px 12px;gap:5px;padding-inline:8px}.frc{gap:6px;font-size:14px}.frk{width:18px;height:18px}.frd{padding-left:12px}.frg button{padding:8px 6px}.frh{font-size:11px}}
+</style>
+<details class="ffr" id="ffrank"><summary>${rkIcon}Club rankings <small id="ffrBadge">${rk0.badge}</small>${rkArrow}</summary>
+<p class="frsub" id="ffrSub">${esc(rk0.sub)}</p>
+<div class="frf" id="ffrCtl" hidden><div class="frg" role="group" aria-label="Rank teams"><button type="button" data-rs="all" aria-pressed="true">All</button><button type="button" data-rs="m" aria-pressed="false">Men</button><button type="button" data-rs="w" aria-pressed="false">Women</button></div>
+<div class="frf2"><label class="frsel"><select id="ffrPer" aria-label="Ranking period"><option value="next">Next 8 weeks</option><option value="week">Next 7 days</option><option value="past">Since ${esc(fromLabel)}</option></select>${rkArrow}</label>
+<button type="button" class="frq" id="ffrFind" aria-label="Find a club" aria-expanded="false" aria-controls="ffrSearch"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button></div></div>
+<div class="frsrch" id="ffrSearch" hidden><input id="ffrQ" type="search" aria-label="Search clubs" placeholder="Find a club" autocomplete="off"></div>
+<div class="frh" aria-hidden="true"><span>#</span><span>Club</span><span>Games</span><span id="ffrHead">${rk0.head}</span><span></span></div>
+<div id="ffrRows">${rk0.rows}</div>
+<button type="button" class="frmore" id="ffrMore" hidden></button>
+<div class="frft"><span id="ffrTotal" role="status">${esc(rk0.total)}</span><details class="frhow"><summary>How we count</summary><p>Each game with a confirmed free UK option counts once for each club, however many channels show it. Expected broadcasts don't count. Men's and women's teams are ranked separately. International teams, including youth sides, aren't ranked. Clubs on the same total share a place and are listed alphabetically. "TV channels only" leaves out stream-only games and games whose free channel isn't named yet. "Since ${esc(fromLabel)}" uses our record of free games played, which starts on ${esc(new Date(RK.from + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))}. The period and team buttons change only these rankings.</p></details></div>
+</details>
+<script>${FFRANK_SRC.replace(/^\s*\/\/.*\n/gm, '').replace(/<\//g, '<\\/')}
+(function(){try{
+var D=${JSON.stringify(RK).replace(/</g, '\\u003c')};
+function $(i){return document.getElementById(i)}
+var P=$('ffrank'),R=$('ffrRows'),Q=$('ffrQ'),S=$('ffrSearch'),F=$('ffrFind'),M=$('ffrMore'),last=null,st={sex:'all',per:'next',tv:false,q:'',all:false},sent={};
+function ev(n,once){if(once){if(sent[n])return;sent[n]=1}try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'tap-'+n,title:n,event:true})}catch(_){}}
+function render(){st.tv=document.body.classList.contains('tvonly');var o=ffRank(D,st,Date.now());
+$('ffrBadge').textContent=o.badge;$('ffrSub').textContent=o.sub;$('ffrHead').textContent=o.head;$('ffrTotal').textContent=o.total;M.hidden=!o.more;M.textContent=o.moreTxt;
+if(o.rows!==last){var op=R.querySelector('details[open]'),k=op&&op.getAttribute('data-k');R.innerHTML=o.rows;last=o.rows;if(k){[].forEach.call(R.querySelectorAll('details.frow'),function(d){if(d.getAttribute('data-k')===k)d.open=true})}}}
+window.ffRankRefresh=function(){try{render()}catch(_){}};
+P.addEventListener('toggle',function(e){if(e.target===P&&P.open)ev('free-rank-open',1)});
+R.addEventListener('toggle',function(e){var d=e.target;if(!d.classList||!d.classList.contains('frow')||!d.open)return;[].forEach.call(R.querySelectorAll('details.frow[open]'),function(x){if(x!==d)x.open=false});ev('free-rank-club',1)},true);
+[].forEach.call(document.querySelectorAll('[data-rs]'),function(b){b.addEventListener('click',function(){st.sex=b.getAttribute('data-rs');st.all=false;[].forEach.call(document.querySelectorAll('[data-rs]'),function(x){x.setAttribute('aria-pressed',String(x===b))});render();ev('free-rank-'+(st.sex==='m'?'men':st.sex==='w'?'women':'all'))})});
+$('ffrPer').addEventListener('change',function(e){st.per=e.target.value;st.all=false;render();ev('free-rank-period-'+st.per)});
+F.addEventListener('click',function(){var o=S.hidden;S.hidden=!o;F.setAttribute('aria-expanded',String(o));if(o){Q.focus()}else{Q.value='';st.q='';render()}});
+Q.addEventListener('input',function(){st.q=Q.value;render();ev('free-rank-search',1)});
+Q.addEventListener('keydown',function(e){if(e.key==='Escape'){F.click();F.focus()}});
+M.addEventListener('click',function(){st.all=!st.all;render();if(st.all)ev('free-rank-show-all',1);else P.scrollIntoView({block:'start'})});
+R.addEventListener('click',function(e){if(!e.target.closest('.frreset'))return;st={sex:'all',per:'next',tv:st.tv,q:'',all:false};Q.value='';$('ffrPer').value='next';[].forEach.call(document.querySelectorAll('[data-rs]'),function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-rs')==='all'))});render()});
+document.querySelector('.frhow').addEventListener('toggle',function(e){if(e.target.open)ev('free-rank-how',1)});
+render();$('ffrCtl').hidden=false;
+}catch(e){/* the rankings stay as built; the fixture guide is unaffected */}})();</script>
+`;
+  extraPages.push({ slug: FREEPG, crumb: 'Free football on TV', h1: 'Free football on TV', list, showComp: true, cardFn, pre: pre.replace('@@RANKING@@', () => ranking),
     title: 'Free football on TV & online: BBC, ITV and STV | Couch Kick-Off',
     desc: `Live football you can watch in the UK without a subscription, on the BBC, ITV, STV, Channel 4 and free official streams. Confirmed games only, updated daily.`,
     lead: list.length ? `Live games you can watch without a subscription over the next eight weeks, on TV or free streaming. <span id="ffAll">${num(list.length, 'confirmed game')}</span>, <span id="ffWk">${wkTxt}</span>.`
