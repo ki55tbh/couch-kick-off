@@ -14,16 +14,15 @@ UID:queen-s-park-raith-rovers-scottish-championship@couchkickoff.co.uk
 DTSTAMP:20261214T094000Z
 DTSTART:20261218T193000Z
 DTEND:20261218T213000Z
-SUMMARY:Queen's Park v Raith Rovers · BBC Scotland (expected)
-LOCATION:BBC Scotland (expected)\, BBC iPlayer (expected)
-DESCRIPTION:Scottish Championship\nOn TV: BBC Scotland (expected)\, BBC iPl
- ayer (expected)\nhttps://couchkickoff.co.uk/raith-rovers/
+SUMMARY:Queen's Park v Raith Rovers · BBC Scotland
+LOCATION:BBC Scotland\, BBC iPlayer (expected)
+DESCRIPTION:Scottish Championship\nOn TV: BBC Scotland\, BBC iPlayer (expec
+ ted)\nhttps://couchkickoff.co.uk/raith-rovers/
 URL:https://couchkickoff.co.uk/raith-rovers/
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Queen's Park v Raith Rovers on BBC Scotland (expected) in 1 hou
- r
+DESCRIPTION:Queen's Park v Raith Rovers on BBC Scotland in 1 hour
 TRIGGER:-PT1H
 END:VALARM
 END:VEVENT
