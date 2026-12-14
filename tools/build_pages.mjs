@@ -829,16 +829,14 @@ rc();setInterval(rc,3e5);document.addEventListener('visibilitychange',function()
 var vs=document.querySelector('.ffstats');function fit(){if(!vs)return;vs.hidden=false;var r=document.querySelector('.ffsw');if(vs.getBoundingClientRect().top>=r.firstElementChild.getBoundingClientRect().bottom)vs.hidden=true}fit();addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);if(vs)vs.addEventListener('click',function(e){e.preventDefault();var d=document.getElementById('ffstats');d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})});
 })();</script>
 ` : '';
-  // ---- Club rankings (Free Football Index, phase 2): every club with a confirmed free game, from the same list and log ----
+  // ---- Team rankings (Free Football Index, phase 2): every team with a confirmed free game, from the same list and log ----
   const RK = (() => {
     const tm = {}, b = {};
     const team = n => { if (tm[n]) return; const k = tKit(n) || ['#255471', '#ffffff']; tm[n] = [TSHORT(n), SLUG_OF[n] || '', k[0], k[1]]; };
     const badgeOf = (c, m) => { if (!b[c]) b[c] = badges({ ...m, ch: [c], exp: [] }).replace('<span class="freetag">FREE</span>', ''); };
-    // Club rankings leave out international games (senior and youth); they stay in the listings, the numbers and the log.
-    const intl = c => INTL_.includes(c) || /International|Nations League|World Cup|\bEuro 20\d\d|\bU\d\d (Friendly|Euro|Championship)/.test(c);
-    const up = list.filter(m => !intl(m.c)).map(m => { team(m.h); team(m.a); const f = freeConf(m); f.forEach(c => badgeOf(c, m));
+    const up = list.map(m => { team(m.h); team(m.a); const f = freeConf(m); f.forEach(c => badgeOf(c, m));
       return [m.d, m.t, m.h, m.a, CARD_COMP[m.c] || m.c, m.w ? 1 : 0, f, freeRoute(m), endAt(m) || 0]; });
-    const hist = freeLog.filter(r => !intl(r[4])).map(r => { team(r[2]); team(r[3]); const f = r[6].split(',').filter(Boolean); f.forEach(c => badgeOf(c, { d: r[0], t: r[1], h: r[2], a: r[3], c: r[4] }));
+    const hist = freeLog.map(r => { team(r[2]); team(r[3]); const f = r[6].split(',').filter(Boolean); f.forEach(c => badgeOf(c, { d: r[0], t: r[1], h: r[2], a: r[3], c: r[4] }));
       return [r[0], r[1], r[2], r[3], CARD_COMP[r[4]] || r[4], r[5] === 'y' ? 1 : 0, f, r[7]]; });
     return { up, hist, tm, b, from: freeLog.map(r => r[0]).sort()[0] || ukToday, hz: FREE_HZ };
   })();
@@ -875,16 +873,16 @@ var vs=document.querySelector('.ffstats');function fit(){if(!vs)return;vs.hidden
 @container (max-width:340px){.frf{flex-wrap:wrap}.frg{flex-basis:100%;max-width:none}.frf2{margin-left:0;flex:1}.frsel{flex:1}.frsel select{width:100%}}
 @container (max-width:370px){.frh,.frow>summary{grid-template-columns:18px minmax(0,1fr) 34px 66px 12px;gap:5px;padding-inline:8px}.frc{gap:6px;font-size:14px}.frk{width:18px;height:18px}.frd{padding-left:12px}.frg button{padding:8px 6px}.frh{font-size:11px}}
 </style>
-<details class="ffr" id="ffrank"><summary>${rkIcon}Club rankings <small id="ffrBadge">${rk0.badge}</small>${rkArrow}</summary>
+<details class="ffr" id="ffrank"><summary>${rkIcon}Team rankings <small id="ffrBadge">${rk0.badge}</small>${rkArrow}</summary>
 <p class="frsub" id="ffrSub">${esc(rk0.sub)}</p>
 <div class="frf" id="ffrCtl" hidden><div class="frg" role="group" aria-label="Rank teams"><button type="button" data-rs="all" aria-pressed="true">All</button><button type="button" data-rs="m" aria-pressed="false">Men</button><button type="button" data-rs="w" aria-pressed="false">Women</button></div>
 <div class="frf2"><label class="frsel"><select id="ffrPer" aria-label="Ranking period"><option value="next">Next 8 weeks</option><option value="week">Next 7 days</option><option value="past">Since ${esc(fromLabel)}</option></select>${rkArrow}</label>
-<button type="button" class="frq" id="ffrFind" aria-label="Find a club" aria-expanded="false" aria-controls="ffrSearch"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button></div></div>
-<div class="frsrch" id="ffrSearch" hidden><input id="ffrQ" type="search" aria-label="Search clubs" placeholder="Find a club" autocomplete="off"></div>
-<div class="frh" aria-hidden="true"><span>#</span><span>Club</span><span>Games</span><span id="ffrHead">${rk0.head}</span><span></span></div>
+<button type="button" class="frq" id="ffrFind" aria-label="Find a team" aria-expanded="false" aria-controls="ffrSearch"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg></button></div></div>
+<div class="frsrch" id="ffrSearch" hidden><input id="ffrQ" type="search" aria-label="Search teams" placeholder="Find a team" autocomplete="off"></div>
+<div class="frh" aria-hidden="true"><span>#</span><span>Team</span><span>Games</span><span id="ffrHead">${rk0.head}</span><span></span></div>
 <div id="ffrRows">${rk0.rows}</div>
 <button type="button" class="frmore" id="ffrMore" hidden></button>
-<div class="frft"><span id="ffrTotal" role="status">${esc(rk0.total)}</span><details class="frhow"><summary>How we count</summary><p>Each game with a confirmed free UK option counts once for each club, however many channels show it. Expected broadcasts don't count. Men's and women's teams are ranked separately. International teams, including youth sides, aren't ranked. Clubs on the same total share a place and are listed alphabetically. "TV channels only" leaves out stream-only games and games whose free channel isn't named yet. "Since ${esc(fromLabel)}" uses our record of free games played, which starts on ${esc(new Date(RK.from + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))}. The period and team buttons change only these rankings.</p></details></div>
+<div class="frft"><span id="ffrTotal" role="status">${esc(rk0.total)}</span><details class="frhow"><summary>How we count</summary><p>Each game with a confirmed free UK option counts once for each team, however many channels show it. Expected broadcasts don't count. Men's and women's teams are ranked separately. National and youth international teams are included. Teams on the same total share a place and are listed alphabetically. "TV channels only" leaves out stream-only games and games whose free channel isn't named yet. "Since ${esc(fromLabel)}" uses our record of free games played, which starts on ${esc(new Date(RK.from + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))}. The All, Men and Women buttons and the period choice change only these rankings.</p></details></div>
 </details>
 <script>${FFRANK_SRC.replace(/^\s*\/\/.*\n/gm, '').replace(/<\//g, '<\\/')}
 (function(){try{

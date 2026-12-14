@@ -1,12 +1,12 @@
-// Club rankings for /free-football-on-tv/ (Free Football Index, phase 2).
-// One function, used twice: tools/build_pages.mjs runs it at build time for the static HTML (default view, every club shown),
+// Team rankings for /free-football-on-tv/ (Free Football Index, phase 2).
+// One function, used twice: tools/build_pages.mjs runs it at build time for the static HTML (default view, every team shown),
 // and the page runs the same code in the browser for the filters and when games finish. Plain ES5 so it runs everywhere.
 // D (built by build_pages.mjs from RAW and data/free-log.txt, never by hand):
 //   up:   upcoming confirmed free games [date, time, home, away, competition (display), women 0/1, free channels, route, end ms]
 //   hist: played free games from the log  [date, time, home, away, competition (display), women 0/1, free channels, route]
 //   tm:   team -> [short name, team page slug or '', shirt colour, trim colour]
 //   b:    channel -> badge HTML (the site's own badge), from:  first logged date, hz: last date of the eight-week guide
-// st: {sex: 'all'|'m'|'w', per: 'next'|'week'|'past', tv: true for TV channels only, q: search text, all: show every club}
+// st: {sex: 'all'|'m'|'w', per: 'next'|'week'|'past', tv: true for TV channels only, q: search text, all: show every team}
 function ffRank(D, st, now) {
   var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(new Date(now));
   function add(d, n) { return new Date(Date.parse(d + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
@@ -31,7 +31,7 @@ function ffRank(D, st, now) {
   set.forEach(function (g) {
     [g.h, g.a].forEach(function (n) {
       if (!T[n]) { var m = D.tm[n] || [n, '', '#255471', '#ffffff']; T[n] = { n: n, s: m[0], u: m[1], k1: m[2], k2: m[3], w: g.w, m: [] }; list.push(T[n]); }
-      T[n].m.push(g); // once per club per game, however many broadcasters show it
+      T[n].m.push(g); // once per team per game, however many broadcasters show it
     });
   });
   list.forEach(function (x) { x.m.sort(function (a, b) { return (a.d + a.t).localeCompare(b.d + b.t); }); });
@@ -61,15 +61,15 @@ function ffRank(D, st, now) {
       + '<span class="frw">' + esc(fmt(key.d, { day: 'numeric', month: 'short' })) + '<small>' + esc(short(first)) + '</small></span>' + arrow + '</summary>'
       + '<div class="frd">' + games + link + '</div></details>';
   }).join('');
-  if (!rows) rows = '<p class="frempty">' + (set.length ? 'No clubs match that search.' : 'No games match these filters.') + ' <button type="button" class="frreset">Reset filters</button></p>';
+  if (!rows) rows = '<p class="frempty">' + (set.length ? 'No teams match that search.' : 'No games match these filters.') + ' <button type="button" class="frreset">Reset filters</button></p>';
   var what = past ? 'Recorded free games' : st.tv ? 'Free TV channels' : 'Free TV and streaming';
   return {
-    badge: num(list.length, 'club'),
+    badge: num(list.length, 'team'),
     sub: what + ' · ' + range(from, to) + (past ? ' (our record starts on ' + fmt(D.from, { day: 'numeric', month: 'long', year: 'numeric' }) + ')' : ''),
     head: past ? 'Last game' : 'Next game',
     rows: rows,
-    total: q ? num(hits.length, 'result') + ' from ' + num(list.length, 'club') : num(set.length, 'game') + ' · ' + num(list.length, 'club') + ' · UK time',
-    more: !q && hits.length > 5, moreTxt: st.all ? 'Show fewer clubs ↑' : 'Show all ' + hits.length + ' clubs ↓',
+    total: q ? num(hits.length, 'result') + ' from ' + num(list.length, 'team') : num(set.length, 'game') + ' · ' + num(list.length, 'team') + ' · UK time',
+    more: !q && hits.length > 5, moreTxt: st.all ? 'Show fewer teams ↑' : 'Show all ' + hits.length + ' teams ↓',
     games: set.length, clubs: list.length, list: list
   };
 }
