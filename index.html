@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#f3f6f1">
-<meta name="ck-build" content="72f69fe96f54">
+<meta name="ck-build" content="bd66ec6dd089">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -179,7 +179,7 @@ a.bl{text-decoration:none;display:inline-flex}.ext{font-size:9px;margin-left:4px
 .updpanel li b{display:block;font-weight:700}.updpanel li b .uc{font-weight:600;font-size:12.5px;color:var(--muted);white-space:nowrap}.updpanel li b .uc::before{content:"· ";color:var(--muted)}
 .updpanel li>span{display:block;color:var(--muted);font-size:13.5px}.updpanel li>span.d{display:inline}.updpanel .ups{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:1px;margin:2px 0}.updpanel .ups .b{font-size:11px;padding:3px 7px}.updpanel .ups .skyb{padding:0}.updpanel .ups .skyb .s1{padding:3px 4px 3px 7px}.updpanel .ups .skyb .s2{padding:3px 7px 3px 4px}
 .updpanel .morebtn{margin:4px 0 0;padding:6px 0 0;border:0;border-top:1px solid #eef1ee;width:100%;text-align:left;background:none;color:#15803d;font:700 13.5px/1.4 Inter,'Inter FbR','Inter FbA',sans-serif;cursor:pointer}.aboutlnk{color:var(--green);font-weight:700;text-decoration:none}.instl,.instbtn{display:none}.show-install .instl{display:inline;white-space:nowrap}.can-install .instbtn{display:inline-flex}.instlnk{color:var(--green);font-weight:700;text-decoration:none}.aboutlnk,.instlnk{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--green) 45%,transparent)}.instbtn{align-items:center;gap:6px;margin-top:8px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:9px 16px;font:700 14px/1 Inter,'Inter FbR','Inter FbA',sans-serif;cursor:pointer}#apptip{scroll-margin-top:16px}.steps{margin:0 0 10px;padding-left:20px}.steps li{margin:0 0 8px}.instbtn{margin:0 0 14px!important}
-.dots{font-size:1.5em;line-height:0;vertical-align:-.12em;font-weight:900;padding:0 1px}.aboutlnk:hover{text-decoration:underline}
+.dots{font-size:1.5em;line-height:0;vertical-align:-.12em;font-weight:900;padding:0 1px}.aboutlnk:hover{text-decoration:underline}.aboutmore{color:var(--green);font-weight:700;text-decoration:none}.aboutmore:hover{text-decoration:underline;text-underline-offset:3px}
 #about{scroll-margin-top:16px}.stamp.fail .ok{background:#f59e0b}
 .day-c.wk{min-width:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--lime-soft);border-color:#c9eea3}
 .day-c.wk .dw{color:var(--green-d)}.day-c.wk .dn{font-size:15px}
@@ -457,10 +457,8 @@ footer ul{margin:0;padding-left:18px}
   <p class="teamlinks"><b>Women's Super League:</b> <a href="/arsenal-women/">Arsenal Women</a> · <a href="/aston-villa-women/">Aston Villa Women</a> · <a href="/birmingham-city-women/">Birmingham City Women</a> · <a href="/brighton-women/">Brighton Women</a> · <a href="/charlton-athletic-women/">Charlton Athletic Women</a> · <a href="/chelsea-women/">Chelsea Women</a> · <a href="/crystal-palace-women/">Crystal Palace Women</a> · <a href="/everton-women/">Everton Women</a> · <a href="/liverpool-women/">Liverpool Women</a> · <a href="/london-city-lionesses/">London City Lionesses</a> · <a href="/manchester-city-women/">Manchester City Women</a> · <a href="/manchester-united-women/">Manchester United Women</a> · <a href="/tottenham-hotspur-women/">Tottenham Hotspur Women</a> · <a href="/west-ham-united-women/">West Ham United Women</a></p>
   <!-- /TEAMPAGES -->
   <h3 id="about">About Couch Kick-Off</h3>
-  <p>Couch Kick-Off is an independent guide to football on UK TV. It isn't connected to any broadcaster, league or club; channel names are shown only so you know where each match is on.</p>
-  <p>The listings are checked every morning and audited every week, but TV picks and kick-off times can change at short notice, so check with the broadcaster on the day.</p>
-  <p>No accounts and no adverts. Your teams and filters are saved only in your own browser. We use privacy-friendly Cloudflare Web Analytics and GoatCounter to understand how people use Couch Kick-Off, including which features get tapped. Neither uses cookies or identifies individual visitors.</p>
-  <p>Spotted a mistake? Tap <b>Report</b> on the match, or email <a href="mailto:hello@couchkickoff.co.uk">hello@couchkickoff.co.uk</a>.</p>
+  <p>An independent, free UK football TV guide. Save your teams, filter by channel and add fixtures to your calendar. No adverts, no account required.</p>
+  <p><a class="aboutmore" href="/about/">Explore all features →</a></p>
   <h3 id="tips">Quick tips</h3>
   <ul class="steps">
     <li>Tap a <b>team</b> or <b>competition</b> to see just their games. <b>Close</b> or your Back button takes you back to where you were.</li>
@@ -3012,7 +3010,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=$('updPanel
  document.addEventListener('click',async e=>{const t=e.target.closest('.instlnk,.instbtn');if(!t)return;e.preventDefault();
   if(deferred){deferred.prompt();try{await deferred.userChoice}catch(_){}deferred=null;B.classList.remove('can-install');return}
   lazy.all();const a=$('apptip');if(a){const go=()=>a.scrollIntoView({block:'start'});go();[150,400,800,1300].forEach(ms=>setTimeout(go,ms))}})})();
-document.addEventListener('click',e=>{const a=e.target.closest('.aboutlnk');if(!a)return;e.preventDefault();lazy.all();const go=()=>{const t=$('about');if(t)t.scrollIntoView({block:'start'})};go();[150,400,800,1300].forEach(ms=>setTimeout(go,ms))});
 // Refresh without reloading: fetch the latest page and, if only the TV data changed (same build fingerprint), swap the data in place.
 // If the design or code changed, do a normal reload instead.
 async function softRefresh(){
@@ -3060,7 +3057,7 @@ setInterval(renderAll,5*60*1000);
 <!-- End Cloudflare Web Analytics -->
 <!-- GoatCounter: privacy-friendly counts of page views and taps on a few features (no cookies, no personal data) -->
 <script data-goatcounter="https://couchkickoff.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script>(function(){var T=[['#updInfo','update-panel'],['[data-ss]','share-site'],['#shareWk,.sharebtn','share'],['.tm','team-name'],['[data-cv]','competition-name'],['#teamPill [data-fav]','banner-favourite'],['#chips [data-g="1"]','favourites-filter'],['#addToggle,#compToggle','add-favourite'],['.exptag','expected-info'],['.instlnk','install-app'],['.aboutlnk','about'],['#calOpen,.calrow a,.calwrap a','calendar'],['.bl','channel-link'],['.rep','report-mistake']];
+<script>(function(){var T=[['#updInfo','update-panel'],['[data-ss]','share-site'],['#shareWk,.sharebtn','share'],['.tm','team-name'],['[data-cv]','competition-name'],['#teamPill [data-fav]','banner-favourite'],['#chips [data-g="1"]','favourites-filter'],['#addToggle,#compToggle','add-favourite'],['.exptag','expected-info'],['.instlnk','install-app'],['.aboutlnk','about'],['.aboutmore','about-more'],['#calOpen,.calrow a,.calwrap a','calendar'],['.bl','channel-link'],['.rep','report-mistake']];
 function c(n){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'tap-'+n,title:n,event:true})}catch(_){}}
 document.addEventListener('click',function(e){if(!e.isTrusted)return;for(var i=0;i<T.length;i++){if(e.target.closest&&e.target.closest(T[i][0])){c(T[i][1]);return}}},true);
 try{if((matchMedia('(display-mode: standalone)').matches||navigator.standalone)&&!sessionStorage.getItem('gcApp')){sessionStorage.setItem('gcApp','1');addEventListener('load',function(){setTimeout(function(){try{window.goatcounter.count({path:'opened-in-app',title:'opened in app',event:true})}catch(_){}},1500)})}}catch(_){}})()</script>
