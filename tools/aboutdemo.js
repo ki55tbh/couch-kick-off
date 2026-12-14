@@ -17,14 +17,16 @@ function aboutDemo(D, st) {
     return true;
   });
   var pages = Math.max(1, Math.ceil(list.length / 3)), page = Math.max(0, Math.min(st.page || 0, pages - 1));
-  var star = '<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2 15 8.4 22 9.3 17 14.3 18.2 21.5 12 18 5.8 21.5 7 14.3 2 9.3 9 8.4Z"/></svg>';
+  var star = '<svg class="fs" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg>';
+  // Marked like a favourite on the real guide: gold card with a team-colour edge, a star by the team's name
+  // (before the home team, after the away team) and a Favourite pill. Nothing on the card is a button.
   var cards = list.slice(page * 3, page * 3 + 3).map(function (g) {
-    var on = fav(g);
-    return '<article class="match"><div class="when"><small>' + esc(g[0]) + '</small><b>' + esc(g[1]) + '</b></div><div>' +
-      '<div class="teams"><span style="color:' + g[11] + '">' + esc(g[2]) + '</span> <span class="vs">v</span> <span style="color:' + g[12] + '">' + esc(g[3]) + '</span></div>' +
-      '<div class="comp" style="color:' + g[7] + '">' + esc(g[6]) + '</div><div class="tags">' + (st.mode === 'free' && g[13] ? g[13] : g[8]) + (g[9] ? '<span class="freetag">FREE</span>' : '') + '</div></div>' +
-      '<button type="button" class="star' + (on ? ' on' : '') + '" data-game="' + D.g.indexOf(g) + '" aria-haspopup="dialog" aria-label="' +
-      esc((on ? 'Change favourites for ' : 'Add a favourite from ') + g[2] + ' v ' + g[3]) + '">' + star + '</button></article>';
+    var fh = has(st.favs, g[4]), fa = has(st.favs, g[5]), on = fh || fa;
+    return '<article class="match' + (on ? ' fav' : '') + '"' + (on ? ' style="--tc:' + (fh ? g[11] : g[12]) + '"' : '') + '>' +
+      (on ? '<span class="favtag">' + star + ' Favourite</span>' : '') +
+      '<div class="when"><small>' + esc(g[0]) + '</small><b>' + esc(g[1]) + '</b></div><div>' +
+      '<div class="teams"><span style="color:' + g[11] + '">' + (fh ? star : '') + esc(g[2]) + '</span> <span class="vs">v</span> <span style="color:' + g[12] + '">' + esc(g[3]) + (fa ? star : '') + '</span></div>' +
+      '<div class="comp" style="color:' + g[7] + '">' + esc(g[6]) + '</div><div class="tags">' + (st.mode === 'free' && g[13] ? g[13] : g[8]) + (g[9] ? '<span class="freetag">FREE</span>' : '') + '</div></div></article>';
   }).join('');
   if (!cards) cards = st.mode === 'favs'
     ? '<div class="none"><strong>Choose a favourite team</strong><p>Pick a team to see just their games in this demo.</p><button type="button" data-choose="1">Choose teams</button></div>'

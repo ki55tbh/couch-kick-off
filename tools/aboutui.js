@@ -7,7 +7,7 @@
   function shirt(c) { return '<svg aria-hidden="true" class="shirt" viewBox="0 0 24 24"><path fill="' + c + '" stroke="#0003" d="' + shirtPath + '"/><path d="M9 2q3 5 6 0" fill="none" stroke="#fff" stroke-width="1.5"/></svg>'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var tick = '<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5.3 5.3L20 6.6"/></svg>';
-  var st = { mode: 'all', favs: D.fav ? [D.fav] : [], chs: [], page: 0 }, picker = '', active = null, gcSent = {};
+  var st = { mode: 'all', favs: D.fav ? [D.fav] : [], chs: [], page: 0 }, picker = '', gcSent = {};
   function gc(n) { if (gcSent[n]) return; gcSent[n] = 1; try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'tap-' + n, title: n, event: true }); } catch (_) { } }
   function team(n) { for (var i = 0; i < D.tm.length; i++) if (D.tm[i][0] === n) return D.tm[i]; return [n, n, '#255471']; }
   function toggle(a, x) { return a.indexOf(x) > -1 ? a.filter(function (y) { return y !== x; }) : a.concat([x]); }
@@ -26,7 +26,7 @@
   function pick(kind, items) {
     picker = kind; var ch = kind === 'channels';
     $('pickerTitle').textContent = ch ? 'Choose channels' : 'Choose favourite teams';
-    $('pickText').textContent = (ch ? 'Show games on any of these. Clear them all to see every game.' : 'Star a team to see its games under Favourites.') + ' These choices only affect the demo.';
+    $('pickText').textContent = (ch ? 'Show games on any of these. Clear them all to see every game.' : 'Pick teams to see their games under Favourites.') + ' These choices only affect the demo.';
     $('choices').innerHTML = items.map(function (x) {
       var on = ch ? st.chs.indexOf(x) > -1 : st.favs.indexOf(x) > -1, t = ch ? null : team(x);
       return '<label class="opt">' + (ch ? esc(D.ch[x]) : shirt(t[2]) + esc(t[1])) + '<input type="checkbox" value="' + esc(x) + '"' + (on ? ' checked' : '') + '></label>';
@@ -39,18 +39,16 @@
     closePick();
     if (picker === 'channels') { st.chs = got.map(Number); setMode(st.chs.length ? 'channels' : 'all'); }
     else { var edited = all('#choices input').map(function (i) { return i.value; });
-      st.favs = st.favs.filter(function (t) { return edited.indexOf(t) < 0; }).concat(got); render();
-      if (active != null) { var b = document.querySelector('[data-game="' + active + '"]'); if (b) b.focus({ preventScroll: true }); } }
+      st.favs = st.favs.filter(function (t) { return edited.indexOf(t) < 0; }).concat(got); render(); }
     gc('about-demo');
   });
   $('close').addEventListener('click', closePick);
   $('pick').addEventListener('click', function (e) { if (e.target !== $('pick')) return; var r = $('pick').getBoundingClientRect(); if (e.clientX < r.left || e.clientY < r.top || e.clientX > r.right || e.clientY > r.bottom) closePick(); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('button'); if (!b) return;
-    var mode = b.getAttribute('data-mode'), game = b.getAttribute('data-game'), tm = b.getAttribute('data-team'), ch = b.getAttribute('data-channel'), show = b.getAttribute('data-show');
+    var mode = b.getAttribute('data-mode'), tm = b.getAttribute('data-team'), ch = b.getAttribute('data-channel'), show = b.getAttribute('data-show');
     if (mode) { if (mode === 'channels' && b.closest('.rail')) pick('channels', D.ch.map(function (_, i) { return i; })); else setMode(mode); gc('about-demo'); }
-    if (game != null) { active = +game; var g = D.g[active]; pick('team', [g[4], g[5]]); }
-    if (b.hasAttribute('data-choose')) { active = null; pick('team', D.tm.map(function (t) { return t[0]; })); }
+    if (b.hasAttribute('data-choose')) { pick('team', D.tm.map(function (t) { return t[0]; })); }
     if (tm != null || ch != null) {
       if (tm != null) st.favs = toggle(st.favs, tm); else { st.chs = toggle(st.chs, +ch); if (st.mode === 'channels' && !st.chs.length) st.mode = 'all'; }
       render(); var f = document.querySelector(tm != null ? '[data-team="' + tm.replace(/"/g, '\\"') + '"]' : '[data-channel="' + ch + '"]'); if (f) f.focus({ preventScroll: true }); gc('about-demo');
