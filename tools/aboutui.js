@@ -83,5 +83,15 @@
   $('menu').addEventListener('click', function () { menu($('narrowmenu').hidden); });
   $('narrowmenu').addEventListener('click', function () { menu(false); });
   all('.faq details').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) gc('about-faq'); }); });
+  // Back to TV guide: a plain link to the home page (always works, e.g. arriving from Google). When the visitor came here
+  // from the guide in this tab, go back instead, so the browser returns the guide as they left it (scroll, date, filters).
+  var tg = $('toGuide');
+  if (tg) tg.addEventListener('click', function (e) {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var r; try { r = new URL(document.referrer); } catch (_) { return; }
+    if (r.origin !== location.origin || r.pathname !== '/' || history.length < 2) return;
+    e.preventDefault(); var left = false; addEventListener('pagehide', function () { left = true; }, { once: true });
+    history.back(); setTimeout(function () { if (!left) location.href = '/'; }, 1200);
+  });
   tab(0); render();
 })();
