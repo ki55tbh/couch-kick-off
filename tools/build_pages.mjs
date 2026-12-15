@@ -35,7 +35,7 @@ let src = fs.readFileSync('index.html', 'utf8');
 const cut = (from, to) => { const i = src.indexOf(from), j = src.indexOf(to, i); if (i < 0 || j < 0) throw new Error('Marker not found: ' + from); return src.slice(i, j); };
 const code = cut('const CH = {', 'const ALLTEAMS') + cut('const BRAND=[', 'function cls(') + cut('const CH_URL=', '// Match venues');
 const { data, UPDATED, expStyle, brandStyle, chURL } = new Function(code + '; return {data, UPDATED, expStyle, brandStyle, chURL};')();
-// ---- "What changed in this morning's update" (shown behind the (i) next to "TV picks updated") ----
+// ---- "What changed in this morning's update" (opened by tapping the time next to "TV picks updated") ----
 // Worked out from the data, not written by hand: when the daily update sets a new UPDATED.last_ok, compare its
 // fixture list with the last committed one (HEAD). Otherwise keep the summary already committed, so ordinary
 // design publishes never change it.
