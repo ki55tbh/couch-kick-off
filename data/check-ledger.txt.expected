@@ -1,24 +1,4 @@
-# run 2026-12-15
-line:2026-12-15|Zamora|Real Betis|CDR
-line:2026-12-15|Europa|Málaga|CDR
-line:2026-12-15|Barnsley|MK Dons|L1
-line:2026-12-15|Doncaster Rovers|Oxford United|L1
-line:2026-12-15|Peterborough United|Notts County|L1
-line:2026-12-15|Colchester United|Port Vale|L2
-line:2026-12-15|Manchester City|Bradford City|CC
-line:2026-12-15|Antequera|Villarreal|CDR
-line:2026-12-15|Real Zaragoza|Barcelona|CDR
-line:2026-12-15|Cartagena|Sevilla|CDR
-listing:2026-12-15
-line:2026-12-16|Girona|Alavés|CDR
-line:2026-12-16|Castellón|Albacete|CDR
-line:2026-12-16|Reus|Real Sociedad|CDR
-line:2026-12-16|Crystal Palace|Sunderland|CC
-line:2026-12-16|Liverpool|Bournemouth|CC
-line:2026-12-16|Mirandés|Deportivo La Coruña|CDR
-line:2026-12-16|Arosa|Atlético Madrid|CDR
-line:2026-12-16|Rayo Majadahonda|Osasuna|CDR
-line:2026-12-16|Sant Andreu|Valencia|CDR
+# run 2026-12-16
 line:2026-12-16|Roma Women|Real Madrid Women|WCL
 line:2026-12-16|Bayern Munich Women|Barcelona Women|WCL
 line:2026-12-16|Inter Women|Arsenal Women|WCL
@@ -29,10 +9,40 @@ line:2026-12-16|OL Lyonnes|Häcken Women|WCL
 line:2026-12-16|Paris Saint-Germain Women|Juventus Women|WCL
 line:2026-12-16|Servette Women|Paris FC Women|WCL
 wcl-bbc:2026-12-16
+line:2026-12-16|Girona|Alavés|CDR
+line:2026-12-16|Castellón|Albacete|CDR
+line:2026-12-16|Reus|Real Sociedad|CDR
+line:2026-12-16|Crystal Palace|Sunderland|CC
+line:2026-12-16|Liverpool|Bournemouth|CC
+line:2026-12-16|Mirandés|Deportivo La Coruña|CDR
+line:2026-12-16|Arosa|Atlético Madrid|CDR
+line:2026-12-16|Rayo Majadahonda|Osasuna|CDR
+line:2026-12-16|Sant Andreu|Valencia|CDR
+listing:2026-12-16
 line:2026-12-17|Cádiz|Sporting Gijón|CDR
 line:2026-12-17|Andorra|Tenerife|CDR
+line:2026-12-17|Panathinaikos|Brighton|UECL
+line:2026-12-17|Pafos|Hearts|UECL
+line:2026-12-17|Crewe Alexandra|Salford City|L2
+line:2026-12-17|Fleetwood Town|Everton|CC
 line:2026-12-17|Granada|Athletic Club|CDR
 line:2026-12-17|Real Ávila|Real Madrid|CDR
+line:2026-12-17|Ajax|Getafe|UECL
+line:2026-12-17|Atalanta|Mjällby|UECL
+line:2026-12-17|CSKA Sofia|Thun|UECL
+line:2026-12-17|Red Star Belgrade|Trabzonspor|UECL
+line:2026-12-17|Midtjylland|Hajduk Split|UECL
+line:2026-12-17|Nordsjælland|KuPS|UECL
+line:2026-12-17|Twente|Kairat Almaty|UECL
+line:2026-12-17|Borac Banja Luka|Riga|UECL
+line:2026-12-17|Jablonec|Iberia Tbilisi|UECL
+line:2026-12-17|Gent|Brann|UECL
+line:2026-12-17|Inter Escaldes|Aarhus|UECL
+line:2026-12-17|Kauno Žalgiris|Freiburg|UECL
+line:2026-12-17|Lugano|Sint-Truiden|UECL
+line:2026-12-17|Monaco|Lincoln Red Imps|UECL
+line:2026-12-17|Braga|Egnatia|UECL
+line:2026-12-17|Universitatea Craiova|Copenhagen|UECL
 line:2026-12-18|Bayern Munich|Werder Bremen|BL
 line:2026-12-18|Queen's Park|Raith Rovers|SCH
 line:2026-12-19|Brighton Women|Chelsea Women|WSL
@@ -47,9 +57,14 @@ line:2026-12-20|Getafe|Levante|LL
 line:2026-12-20|Alavés|Elche|LL
 line:2026-12-20|Deportivo La Coruña|Real Madrid|LL
 line:2026-12-21|Athletic Club|Real Betis|LL
-sweep:sky:2026-12-15
-sweep:tnt:2026-12-15
-sweep:premiersports:2026-12-15
-sweep:spfl:2026-12-15
-sweep:bbc:2026-12-15
-deep:spfl:2026-12-15
+line:2026-12-26|Aston Villa|Leeds United|PL
+line:2026-12-26|Sheffield United|Middlesbrough|CH
+line:2026-12-26|Hull City|Liverpool|PL
+line:2026-12-26|Kilmarnock|Rangers|SPL
+line:2026-12-26|Newcastle United|Manchester City|PL
+sweep:sky:2026-12-16
+sweep:tnt:2026-12-16
+sweep:premiersports:2026-12-16
+sweep:spfl:2026-12-16
+sweep:bbc:2026-12-16
+deep:cups:2026-12-16
