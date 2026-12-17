@@ -10,26 +10,8 @@ X-WR-TIMEZONE:Europe/London
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:oh-leuven-women-chelsea-women-women-s-champions-league@couchkickoff.co.
- uk
-DTSTAMP:20261216T094300Z
-DTSTART:20261216T200000Z
-DTEND:20261216T220000Z
-SUMMARY:OH Leuven Women v Chelsea Women · Disney+
-LOCATION:Disney+
-DESCRIPTION:Women's Champions League\nOn TV: Disney+\nhttps://couchkickoff.
- co.uk/chelsea-women/
-URL:https://couchkickoff.co.uk/chelsea-women/
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:OH Leuven Women v Chelsea Women on Disney+ in 1 hour
-TRIGGER:-PT1H
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:brighton-women-chelsea-women-women-s-super-league@couchkickoff.co.uk
-DTSTAMP:20261216T094300Z
+DTSTAMP:20261217T094200Z
 DTSTART:20261219T124500Z
 DTEND:20261219T144500Z
 SUMMARY:Brighton Women v Chelsea Women · Sky Sports
