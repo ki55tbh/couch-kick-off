@@ -41,3 +41,4 @@
 2026-12-13|14:00|West Ham United Women|Aston Villa Women|Women's Super League|y|WSL YouTube|online|Sky Sports+,NOW|auto 2026-12-14
 2026-12-13|14:00|Birmingham City Women|Liverpool Women|Women's Super League|y|WSL YouTube|online|Sky Sports Mix,NOW|auto 2026-12-14
 2026-12-16|20:00|Liverpool|Bournemouth|Carabao Cup|n|ITV1,ITVX,STV,STV Player|tv|Sky Sports Main Event,Sky Sports Football,Sky Sports Ultra HDR,NOW|auto 2026-12-17
+2026-12-17|20:00|Fleetwood Town|Everton|Carabao Cup|n|ITV1,ITVX,STV,STV Player|tv|Sky Sports Main Event,Sky Sports Ultra HDR,NOW|auto 2026-12-18
